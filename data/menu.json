@@ -1,0 +1,6272 @@
+{
+ "shop": {
+  "name": "Milkshack",
+  "zh": [
+   {
+    "w": "鮮奶小屋",
+    "py": "xiānnǎixiǎowū",
+    "zy": "ㄒㄧㄢ ㄋㄞˇ ㄒㄧㄠˇ ㄨ",
+    "en": "Milkshack (lit. \"fresh-milk hut\")",
+    "chars": [
+     {
+      "c": "鮮",
+      "py": "xiān",
+      "zy": "ㄒㄧㄢ",
+      "tone": 1,
+      "en": "fresh"
+     },
+     {
+      "c": "奶",
+      "py": "nǎi",
+      "zy": "ㄋㄞˇ",
+      "tone": 3,
+      "en": "milk"
+     },
+     {
+      "c": "小",
+      "py": "xiǎo",
+      "zy": "ㄒㄧㄠˇ",
+      "tone": 3,
+      "en": "small"
+     },
+     {
+      "c": "屋",
+      "py": "wū",
+      "zy": "ㄨ",
+      "tone": 1,
+      "en": "house, hut"
+     }
+    ]
+   }
+  ]
+ },
+ "source": "Transcribed from the shop's menu board dated 2022-06-08",
+ "sizeNote": null,
+ "sections": [
+  {
+   "id": "kumo",
+   "title": [
+    {
+     "w": "KUMO",
+     "en": "KUMO: Japanese for \"cloud\" (雲)"
+    },
+    {
+     "w": "雲",
+     "py": "yún",
+     "zy": "ㄩㄣˊ",
+     "en": "cloud (\"kumo\" is Japanese for cloud)",
+     "chars": [
+      {
+       "c": "雲",
+       "py": "yún",
+       "zy": "ㄩㄣˊ",
+       "tone": 2,
+       "en": "cloud"
+      }
+     ]
+    },
+    {
+     "w": "奶霜",
+     "py": "nǎishuāng",
+     "zy": "ㄋㄞˇ ㄕㄨㄤ",
+     "en": "cream foam topping (lit. \"milk frost\")",
+     "chars": [
+      {
+       "c": "奶",
+       "py": "nǎi",
+       "zy": "ㄋㄞˇ",
+       "tone": 3,
+       "en": "milk"
+      },
+      {
+       "c": "霜",
+       "py": "shuāng",
+       "zy": "ㄕㄨㄤ",
+       "tone": 1,
+       "en": "frost"
+      }
+     ]
+    }
+   ],
+   "titleEn": "KUMO cloud cream foam",
+   "sizes": [
+    "L"
+   ],
+   "note": null,
+   "items": [
+    {
+     "id": "kumo-black-tea",
+     "name": [
+      {
+       "w": "KUMO",
+       "en": "KUMO: Japanese for \"cloud\" (雲)"
+      },
+      {
+       "w": "紅茶",
+       "py": "hóngchá",
+       "zy": "ㄏㄨㄥˊ ㄔㄚˊ",
+       "en": "black tea (lit. \"red tea\")",
+       "chars": [
+        {
+         "c": "紅",
+         "py": "hóng",
+         "zy": "ㄏㄨㄥˊ",
+         "tone": 2,
+         "en": "red"
+        },
+        {
+         "c": "茶",
+         "py": "chá",
+         "zy": "ㄔㄚˊ",
+         "tone": 2,
+         "en": "tea"
+        }
+       ]
+      }
+     ],
+     "nameEn": "Black tea with cloud cream",
+     "variant": [
+      {
+       "w": "娜杯",
+       "py": "nàbēi",
+       "zy": "ㄋㄚˋ ㄅㄟ",
+       "en": "Nabei: a black-tea name (a transliteration, not a real word); just read it as a brand of tea",
+       "chars": [
+        {
+         "c": "娜",
+         "py": "nà",
+         "zy": "ㄋㄚˋ",
+         "tone": 4,
+         "en": "\"na\" (used for its sound)"
+        },
+        {
+         "c": "杯",
+         "py": "bēi",
+         "zy": "ㄅㄟ",
+         "tone": 1,
+         "en": "\"bei\" (sound; lit. cup)"
+        }
+       ]
+      },
+      {
+       "w": "/",
+       "en": "or"
+      },
+      {
+       "w": "伯爵",
+       "py": "bójué",
+       "zy": "ㄅㄛˊ ㄐㄩㄝˊ",
+       "en": "Earl Grey (lit. \"earl\", the noble title)",
+       "chars": [
+        {
+         "c": "伯",
+         "py": "bó",
+         "zy": "ㄅㄛˊ",
+         "tone": 2,
+         "en": "earl, count"
+        },
+        {
+         "c": "爵",
+         "py": "jué",
+         "zy": "ㄐㄩㄝˊ",
+         "tone": 2,
+         "en": "noble rank"
+        }
+       ]
+      },
+      {
+       "w": "/",
+       "en": "or"
+      },
+      {
+       "w": "大正",
+       "py": "Dàzhèng",
+       "zy": "ㄉㄚˋ ㄓㄥˋ",
+       "en": "Taisho: a Japanese era name (1912-26); here the name of a black-tea blend",
+       "chars": [
+        {
+         "c": "大",
+         "py": "dà",
+         "zy": "ㄉㄚˋ",
+         "tone": 4,
+         "en": "great"
+        },
+        {
+         "c": "正",
+         "py": "zhèng",
+         "zy": "ㄓㄥˋ",
+         "tone": 4,
+         "en": "upright, proper"
+        }
+       ]
+      }
+     ],
+     "prices": {
+      "L": 60
+     },
+     "tags": [
+      "coldOnly"
+     ],
+     "descEn": "Cold black tea topped with a thick, lightly salty cream foam."
+    },
+    {
+     "id": "kumo-cassia-barley",
+     "name": [
+      {
+       "w": "KUMO",
+       "en": "KUMO: Japanese for \"cloud\" (雲)"
+      },
+      {
+       "w": "決明",
+       "py": "juémíng",
+       "zy": "ㄐㄩㄝˊ ㄇㄧㄥˊ",
+       "en": "cassia seed (a roasted seed brewed as a caffeine-free tea)",
+       "chars": [
+        {
+         "c": "決",
+         "py": "jué",
+         "zy": "ㄐㄩㄝˊ",
+         "tone": 2,
+         "en": "decide (here part of a plant name)"
+        },
+        {
+         "c": "明",
+         "py": "míng",
+         "zy": "ㄇㄧㄥˊ",
+         "tone": 2,
+         "en": "bright"
+        }
+       ]
+      },
+      {
+       "w": "大麥",
+       "py": "dàmài",
+       "zy": "ㄉㄚˋ ㄇㄞˋ",
+       "en": "barley",
+       "chars": [
+        {
+         "c": "大",
+         "py": "dà",
+         "zy": "ㄉㄚˋ",
+         "tone": 4,
+         "en": "big"
+        },
+        {
+         "c": "麥",
+         "py": "mài",
+         "zy": "ㄇㄞˋ",
+         "tone": 4,
+         "en": "wheat/grain"
+        }
+       ]
+      }
+     ],
+     "nameEn": "Cassia-barley tea with cloud cream",
+     "variant": null,
+     "prices": {
+      "L": 60
+     },
+     "tags": [
+      "coldOnly",
+      "caffeineFree"
+     ],
+     "descEn": "Roasty, nutty barley and cassia-seed tea under cream foam. No caffeine."
+    },
+    {
+     "id": "kumo-qingcha",
+     "name": [
+      {
+       "w": "KUMO",
+       "en": "KUMO: Japanese for \"cloud\" (雲)"
+      },
+      {
+       "w": "原片",
+       "py": "yuánpiàn",
+       "zy": "ㄩㄢˊ ㄆㄧㄢˋ",
+       "en": "whole-leaf (lit. \"original leaf\")",
+       "chars": [
+        {
+         "c": "原",
+         "py": "yuán",
+         "zy": "ㄩㄢˊ",
+         "tone": 2,
+         "en": "original"
+        },
+        {
+         "c": "片",
+         "py": "piàn",
+         "zy": "ㄆㄧㄢˋ",
+         "tone": 4,
+         "en": "piece, leaf"
+        }
+       ]
+      },
+      {
+       "w": "青茶",
+       "py": "qīngchá",
+       "zy": "ㄑㄧㄥ ㄔㄚˊ",
+       "en": "qingcha: a lightly oxidized oolong-style tea; Taiwan menus use 青茶 for a light, floral \"green\" oolong",
+       "chars": [
+        {
+         "c": "青",
+         "py": "qīng",
+         "zy": "ㄑㄧㄥ",
+         "tone": 1,
+         "en": "blue-green, verdant"
+        },
+        {
+         "c": "茶",
+         "py": "chá",
+         "zy": "ㄔㄚˊ",
+         "tone": 2,
+         "en": "tea"
+        }
+       ]
+      }
+     ],
+     "nameEn": "Whole-leaf light oolong with cloud cream",
+     "variant": null,
+     "prices": {
+      "L": 60
+     },
+     "tags": [
+      "coldOnly"
+     ],
+     "descEn": "Light, floral oolong tea topped with creamy foam."
+    },
+    {
+     "id": "kumo-oolong",
+     "name": [
+      {
+       "w": "KUMO",
+       "en": "KUMO: Japanese for \"cloud\" (雲)"
+      },
+      {
+       "w": "琥珀",
+       "py": "hǔpò",
+       "zy": "ㄏㄨˇ ㄆㄛˋ",
+       "en": "amber (describes the tea's color)",
+       "chars": [
+        {
+         "c": "琥",
+         "py": "hǔ",
+         "zy": "ㄏㄨˇ",
+         "tone": 3,
+         "en": "amber (1st half of 琥珀)"
+        },
+        {
+         "c": "珀",
+         "py": "pò",
+         "zy": "ㄆㄛˋ",
+         "tone": 4,
+         "en": "amber (2nd half of 琥珀)"
+        }
+       ]
+      },
+      {
+       "w": "烏龍",
+       "py": "wūlóng",
+       "zy": "ㄨ ㄌㄨㄥˊ",
+       "en": "oolong (lit. \"black dragon\")",
+       "chars": [
+        {
+         "c": "烏",
+         "py": "wū",
+         "zy": "ㄨ",
+         "tone": 1,
+         "en": "black (lit. crow)"
+        },
+        {
+         "c": "龍",
+         "py": "lóng",
+         "zy": "ㄌㄨㄥˊ",
+         "tone": 2,
+         "en": "dragon"
+        }
+       ]
+      }
+     ],
+     "nameEn": "Amber oolong with cloud cream",
+     "variant": null,
+     "prices": {
+      "L": 60
+     },
+     "tags": [
+      "coldOnly"
+     ],
+     "descEn": "Toasty, deeper-roasted oolong with a cream foam cap."
+    },
+    {
+     "id": "kumo-jasmine",
+     "name": [
+      {
+       "w": "KUMO",
+       "en": "KUMO: Japanese for \"cloud\" (雲)"
+      },
+      {
+       "w": "茉莉",
+       "py": "mòlì",
+       "zy": "ㄇㄛˋ ㄌㄧˋ",
+       "en": "jasmine",
+       "chars": [
+        {
+         "c": "茉",
+         "py": "mò",
+         "zy": "ㄇㄛˋ",
+         "tone": 4,
+         "en": "jasmine (1st half of 茉莉)"
+        },
+        {
+         "c": "莉",
+         "py": "lì",
+         "zy": "ㄌㄧˋ",
+         "tone": 4,
+         "en": "jasmine (2nd half of 茉莉)"
+        }
+       ]
+      },
+      {
+       "w": "綠茶",
+       "py": "lǜchá",
+       "zy": "ㄌㄩˋ ㄔㄚˊ",
+       "en": "green tea",
+       "chars": [
+        {
+         "c": "綠",
+         "py": "lǜ",
+         "zy": "ㄌㄩˋ",
+         "tone": 4,
+         "en": "green"
+        },
+        {
+         "c": "茶",
+         "py": "chá",
+         "zy": "ㄔㄚˊ",
+         "tone": 2,
+         "en": "tea"
+        }
+       ]
+      }
+     ],
+     "nameEn": "Jasmine green tea with cloud cream",
+     "variant": null,
+     "prices": {
+      "L": 60
+     },
+     "tags": [
+      "coldOnly"
+     ],
+     "descEn": "Fragrant jasmine green tea with a soft cream top."
+    }
+   ]
+  },
+  {
+   "id": "milk-tea",
+   "title": [
+    {
+     "w": "牧場",
+     "py": "mùchǎng",
+     "zy": "ㄇㄨˋ ㄔㄤˇ",
+     "en": "ranch, dairy farm",
+     "chars": [
+      {
+       "c": "牧",
+       "py": "mù",
+       "zy": "ㄇㄨˋ",
+       "tone": 4,
+       "en": "herd, graze"
+      },
+      {
+       "c": "場",
+       "py": "chǎng",
+       "zy": "ㄔㄤˇ",
+       "tone": 3,
+       "en": "place, field"
+      }
+     ]
+    },
+    {
+     "w": "鮮奶茶",
+     "py": "xiānnǎichá",
+     "zy": "ㄒㄧㄢ ㄋㄞˇ ㄔㄚˊ",
+     "en": "fresh-milk tea (tea made with real milk, not creamer)",
+     "chars": [
+      {
+       "c": "鮮",
+       "py": "xiān",
+       "zy": "ㄒㄧㄢ",
+       "tone": 1,
+       "en": "fresh"
+      },
+      {
+       "c": "奶",
+       "py": "nǎi",
+       "zy": "ㄋㄞˇ",
+       "tone": 3,
+       "en": "milk"
+      },
+      {
+       "c": "茶",
+       "py": "chá",
+       "zy": "ㄔㄚˊ",
+       "tone": 2,
+       "en": "tea"
+      }
+     ]
+    }
+   ],
+   "titleEn": "Ranch fresh-milk tea",
+   "sizes": [
+    "M",
+    "L"
+   ],
+   "note": null,
+   "items": [
+    {
+     "id": "brown-black-latte",
+     "name": [
+      {
+       "w": "布朗",
+       "py": "bùlǎng",
+       "zy": "ㄅㄨˋ ㄌㄤˇ",
+       "en": "\"Brown\" (sound loan); a toasty, caramel-style black tea",
+       "chars": [
+        {
+         "c": "布",
+         "py": "bù",
+         "zy": "ㄅㄨˋ",
+         "tone": 4,
+         "en": "cloth (\"bu\" sound)"
+        },
+        {
+         "c": "朗",
+         "py": "lǎng",
+         "zy": "ㄌㄤˇ",
+         "tone": 3,
+         "en": "bright (\"lang\" sound)"
+        }
+       ]
+      },
+      {
+       "w": "紅茶",
+       "py": "hóngchá",
+       "zy": "ㄏㄨㄥˊ ㄔㄚˊ",
+       "en": "black tea (lit. \"red tea\")",
+       "chars": [
+        {
+         "c": "紅",
+         "py": "hóng",
+         "zy": "ㄏㄨㄥˊ",
+         "tone": 2,
+         "en": "red"
+        },
+        {
+         "c": "茶",
+         "py": "chá",
+         "zy": "ㄔㄚˊ",
+         "tone": 2,
+         "en": "tea"
+        }
+       ]
+      },
+      {
+       "w": "拿鐵",
+       "py": "nátiě",
+       "zy": "ㄋㄚˊ ㄊㄧㄝˇ",
+       "en": "latte (sound loan); on tea menus = tea + milk",
+       "chars": [
+        {
+         "c": "拿",
+         "py": "ná",
+         "zy": "ㄋㄚˊ",
+         "tone": 2,
+         "en": "take (\"la\" sound)"
+        },
+        {
+         "c": "鐵",
+         "py": "tiě",
+         "zy": "ㄊㄧㄝˇ",
+         "tone": 3,
+         "en": "iron (\"tte\" sound)"
+        }
+       ]
+      }
+     ],
+     "nameEn": "Brown black tea latte",
+     "variant": null,
+     "prices": {
+      "M": 55,
+      "L": 65
+     },
+     "tags": [
+      "new"
+     ],
+     "descEn": "Toasty, caramel-like black tea with fresh milk."
+    },
+    {
+     "id": "earl-cocoa-latte",
+     "name": [
+      {
+       "w": "伯爵",
+       "py": "bójué",
+       "zy": "ㄅㄛˊ ㄐㄩㄝˊ",
+       "en": "Earl Grey (lit. \"earl\", the noble title)",
+       "chars": [
+        {
+         "c": "伯",
+         "py": "bó",
+         "zy": "ㄅㄛˊ",
+         "tone": 2,
+         "en": "earl, count"
+        },
+        {
+         "c": "爵",
+         "py": "jué",
+         "zy": "ㄐㄩㄝˊ",
+         "tone": 2,
+         "en": "noble rank"
+        }
+       ]
+      },
+      {
+       "w": "可可",
+       "py": "kěkě",
+       "zy": "ㄎㄜˇ ㄎㄜˇ",
+       "en": "cocoa (sound loan)",
+       "chars": [
+        {
+         "c": "可",
+         "py": "kě",
+         "zy": "ㄎㄜˇ",
+         "tone": 3,
+         "en": "\"ke\" (sound)"
+        },
+        {
+         "c": "可",
+         "py": "kě",
+         "zy": "ㄎㄜˇ",
+         "tone": 3,
+         "en": "\"ke\" (sound)"
+        }
+       ]
+      },
+      {
+       "w": "拿鐵",
+       "py": "nátiě",
+       "zy": "ㄋㄚˊ ㄊㄧㄝˇ",
+       "en": "latte (sound loan); on tea menus = tea + milk",
+       "chars": [
+        {
+         "c": "拿",
+         "py": "ná",
+         "zy": "ㄋㄚˊ",
+         "tone": 2,
+         "en": "take (\"la\" sound)"
+        },
+        {
+         "c": "鐵",
+         "py": "tiě",
+         "zy": "ㄊㄧㄝˇ",
+         "tone": 3,
+         "en": "iron (\"tte\" sound)"
+        }
+       ]
+      }
+     ],
+     "nameEn": "Earl Grey cocoa latte",
+     "variant": null,
+     "prices": {
+      "M": 55,
+      "L": 65
+     },
+     "tags": [
+      "new"
+     ],
+     "descEn": "Earl Grey tea, cocoa and fresh milk: like tea-flavored chocolate milk."
+    },
+    {
+     "id": "nabei-latte",
+     "name": [
+      {
+       "w": "娜杯",
+       "py": "nàbēi",
+       "zy": "ㄋㄚˋ ㄅㄟ",
+       "en": "Nabei: a black-tea name (a transliteration, not a real word); just read it as a brand of tea",
+       "chars": [
+        {
+         "c": "娜",
+         "py": "nà",
+         "zy": "ㄋㄚˋ",
+         "tone": 4,
+         "en": "\"na\" (used for its sound)"
+        },
+        {
+         "c": "杯",
+         "py": "bēi",
+         "zy": "ㄅㄟ",
+         "tone": 1,
+         "en": "\"bei\" (sound; lit. cup)"
+        }
+       ]
+      },
+      {
+       "w": "紅茶",
+       "py": "hóngchá",
+       "zy": "ㄏㄨㄥˊ ㄔㄚˊ",
+       "en": "black tea (lit. \"red tea\")",
+       "chars": [
+        {
+         "c": "紅",
+         "py": "hóng",
+         "zy": "ㄏㄨㄥˊ",
+         "tone": 2,
+         "en": "red"
+        },
+        {
+         "c": "茶",
+         "py": "chá",
+         "zy": "ㄔㄚˊ",
+         "tone": 2,
+         "en": "tea"
+        }
+       ]
+      },
+      {
+       "w": "拿鐵",
+       "py": "nátiě",
+       "zy": "ㄋㄚˊ ㄊㄧㄝˇ",
+       "en": "latte (sound loan); on tea menus = tea + milk",
+       "chars": [
+        {
+         "c": "拿",
+         "py": "ná",
+         "zy": "ㄋㄚˊ",
+         "tone": 2,
+         "en": "take (\"la\" sound)"
+        },
+        {
+         "c": "鐵",
+         "py": "tiě",
+         "zy": "ㄊㄧㄝˇ",
+         "tone": 3,
+         "en": "iron (\"tte\" sound)"
+        }
+       ]
+      }
+     ],
+     "nameEn": "Nabei black tea latte",
+     "variant": null,
+     "prices": {
+      "M": 50,
+      "L": 60
+     },
+     "tags": [],
+     "descEn": "Classic smooth black milk tea made with fresh milk."
+    },
+    {
+     "id": "earl-latte",
+     "name": [
+      {
+       "w": "伯爵",
+       "py": "bójué",
+       "zy": "ㄅㄛˊ ㄐㄩㄝˊ",
+       "en": "Earl Grey (lit. \"earl\", the noble title)",
+       "chars": [
+        {
+         "c": "伯",
+         "py": "bó",
+         "zy": "ㄅㄛˊ",
+         "tone": 2,
+         "en": "earl, count"
+        },
+        {
+         "c": "爵",
+         "py": "jué",
+         "zy": "ㄐㄩㄝˊ",
+         "tone": 2,
+         "en": "noble rank"
+        }
+       ]
+      },
+      {
+       "w": "紅茶",
+       "py": "hóngchá",
+       "zy": "ㄏㄨㄥˊ ㄔㄚˊ",
+       "en": "black tea (lit. \"red tea\")",
+       "chars": [
+        {
+         "c": "紅",
+         "py": "hóng",
+         "zy": "ㄏㄨㄥˊ",
+         "tone": 2,
+         "en": "red"
+        },
+        {
+         "c": "茶",
+         "py": "chá",
+         "zy": "ㄔㄚˊ",
+         "tone": 2,
+         "en": "tea"
+        }
+       ]
+      },
+      {
+       "w": "拿鐵",
+       "py": "nátiě",
+       "zy": "ㄋㄚˊ ㄊㄧㄝˇ",
+       "en": "latte (sound loan); on tea menus = tea + milk",
+       "chars": [
+        {
+         "c": "拿",
+         "py": "ná",
+         "zy": "ㄋㄚˊ",
+         "tone": 2,
+         "en": "take (\"la\" sound)"
+        },
+        {
+         "c": "鐵",
+         "py": "tiě",
+         "zy": "ㄊㄧㄝˇ",
+         "tone": 3,
+         "en": "iron (\"tte\" sound)"
+        }
+       ]
+      }
+     ],
+     "nameEn": "Earl Grey tea latte",
+     "variant": null,
+     "prices": {
+      "M": 50,
+      "L": 60
+     },
+     "tags": [
+      "recommended"
+     ],
+     "descEn": "Earl Grey black tea with fresh milk; citrusy bergamot aroma."
+    },
+    {
+     "id": "taisho-latte",
+     "name": [
+      {
+       "w": "大正",
+       "py": "Dàzhèng",
+       "zy": "ㄉㄚˋ ㄓㄥˋ",
+       "en": "Taisho: a Japanese era name (1912-26); here the name of a black-tea blend",
+       "chars": [
+        {
+         "c": "大",
+         "py": "dà",
+         "zy": "ㄉㄚˋ",
+         "tone": 4,
+         "en": "great"
+        },
+        {
+         "c": "正",
+         "py": "zhèng",
+         "zy": "ㄓㄥˋ",
+         "tone": 4,
+         "en": "upright, proper"
+        }
+       ]
+      },
+      {
+       "w": "紅茶",
+       "py": "hóngchá",
+       "zy": "ㄏㄨㄥˊ ㄔㄚˊ",
+       "en": "black tea (lit. \"red tea\")",
+       "chars": [
+        {
+         "c": "紅",
+         "py": "hóng",
+         "zy": "ㄏㄨㄥˊ",
+         "tone": 2,
+         "en": "red"
+        },
+        {
+         "c": "茶",
+         "py": "chá",
+         "zy": "ㄔㄚˊ",
+         "tone": 2,
+         "en": "tea"
+        }
+       ]
+      },
+      {
+       "w": "拿鐵",
+       "py": "nátiě",
+       "zy": "ㄋㄚˊ ㄊㄧㄝˇ",
+       "en": "latte (sound loan); on tea menus = tea + milk",
+       "chars": [
+        {
+         "c": "拿",
+         "py": "ná",
+         "zy": "ㄋㄚˊ",
+         "tone": 2,
+         "en": "take (\"la\" sound)"
+        },
+        {
+         "c": "鐵",
+         "py": "tiě",
+         "zy": "ㄊㄧㄝˇ",
+         "tone": 3,
+         "en": "iron (\"tte\" sound)"
+        }
+       ]
+      }
+     ],
+     "nameEn": "Taisho black tea latte",
+     "variant": null,
+     "prices": {
+      "M": 50,
+      "L": 60
+     },
+     "tags": [
+      "recommended"
+     ],
+     "descEn": "Rich, bold black tea blend with fresh milk."
+    },
+    {
+     "id": "barley-latte",
+     "name": [
+      {
+       "w": "焙香",
+       "py": "bèixiāng",
+       "zy": "ㄅㄟˋ ㄒㄧㄤ",
+       "en": "roasty, toasted aroma",
+       "chars": [
+        {
+         "c": "焙",
+         "py": "bèi",
+         "zy": "ㄅㄟˋ",
+         "tone": 4,
+         "en": "roast"
+        },
+        {
+         "c": "香",
+         "py": "xiāng",
+         "zy": "ㄒㄧㄤ",
+         "tone": 1,
+         "en": "fragrant"
+        }
+       ]
+      },
+      {
+       "w": "大麥",
+       "py": "dàmài",
+       "zy": "ㄉㄚˋ ㄇㄞˋ",
+       "en": "barley",
+       "chars": [
+        {
+         "c": "大",
+         "py": "dà",
+         "zy": "ㄉㄚˋ",
+         "tone": 4,
+         "en": "big"
+        },
+        {
+         "c": "麥",
+         "py": "mài",
+         "zy": "ㄇㄞˋ",
+         "tone": 4,
+         "en": "wheat/grain"
+        }
+       ]
+      },
+      {
+       "w": "拿鐵",
+       "py": "nátiě",
+       "zy": "ㄋㄚˊ ㄊㄧㄝˇ",
+       "en": "latte (sound loan); on tea menus = tea + milk",
+       "chars": [
+        {
+         "c": "拿",
+         "py": "ná",
+         "zy": "ㄋㄚˊ",
+         "tone": 2,
+         "en": "take (\"la\" sound)"
+        },
+        {
+         "c": "鐵",
+         "py": "tiě",
+         "zy": "ㄊㄧㄝˇ",
+         "tone": 3,
+         "en": "iron (\"tte\" sound)"
+        }
+       ]
+      }
+     ],
+     "nameEn": "Roasted barley latte",
+     "variant": null,
+     "prices": {
+      "M": 45,
+      "L": 55
+     },
+     "tags": [
+      "caffeineFree"
+     ],
+     "descEn": "Nutty roasted barley with fresh milk. No caffeine."
+    },
+    {
+     "id": "jasmine-latte",
+     "name": [
+      {
+       "w": "茉香",
+       "py": "mòxiāng",
+       "zy": "ㄇㄛˋ ㄒㄧㄤ",
+       "en": "jasmine-scented (short for 茉莉香)",
+       "chars": [
+        {
+         "c": "茉",
+         "py": "mò",
+         "zy": "ㄇㄛˋ",
+         "tone": 4,
+         "en": "jasmine (short for 茉莉)"
+        },
+        {
+         "c": "香",
+         "py": "xiāng",
+         "zy": "ㄒㄧㄤ",
+         "tone": 1,
+         "en": "fragrant"
+        }
+       ]
+      },
+      {
+       "w": "綠茶",
+       "py": "lǜchá",
+       "zy": "ㄌㄩˋ ㄔㄚˊ",
+       "en": "green tea",
+       "chars": [
+        {
+         "c": "綠",
+         "py": "lǜ",
+         "zy": "ㄌㄩˋ",
+         "tone": 4,
+         "en": "green"
+        },
+        {
+         "c": "茶",
+         "py": "chá",
+         "zy": "ㄔㄚˊ",
+         "tone": 2,
+         "en": "tea"
+        }
+       ]
+      },
+      {
+       "w": "拿鐵",
+       "py": "nátiě",
+       "zy": "ㄋㄚˊ ㄊㄧㄝˇ",
+       "en": "latte (sound loan); on tea menus = tea + milk",
+       "chars": [
+        {
+         "c": "拿",
+         "py": "ná",
+         "zy": "ㄋㄚˊ",
+         "tone": 2,
+         "en": "take (\"la\" sound)"
+        },
+        {
+         "c": "鐵",
+         "py": "tiě",
+         "zy": "ㄊㄧㄝˇ",
+         "tone": 3,
+         "en": "iron (\"tte\" sound)"
+        }
+       ]
+      }
+     ],
+     "nameEn": "Jasmine green tea latte",
+     "variant": [
+      {
+       "w": "可換",
+       "py": "kěhuàn",
+       "zy": "ㄎㄜˇ ㄏㄨㄢˋ",
+       "en": "can be swapped for",
+       "chars": [
+        {
+         "c": "可",
+         "py": "kě",
+         "zy": "ㄎㄜˇ",
+         "tone": 3,
+         "en": "can, may"
+        },
+        {
+         "c": "換",
+         "py": "huàn",
+         "zy": "ㄏㄨㄢˋ",
+         "tone": 4,
+         "en": "swap, change"
+        }
+       ]
+      },
+      {
+       "w": "青茶",
+       "py": "qīngchá",
+       "zy": "ㄑㄧㄥ ㄔㄚˊ",
+       "en": "qingcha: a lightly oxidized oolong-style tea; Taiwan menus use 青茶 for a light, floral \"green\" oolong",
+       "chars": [
+        {
+         "c": "青",
+         "py": "qīng",
+         "zy": "ㄑㄧㄥ",
+         "tone": 1,
+         "en": "blue-green, verdant"
+        },
+        {
+         "c": "茶",
+         "py": "chá",
+         "zy": "ㄔㄚˊ",
+         "tone": 2,
+         "en": "tea"
+        }
+       ]
+      }
+     ],
+     "prices": {
+      "M": 45,
+      "L": 55
+     },
+     "tags": [],
+     "descEn": "Floral jasmine green tea with fresh milk."
+    },
+    {
+     "id": "oolong-latte",
+     "name": [
+      {
+       "w": "琥珀",
+       "py": "hǔpò",
+       "zy": "ㄏㄨˇ ㄆㄛˋ",
+       "en": "amber (describes the tea's color)",
+       "chars": [
+        {
+         "c": "琥",
+         "py": "hǔ",
+         "zy": "ㄏㄨˇ",
+         "tone": 3,
+         "en": "amber (1st half of 琥珀)"
+        },
+        {
+         "c": "珀",
+         "py": "pò",
+         "zy": "ㄆㄛˋ",
+         "tone": 4,
+         "en": "amber (2nd half of 琥珀)"
+        }
+       ]
+      },
+      {
+       "w": "烏龍",
+       "py": "wūlóng",
+       "zy": "ㄨ ㄌㄨㄥˊ",
+       "en": "oolong (lit. \"black dragon\")",
+       "chars": [
+        {
+         "c": "烏",
+         "py": "wū",
+         "zy": "ㄨ",
+         "tone": 1,
+         "en": "black (lit. crow)"
+        },
+        {
+         "c": "龍",
+         "py": "lóng",
+         "zy": "ㄌㄨㄥˊ",
+         "tone": 2,
+         "en": "dragon"
+        }
+       ]
+      },
+      {
+       "w": "拿鐵",
+       "py": "nátiě",
+       "zy": "ㄋㄚˊ ㄊㄧㄝˇ",
+       "en": "latte (sound loan); on tea menus = tea + milk",
+       "chars": [
+        {
+         "c": "拿",
+         "py": "ná",
+         "zy": "ㄋㄚˊ",
+         "tone": 2,
+         "en": "take (\"la\" sound)"
+        },
+        {
+         "c": "鐵",
+         "py": "tiě",
+         "zy": "ㄊㄧㄝˇ",
+         "tone": 3,
+         "en": "iron (\"tte\" sound)"
+        }
+       ]
+      }
+     ],
+     "nameEn": "Amber oolong latte",
+     "variant": null,
+     "prices": {
+      "M": 45,
+      "L": 55
+     },
+     "tags": [],
+     "descEn": "Roasty oolong tea with fresh milk."
+    },
+    {
+     "id": "soy-black-tea",
+     "name": [
+      {
+       "w": "醇濃",
+       "py": "chúnnóng",
+       "zy": "ㄔㄨㄣˊ ㄋㄨㄥˊ",
+       "en": "rich and full-bodied",
+       "chars": [
+        {
+         "c": "醇",
+         "py": "chún",
+         "zy": "ㄔㄨㄣˊ",
+         "tone": 2,
+         "en": "mellow, rich"
+        },
+        {
+         "c": "濃",
+         "py": "nóng",
+         "zy": "ㄋㄨㄥˊ",
+         "tone": 2,
+         "en": "thick, strong"
+        }
+       ]
+      },
+      {
+       "w": "紅茶",
+       "py": "hóngchá",
+       "zy": "ㄏㄨㄥˊ ㄔㄚˊ",
+       "en": "black tea (lit. \"red tea\")",
+       "chars": [
+        {
+         "c": "紅",
+         "py": "hóng",
+         "zy": "ㄏㄨㄥˊ",
+         "tone": 2,
+         "en": "red"
+        },
+        {
+         "c": "茶",
+         "py": "chá",
+         "zy": "ㄔㄚˊ",
+         "tone": 2,
+         "en": "tea"
+        }
+       ]
+      },
+      {
+       "w": "鮮豆奶",
+       "py": "xiāndòunǎi",
+       "zy": "ㄒㄧㄢ ㄉㄡˋ ㄋㄞˇ",
+       "en": "fresh soy milk",
+       "chars": [
+        {
+         "c": "鮮",
+         "py": "xiān",
+         "zy": "ㄒㄧㄢ",
+         "tone": 1,
+         "en": "fresh"
+        },
+        {
+         "c": "豆",
+         "py": "dòu",
+         "zy": "ㄉㄡˋ",
+         "tone": 4,
+         "en": "bean"
+        },
+        {
+         "c": "奶",
+         "py": "nǎi",
+         "zy": "ㄋㄞˇ",
+         "tone": 3,
+         "en": "milk"
+        }
+       ]
+      }
+     ],
+     "nameEn": "Rich black tea with fresh soy milk",
+     "variant": [
+      {
+       "w": "可換",
+       "py": "kěhuàn",
+       "zy": "ㄎㄜˇ ㄏㄨㄢˋ",
+       "en": "can be swapped for",
+       "chars": [
+        {
+         "c": "可",
+         "py": "kě",
+         "zy": "ㄎㄜˇ",
+         "tone": 3,
+         "en": "can, may"
+        },
+        {
+         "c": "換",
+         "py": "huàn",
+         "zy": "ㄏㄨㄢˋ",
+         "tone": 4,
+         "en": "swap, change"
+        }
+       ]
+      },
+      {
+       "w": "茶底",
+       "py": "chádǐ",
+       "zy": "ㄔㄚˊ ㄉㄧˇ",
+       "en": "tea base",
+       "chars": [
+        {
+         "c": "茶",
+         "py": "chá",
+         "zy": "ㄔㄚˊ",
+         "tone": 2,
+         "en": "tea"
+        },
+        {
+         "c": "底",
+         "py": "dǐ",
+         "zy": "ㄉㄧˇ",
+         "tone": 3,
+         "en": "base, bottom"
+        }
+       ]
+      }
+     ],
+     "prices": {
+      "L": 55
+     },
+     "tags": [
+      "recommended"
+     ],
+     "descEn": "Strong black tea mixed with soy milk instead of cow's milk."
+    }
+   ]
+  },
+  {
+   "id": "chewy",
+   "title": [
+    {
+     "w": "嚼對",
+     "py": "jiáoduì",
+     "zy": "ㄐㄧㄠˊ ㄉㄨㄟˋ",
+     "en": "pun on 絕對 juéduì \"absolutely\": 嚼 \"chew\" = these drinks have chewy toppings",
+     "chars": [
+      {
+       "c": "嚼",
+       "py": "jiáo",
+       "zy": "ㄐㄧㄠˊ",
+       "tone": 2,
+       "en": "chew"
+      },
+      {
+       "c": "對",
+       "py": "duì",
+       "zy": "ㄉㄨㄟˋ",
+       "tone": 4,
+       "en": "right (from 絕對 \"absolutely\")"
+      }
+     ]
+    },
+    {
+     "w": "推薦",
+     "py": "tuījiàn",
+     "zy": "ㄊㄨㄟ ㄐㄧㄢˋ",
+     "en": "recommended, recommendation",
+     "chars": [
+      {
+       "c": "推",
+       "py": "tuī",
+       "zy": "ㄊㄨㄟ",
+       "tone": 1,
+       "en": "push"
+      },
+      {
+       "c": "薦",
+       "py": "jiàn",
+       "zy": "ㄐㄧㄢˋ",
+       "tone": 4,
+       "en": "recommend"
+      }
+     ]
+    }
+   ],
+   "titleEn": "Chewy picks (pun: \"absolutely recommended\")",
+   "sizes": [
+    "M",
+    "L"
+   ],
+   "note": null,
+   "items": [
+    {
+     "id": "pearl-black-latte",
+     "name": [
+      {
+       "w": "珍珠",
+       "py": "zhēnzhū",
+       "zy": "ㄓㄣ ㄓㄨ",
+       "en": "tapioca pearls (lit. \"pearls\"), i.e. boba",
+       "chars": [
+        {
+         "c": "珍",
+         "py": "zhēn",
+         "zy": "ㄓㄣ",
+         "tone": 1,
+         "en": "precious"
+        },
+        {
+         "c": "珠",
+         "py": "zhū",
+         "zy": "ㄓㄨ",
+         "tone": 1,
+         "en": "pearl, bead"
+        }
+       ]
+      },
+      {
+       "w": "紅茶",
+       "py": "hóngchá",
+       "zy": "ㄏㄨㄥˊ ㄔㄚˊ",
+       "en": "black tea (lit. \"red tea\")",
+       "chars": [
+        {
+         "c": "紅",
+         "py": "hóng",
+         "zy": "ㄏㄨㄥˊ",
+         "tone": 2,
+         "en": "red"
+        },
+        {
+         "c": "茶",
+         "py": "chá",
+         "zy": "ㄔㄚˊ",
+         "tone": 2,
+         "en": "tea"
+        }
+       ]
+      },
+      {
+       "w": "拿鐵",
+       "py": "nátiě",
+       "zy": "ㄋㄚˊ ㄊㄧㄝˇ",
+       "en": "latte (sound loan); on tea menus = tea + milk",
+       "chars": [
+        {
+         "c": "拿",
+         "py": "ná",
+         "zy": "ㄋㄚˊ",
+         "tone": 2,
+         "en": "take (\"la\" sound)"
+        },
+        {
+         "c": "鐵",
+         "py": "tiě",
+         "zy": "ㄊㄧㄝˇ",
+         "tone": 3,
+         "en": "iron (\"tte\" sound)"
+        }
+       ]
+      }
+     ],
+     "nameEn": "Boba black tea latte",
+     "variant": [
+      {
+       "w": "娜杯",
+       "py": "nàbēi",
+       "zy": "ㄋㄚˋ ㄅㄟ",
+       "en": "Nabei: a black-tea name (a transliteration, not a real word); just read it as a brand of tea",
+       "chars": [
+        {
+         "c": "娜",
+         "py": "nà",
+         "zy": "ㄋㄚˋ",
+         "tone": 4,
+         "en": "\"na\" (used for its sound)"
+        },
+        {
+         "c": "杯",
+         "py": "bēi",
+         "zy": "ㄅㄟ",
+         "tone": 1,
+         "en": "\"bei\" (sound; lit. cup)"
+        }
+       ]
+      },
+      {
+       "w": "/",
+       "en": "or"
+      },
+      {
+       "w": "伯爵",
+       "py": "bójué",
+       "zy": "ㄅㄛˊ ㄐㄩㄝˊ",
+       "en": "Earl Grey (lit. \"earl\", the noble title)",
+       "chars": [
+        {
+         "c": "伯",
+         "py": "bó",
+         "zy": "ㄅㄛˊ",
+         "tone": 2,
+         "en": "earl, count"
+        },
+        {
+         "c": "爵",
+         "py": "jué",
+         "zy": "ㄐㄩㄝˊ",
+         "tone": 2,
+         "en": "noble rank"
+        }
+       ]
+      },
+      {
+       "w": "/",
+       "en": "or"
+      },
+      {
+       "w": "大正",
+       "py": "Dàzhèng",
+       "zy": "ㄉㄚˋ ㄓㄥˋ",
+       "en": "Taisho: a Japanese era name (1912-26); here the name of a black-tea blend",
+       "chars": [
+        {
+         "c": "大",
+         "py": "dà",
+         "zy": "ㄉㄚˋ",
+         "tone": 4,
+         "en": "great"
+        },
+        {
+         "c": "正",
+         "py": "zhèng",
+         "zy": "ㄓㄥˋ",
+         "tone": 4,
+         "en": "upright, proper"
+        }
+       ]
+      }
+     ],
+     "prices": {
+      "M": 60,
+      "L": 70
+     },
+     "tags": [
+      "recommended"
+     ],
+     "descEn": "The classic bubble milk tea: black tea, fresh milk, chewy pearls."
+    },
+    {
+     "id": "lemon-honey-jelly",
+     "name": [
+      {
+       "w": "檸檬",
+       "py": "níngméng",
+       "zy": "ㄋㄧㄥˊ ㄇㄥˊ",
+       "en": "lemon",
+       "chars": [
+        {
+         "c": "檸",
+         "py": "níng",
+         "zy": "ㄋㄧㄥˊ",
+         "tone": 2,
+         "en": "lemon (1st half of 檸檬)"
+        },
+        {
+         "c": "檬",
+         "py": "méng",
+         "zy": "ㄇㄥˊ",
+         "tone": 2,
+         "en": "lemon (2nd half of 檸檬)"
+        }
+       ]
+      },
+      {
+       "w": "蜜",
+       "py": "mì",
+       "zy": "ㄇㄧˋ",
+       "en": "honey",
+       "chars": [
+        {
+         "c": "蜜",
+         "py": "mì",
+         "zy": "ㄇㄧˋ",
+         "tone": 4,
+         "en": "honey"
+        }
+       ]
+      },
+      {
+       "w": "Q",
+       "en": "Q = chewy, springy (Taiwanese slang from Hokkien \"khiū\")"
+      },
+      {
+       "w": "晶凍",
+       "py": "jīngdòng",
+       "zy": "ㄐㄧㄥ ㄉㄨㄥˋ",
+       "en": "jelly cubes (lit. \"crystal jelly\")",
+       "chars": [
+        {
+         "c": "晶",
+         "py": "jīng",
+         "zy": "ㄐㄧㄥ",
+         "tone": 1,
+         "en": "crystal"
+        },
+        {
+         "c": "凍",
+         "py": "dòng",
+         "zy": "ㄉㄨㄥˋ",
+         "tone": 4,
+         "en": "jelly; to freeze"
+        }
+       ]
+      }
+     ],
+     "nameEn": "Lemon honey chewy jelly",
+     "variant": null,
+     "prices": {
+      "L": 65
+     },
+     "tags": [
+      "new"
+     ],
+     "descEn": "Tangy lemon drink with honey and chewy jelly cubes."
+    },
+    {
+     "id": "honey-jasmine-latte",
+     "name": [
+      {
+       "w": "蜜",
+       "py": "mì",
+       "zy": "ㄇㄧˋ",
+       "en": "honey",
+       "chars": [
+        {
+         "c": "蜜",
+         "py": "mì",
+         "zy": "ㄇㄧˋ",
+         "tone": 4,
+         "en": "honey"
+        }
+       ]
+      },
+      {
+       "w": "Q",
+       "en": "Q = chewy, springy (Taiwanese slang from Hokkien \"khiū\")"
+      },
+      {
+       "w": "茉香",
+       "py": "mòxiāng",
+       "zy": "ㄇㄛˋ ㄒㄧㄤ",
+       "en": "jasmine-scented (short for 茉莉香)",
+       "chars": [
+        {
+         "c": "茉",
+         "py": "mò",
+         "zy": "ㄇㄛˋ",
+         "tone": 4,
+         "en": "jasmine (short for 茉莉)"
+        },
+        {
+         "c": "香",
+         "py": "xiāng",
+         "zy": "ㄒㄧㄤ",
+         "tone": 1,
+         "en": "fragrant"
+        }
+       ]
+      },
+      {
+       "w": "拿鐵",
+       "py": "nátiě",
+       "zy": "ㄋㄚˊ ㄊㄧㄝˇ",
+       "en": "latte (sound loan); on tea menus = tea + milk",
+       "chars": [
+        {
+         "c": "拿",
+         "py": "ná",
+         "zy": "ㄋㄚˊ",
+         "tone": 2,
+         "en": "take (\"la\" sound)"
+        },
+        {
+         "c": "鐵",
+         "py": "tiě",
+         "zy": "ㄊㄧㄝˇ",
+         "tone": 3,
+         "en": "iron (\"tte\" sound)"
+        }
+       ]
+      }
+     ],
+     "nameEn": "Honey-chewy jasmine latte",
+     "variant": [
+      {
+       "w": "可換",
+       "py": "kěhuàn",
+       "zy": "ㄎㄜˇ ㄏㄨㄢˋ",
+       "en": "can be swapped for",
+       "chars": [
+        {
+         "c": "可",
+         "py": "kě",
+         "zy": "ㄎㄜˇ",
+         "tone": 3,
+         "en": "can, may"
+        },
+        {
+         "c": "換",
+         "py": "huàn",
+         "zy": "ㄏㄨㄢˋ",
+         "tone": 4,
+         "en": "swap, change"
+        }
+       ]
+      },
+      {
+       "w": "大麥",
+       "py": "dàmài",
+       "zy": "ㄉㄚˋ ㄇㄞˋ",
+       "en": "barley",
+       "chars": [
+        {
+         "c": "大",
+         "py": "dà",
+         "zy": "ㄉㄚˋ",
+         "tone": 4,
+         "en": "big"
+        },
+        {
+         "c": "麥",
+         "py": "mài",
+         "zy": "ㄇㄞˋ",
+         "tone": 4,
+         "en": "wheat/grain"
+        }
+       ]
+      }
+     ],
+     "prices": {
+      "M": 75,
+      "L": 85
+     },
+     "tags": [
+      "new"
+     ],
+     "descEn": "Jasmine milk tea with sweet, chewy honey jelly bits."
+    },
+    {
+     "id": "taro-ball-jasmine-latte",
+     "name": [
+      {
+       "w": "芋圓",
+       "py": "yùyuán",
+       "zy": "ㄩˋ ㄩㄢˊ",
+       "en": "taro balls (chewy balls made of taro and starch)",
+       "chars": [
+        {
+         "c": "芋",
+         "py": "yù",
+         "zy": "ㄩˋ",
+         "tone": 4,
+         "en": "taro"
+        },
+        {
+         "c": "圓",
+         "py": "yuán",
+         "zy": "ㄩㄢˊ",
+         "tone": 2,
+         "en": "round; ball"
+        }
+       ]
+      },
+      {
+       "w": "茉香",
+       "py": "mòxiāng",
+       "zy": "ㄇㄛˋ ㄒㄧㄤ",
+       "en": "jasmine-scented (short for 茉莉香)",
+       "chars": [
+        {
+         "c": "茉",
+         "py": "mò",
+         "zy": "ㄇㄛˋ",
+         "tone": 4,
+         "en": "jasmine (short for 茉莉)"
+        },
+        {
+         "c": "香",
+         "py": "xiāng",
+         "zy": "ㄒㄧㄤ",
+         "tone": 1,
+         "en": "fragrant"
+        }
+       ]
+      },
+      {
+       "w": "綠茶",
+       "py": "lǜchá",
+       "zy": "ㄌㄩˋ ㄔㄚˊ",
+       "en": "green tea",
+       "chars": [
+        {
+         "c": "綠",
+         "py": "lǜ",
+         "zy": "ㄌㄩˋ",
+         "tone": 4,
+         "en": "green"
+        },
+        {
+         "c": "茶",
+         "py": "chá",
+         "zy": "ㄔㄚˊ",
+         "tone": 2,
+         "en": "tea"
+        }
+       ]
+      },
+      {
+       "w": "拿鐵",
+       "py": "nátiě",
+       "zy": "ㄋㄚˊ ㄊㄧㄝˇ",
+       "en": "latte (sound loan); on tea menus = tea + milk",
+       "chars": [
+        {
+         "c": "拿",
+         "py": "ná",
+         "zy": "ㄋㄚˊ",
+         "tone": 2,
+         "en": "take (\"la\" sound)"
+        },
+        {
+         "c": "鐵",
+         "py": "tiě",
+         "zy": "ㄊㄧㄝˇ",
+         "tone": 3,
+         "en": "iron (\"tte\" sound)"
+        }
+       ]
+      }
+     ],
+     "nameEn": "Taro-ball jasmine green tea latte",
+     "variant": null,
+     "prices": {
+      "M": 60,
+      "L": 70
+     },
+     "tags": [],
+     "descEn": "Jasmine green milk tea with chewy taro balls."
+    },
+    {
+     "id": "taro-ball-taro-milk",
+     "name": [
+      {
+       "w": "手感",
+       "py": "shǒugǎn",
+       "zy": "ㄕㄡˇ ㄍㄢˇ",
+       "en": "hand-made feel, handmade",
+       "chars": [
+        {
+         "c": "手",
+         "py": "shǒu",
+         "zy": "ㄕㄡˇ",
+         "tone": 3,
+         "en": "hand"
+        },
+        {
+         "c": "感",
+         "py": "gǎn",
+         "zy": "ㄍㄢˇ",
+         "tone": 3,
+         "en": "feel"
+        }
+       ]
+      },
+      {
+       "w": "芋圓",
+       "py": "yùyuán",
+       "zy": "ㄩˋ ㄩㄢˊ",
+       "en": "taro balls (chewy balls made of taro and starch)",
+       "chars": [
+        {
+         "c": "芋",
+         "py": "yù",
+         "zy": "ㄩˋ",
+         "tone": 4,
+         "en": "taro"
+        },
+        {
+         "c": "圓",
+         "py": "yuán",
+         "zy": "ㄩㄢˊ",
+         "tone": 2,
+         "en": "round; ball"
+        }
+       ]
+      },
+      {
+       "w": "芋泥",
+       "py": "yùní",
+       "zy": "ㄩˋ ㄋㄧˊ",
+       "en": "mashed taro, taro paste",
+       "chars": [
+        {
+         "c": "芋",
+         "py": "yù",
+         "zy": "ㄩˋ",
+         "tone": 4,
+         "en": "taro"
+        },
+        {
+         "c": "泥",
+         "py": "ní",
+         "zy": "ㄋㄧˊ",
+         "tone": 2,
+         "en": "mud; paste, mash"
+        }
+       ]
+      },
+      {
+       "w": "鮮奶",
+       "py": "xiānnǎi",
+       "zy": "ㄒㄧㄢ ㄋㄞˇ",
+       "en": "fresh milk",
+       "chars": [
+        {
+         "c": "鮮",
+         "py": "xiān",
+         "zy": "ㄒㄧㄢ",
+         "tone": 1,
+         "en": "fresh"
+        },
+        {
+         "c": "奶",
+         "py": "nǎi",
+         "zy": "ㄋㄞˇ",
+         "tone": 3,
+         "en": "milk"
+        }
+       ]
+      }
+     ],
+     "nameEn": "Handmade taro balls with taro paste milk",
+     "variant": null,
+     "prices": {
+      "M": 75,
+      "L": 95
+     },
+     "tags": [
+      "caffeineFree"
+     ],
+     "descEn": "Thick mashed taro and chewy taro balls in fresh milk."
+    },
+    {
+     "id": "pearl-brown-sugar-milk",
+     "name": [
+      {
+       "w": "珍珠",
+       "py": "zhēnzhū",
+       "zy": "ㄓㄣ ㄓㄨ",
+       "en": "tapioca pearls (lit. \"pearls\"), i.e. boba",
+       "chars": [
+        {
+         "c": "珍",
+         "py": "zhēn",
+         "zy": "ㄓㄣ",
+         "tone": 1,
+         "en": "precious"
+        },
+        {
+         "c": "珠",
+         "py": "zhū",
+         "zy": "ㄓㄨ",
+         "tone": 1,
+         "en": "pearl, bead"
+        }
+       ]
+      },
+      {
+       "w": "手炒",
+       "py": "shǒuchǎo",
+       "zy": "ㄕㄡˇ ㄔㄠˇ",
+       "en": "hand-stir-fried (the brown sugar is cooked by hand in a wok)",
+       "chars": [
+        {
+         "c": "手",
+         "py": "shǒu",
+         "zy": "ㄕㄡˇ",
+         "tone": 3,
+         "en": "hand"
+        },
+        {
+         "c": "炒",
+         "py": "chǎo",
+         "zy": "ㄔㄠˇ",
+         "tone": 3,
+         "en": "stir-fry"
+        }
+       ]
+      },
+      {
+       "w": "黑糖",
+       "py": "hēitáng",
+       "zy": "ㄏㄟ ㄊㄤˊ",
+       "en": "brown sugar (lit. \"black sugar\")",
+       "chars": [
+        {
+         "c": "黑",
+         "py": "hēi",
+         "zy": "ㄏㄟ",
+         "tone": 1,
+         "en": "black"
+        },
+        {
+         "c": "糖",
+         "py": "táng",
+         "zy": "ㄊㄤˊ",
+         "tone": 2,
+         "en": "sugar"
+        }
+       ]
+      },
+      {
+       "w": "鮮奶",
+       "py": "xiānnǎi",
+       "zy": "ㄒㄧㄢ ㄋㄞˇ",
+       "en": "fresh milk",
+       "chars": [
+        {
+         "c": "鮮",
+         "py": "xiān",
+         "zy": "ㄒㄧㄢ",
+         "tone": 1,
+         "en": "fresh"
+        },
+        {
+         "c": "奶",
+         "py": "nǎi",
+         "zy": "ㄋㄞˇ",
+         "tone": 3,
+         "en": "milk"
+        }
+       ]
+      }
+     ],
+     "nameEn": "Boba brown sugar fresh milk",
+     "variant": null,
+     "prices": {
+      "M": 70,
+      "L": 90
+     },
+     "tags": [
+      "caffeineFree"
+     ],
+     "descEn": "Fresh milk with caramel-y brown sugar syrup and pearls. No tea."
+    },
+    {
+     "id": "double-q-oolong",
+     "name": [
+      {
+       "w": "雙",
+       "py": "shuāng",
+       "zy": "ㄕㄨㄤ",
+       "en": "double",
+       "chars": [
+        {
+         "c": "雙",
+         "py": "shuāng",
+         "zy": "ㄕㄨㄤ",
+         "tone": 1,
+         "en": "double, pair"
+        }
+       ]
+      },
+      {
+       "w": "Q",
+       "en": "Q = chewy, springy (Taiwanese slang from Hokkien \"khiū\")"
+      },
+      {
+       "w": "琥珀",
+       "py": "hǔpò",
+       "zy": "ㄏㄨˇ ㄆㄛˋ",
+       "en": "amber (describes the tea's color)",
+       "chars": [
+        {
+         "c": "琥",
+         "py": "hǔ",
+         "zy": "ㄏㄨˇ",
+         "tone": 3,
+         "en": "amber (1st half of 琥珀)"
+        },
+        {
+         "c": "珀",
+         "py": "pò",
+         "zy": "ㄆㄛˋ",
+         "tone": 4,
+         "en": "amber (2nd half of 琥珀)"
+        }
+       ]
+      },
+      {
+       "w": "烏龍",
+       "py": "wūlóng",
+       "zy": "ㄨ ㄌㄨㄥˊ",
+       "en": "oolong (lit. \"black dragon\")",
+       "chars": [
+        {
+         "c": "烏",
+         "py": "wū",
+         "zy": "ㄨ",
+         "tone": 1,
+         "en": "black (lit. crow)"
+        },
+        {
+         "c": "龍",
+         "py": "lóng",
+         "zy": "ㄌㄨㄥˊ",
+         "tone": 2,
+         "en": "dragon"
+        }
+       ]
+      },
+      {
+       "w": "拿鐵",
+       "py": "nátiě",
+       "zy": "ㄋㄚˊ ㄊㄧㄝˇ",
+       "en": "latte (sound loan); on tea menus = tea + milk",
+       "chars": [
+        {
+         "c": "拿",
+         "py": "ná",
+         "zy": "ㄋㄚˊ",
+         "tone": 2,
+         "en": "take (\"la\" sound)"
+        },
+        {
+         "c": "鐵",
+         "py": "tiě",
+         "zy": "ㄊㄧㄝˇ",
+         "tone": 3,
+         "en": "iron (\"tte\" sound)"
+        }
+       ]
+      }
+     ],
+     "nameEn": "Double-chewy amber oolong latte",
+     "variant": [
+      {
+       "w": "珍珠",
+       "py": "zhēnzhū",
+       "zy": "ㄓㄣ ㄓㄨ",
+       "en": "tapioca pearls (lit. \"pearls\"), i.e. boba",
+       "chars": [
+        {
+         "c": "珍",
+         "py": "zhēn",
+         "zy": "ㄓㄣ",
+         "tone": 1,
+         "en": "precious"
+        },
+        {
+         "c": "珠",
+         "py": "zhū",
+         "zy": "ㄓㄨ",
+         "tone": 1,
+         "en": "pearl, bead"
+        }
+       ]
+      },
+      {
+       "w": "+",
+       "en": "plus"
+      },
+      {
+       "w": "芋圓",
+       "py": "yùyuán",
+       "zy": "ㄩˋ ㄩㄢˊ",
+       "en": "taro balls (chewy balls made of taro and starch)",
+       "chars": [
+        {
+         "c": "芋",
+         "py": "yù",
+         "zy": "ㄩˋ",
+         "tone": 4,
+         "en": "taro"
+        },
+        {
+         "c": "圓",
+         "py": "yuán",
+         "zy": "ㄩㄢˊ",
+         "tone": 2,
+         "en": "round; ball"
+        }
+       ]
+      }
+     ],
+     "prices": {
+      "L": 80
+     },
+     "tags": [],
+     "descEn": "Oolong milk tea with two toppings: pearls and taro balls."
+    },
+    {
+     "id": "grass-jelly-winter-melon",
+     "name": [
+      {
+       "w": "仙草凍",
+       "py": "xiāncǎodòng",
+       "zy": "ㄒㄧㄢ ㄘㄠˇ ㄉㄨㄥˋ",
+       "en": "grass jelly (a dark herbal jelly; lit. \"immortal-herb jelly\")",
+       "chars": [
+        {
+         "c": "仙",
+         "py": "xiān",
+         "zy": "ㄒㄧㄢ",
+         "tone": 1,
+         "en": "immortal, fairy"
+        },
+        {
+         "c": "草",
+         "py": "cǎo",
+         "zy": "ㄘㄠˇ",
+         "tone": 3,
+         "en": "grass, herb"
+        },
+        {
+         "c": "凍",
+         "py": "dòng",
+         "zy": "ㄉㄨㄥˋ",
+         "tone": 4,
+         "en": "jelly; to freeze"
+        }
+       ]
+      },
+      {
+       "w": "冬瓜茶",
+       "py": "dōngguāchá",
+       "zy": "ㄉㄨㄥ ㄍㄨㄚ ㄔㄚˊ",
+       "en": "winter melon tea (a sweet, caramel-like drink; no actual tea)",
+       "chars": [
+        {
+         "c": "冬",
+         "py": "dōng",
+         "zy": "ㄉㄨㄥ",
+         "tone": 1,
+         "en": "winter"
+        },
+        {
+         "c": "瓜",
+         "py": "guā",
+         "zy": "ㄍㄨㄚ",
+         "tone": 1,
+         "en": "melon, gourd"
+        },
+        {
+         "c": "茶",
+         "py": "chá",
+         "zy": "ㄔㄚˊ",
+         "tone": 2,
+         "en": "tea"
+        }
+       ]
+      }
+     ],
+     "nameEn": "Grass jelly winter melon drink",
+     "variant": null,
+     "prices": {
+      "L": 40
+     },
+     "tags": [
+      "caffeineFree"
+     ],
+     "descEn": "Sweet winter melon drink with soft, herbal grass jelly."
+    }
+   ]
+  },
+  {
+   "id": "pure-tea",
+   "title": [
+    {
+     "w": "愛",
+     "py": "ài",
+     "zy": "ㄞˋ",
+     "en": "love(s)",
+     "chars": [
+      {
+       "c": "愛",
+       "py": "ài",
+       "zy": "ㄞˋ",
+       "tone": 4,
+       "en": "love"
+      }
+     ]
+    },
+    {
+     "w": "茶",
+     "py": "chá",
+     "zy": "ㄔㄚˊ",
+     "en": "tea",
+     "chars": [
+      {
+       "c": "茶",
+       "py": "chá",
+       "zy": "ㄔㄚˊ",
+       "tone": 2,
+       "en": "tea"
+      }
+     ]
+    },
+    {
+     "w": "的",
+     "py": "de",
+     "zy": "˙ㄉㄜ",
+     "en": "(links a description to a noun: \"the ... who ...\")",
+     "chars": [
+      {
+       "c": "的",
+       "py": "de",
+       "zy": "˙ㄉㄜ",
+       "tone": 5,
+       "en": "(possessive / 'who' particle)"
+      }
+     ]
+    },
+    {
+     "w": "牛",
+     "py": "niú",
+     "zy": "ㄋㄧㄡˊ",
+     "en": "cow",
+     "chars": [
+      {
+       "c": "牛",
+       "py": "niú",
+       "zy": "ㄋㄧㄡˊ",
+       "tone": 2,
+       "en": "cow, cattle"
+      }
+     ]
+    }
+   ],
+   "titleEn": "The cow who loves tea (pure teas)",
+   "sizes": [
+    "L"
+   ],
+   "note": null,
+   "items": [
+    {
+     "id": "nabei-black-tea",
+     "name": [
+      {
+       "w": "娜杯",
+       "py": "nàbēi",
+       "zy": "ㄋㄚˋ ㄅㄟ",
+       "en": "Nabei: a black-tea name (a transliteration, not a real word); just read it as a brand of tea",
+       "chars": [
+        {
+         "c": "娜",
+         "py": "nà",
+         "zy": "ㄋㄚˋ",
+         "tone": 4,
+         "en": "\"na\" (used for its sound)"
+        },
+        {
+         "c": "杯",
+         "py": "bēi",
+         "zy": "ㄅㄟ",
+         "tone": 1,
+         "en": "\"bei\" (sound; lit. cup)"
+        }
+       ]
+      },
+      {
+       "w": "紅茶",
+       "py": "hóngchá",
+       "zy": "ㄏㄨㄥˊ ㄔㄚˊ",
+       "en": "black tea (lit. \"red tea\")",
+       "chars": [
+        {
+         "c": "紅",
+         "py": "hóng",
+         "zy": "ㄏㄨㄥˊ",
+         "tone": 2,
+         "en": "red"
+        },
+        {
+         "c": "茶",
+         "py": "chá",
+         "zy": "ㄔㄚˊ",
+         "tone": 2,
+         "en": "tea"
+        }
+       ]
+      }
+     ],
+     "nameEn": "Nabei black tea",
+     "variant": null,
+     "prices": {
+      "L": 35
+     },
+     "tags": [],
+     "descEn": "Smooth, everyday black tea without milk."
+    },
+    {
+     "id": "earl-grey-tea",
+     "name": [
+      {
+       "w": "英倫",
+       "py": "Yīnglún",
+       "zy": "ㄧㄥ ㄌㄨㄣˊ",
+       "en": "English, British-style (lit. England + London)",
+       "chars": [
+        {
+         "c": "英",
+         "py": "yīng",
+         "zy": "ㄧㄥ",
+         "tone": 1,
+         "en": "England (short for 英國)"
+        },
+        {
+         "c": "倫",
+         "py": "lún",
+         "zy": "ㄌㄨㄣˊ",
+         "tone": 2,
+         "en": "London (short for 倫敦)"
+        }
+       ]
+      },
+      {
+       "w": "伯爵",
+       "py": "bójué",
+       "zy": "ㄅㄛˊ ㄐㄩㄝˊ",
+       "en": "Earl Grey (lit. \"earl\", the noble title)",
+       "chars": [
+        {
+         "c": "伯",
+         "py": "bó",
+         "zy": "ㄅㄛˊ",
+         "tone": 2,
+         "en": "earl, count"
+        },
+        {
+         "c": "爵",
+         "py": "jué",
+         "zy": "ㄐㄩㄝˊ",
+         "tone": 2,
+         "en": "noble rank"
+        }
+       ]
+      },
+      {
+       "w": "紅茶",
+       "py": "hóngchá",
+       "zy": "ㄏㄨㄥˊ ㄔㄚˊ",
+       "en": "black tea (lit. \"red tea\")",
+       "chars": [
+        {
+         "c": "紅",
+         "py": "hóng",
+         "zy": "ㄏㄨㄥˊ",
+         "tone": 2,
+         "en": "red"
+        },
+        {
+         "c": "茶",
+         "py": "chá",
+         "zy": "ㄔㄚˊ",
+         "tone": 2,
+         "en": "tea"
+        }
+       ]
+      }
+     ],
+     "nameEn": "English Earl Grey tea",
+     "variant": null,
+     "prices": {
+      "L": 35
+     },
+     "tags": [],
+     "descEn": "Black tea scented with bergamot, a citrus fruit."
+    },
+    {
+     "id": "taisho-black-tea",
+     "name": [
+      {
+       "w": "大正",
+       "py": "Dàzhèng",
+       "zy": "ㄉㄚˋ ㄓㄥˋ",
+       "en": "Taisho: a Japanese era name (1912-26); here the name of a black-tea blend",
+       "chars": [
+        {
+         "c": "大",
+         "py": "dà",
+         "zy": "ㄉㄚˋ",
+         "tone": 4,
+         "en": "great"
+        },
+        {
+         "c": "正",
+         "py": "zhèng",
+         "zy": "ㄓㄥˋ",
+         "tone": 4,
+         "en": "upright, proper"
+        }
+       ]
+      },
+      {
+       "w": "醇香",
+       "py": "chúnxiāng",
+       "zy": "ㄔㄨㄣˊ ㄒㄧㄤ",
+       "en": "mellow and fragrant",
+       "chars": [
+        {
+         "c": "醇",
+         "py": "chún",
+         "zy": "ㄔㄨㄣˊ",
+         "tone": 2,
+         "en": "mellow, rich"
+        },
+        {
+         "c": "香",
+         "py": "xiāng",
+         "zy": "ㄒㄧㄤ",
+         "tone": 1,
+         "en": "fragrant"
+        }
+       ]
+      },
+      {
+       "w": "紅茶",
+       "py": "hóngchá",
+       "zy": "ㄏㄨㄥˊ ㄔㄚˊ",
+       "en": "black tea (lit. \"red tea\")",
+       "chars": [
+        {
+         "c": "紅",
+         "py": "hóng",
+         "zy": "ㄏㄨㄥˊ",
+         "tone": 2,
+         "en": "red"
+        },
+        {
+         "c": "茶",
+         "py": "chá",
+         "zy": "ㄔㄚˊ",
+         "tone": 2,
+         "en": "tea"
+        }
+       ]
+      }
+     ],
+     "nameEn": "Taisho mellow black tea",
+     "variant": null,
+     "prices": {
+      "L": 35
+     },
+     "tags": [],
+     "descEn": "A bold, full-bodied black tea blend."
+    },
+    {
+     "id": "cassia-barley-tea",
+     "name": [
+      {
+       "w": "焙香",
+       "py": "bèixiāng",
+       "zy": "ㄅㄟˋ ㄒㄧㄤ",
+       "en": "roasty, toasted aroma",
+       "chars": [
+        {
+         "c": "焙",
+         "py": "bèi",
+         "zy": "ㄅㄟˋ",
+         "tone": 4,
+         "en": "roast"
+        },
+        {
+         "c": "香",
+         "py": "xiāng",
+         "zy": "ㄒㄧㄤ",
+         "tone": 1,
+         "en": "fragrant"
+        }
+       ]
+      },
+      {
+       "w": "決明",
+       "py": "juémíng",
+       "zy": "ㄐㄩㄝˊ ㄇㄧㄥˊ",
+       "en": "cassia seed (a roasted seed brewed as a caffeine-free tea)",
+       "chars": [
+        {
+         "c": "決",
+         "py": "jué",
+         "zy": "ㄐㄩㄝˊ",
+         "tone": 2,
+         "en": "decide (here part of a plant name)"
+        },
+        {
+         "c": "明",
+         "py": "míng",
+         "zy": "ㄇㄧㄥˊ",
+         "tone": 2,
+         "en": "bright"
+        }
+       ]
+      },
+      {
+       "w": "大麥",
+       "py": "dàmài",
+       "zy": "ㄉㄚˋ ㄇㄞˋ",
+       "en": "barley",
+       "chars": [
+        {
+         "c": "大",
+         "py": "dà",
+         "zy": "ㄉㄚˋ",
+         "tone": 4,
+         "en": "big"
+        },
+        {
+         "c": "麥",
+         "py": "mài",
+         "zy": "ㄇㄞˋ",
+         "tone": 4,
+         "en": "wheat/grain"
+        }
+       ]
+      }
+     ],
+     "nameEn": "Roasted cassia-barley tea",
+     "variant": null,
+     "prices": {
+      "L": 30
+     },
+     "tags": [
+      "caffeineFree"
+     ],
+     "descEn": "Nutty roasted grain tea. No caffeine."
+    },
+    {
+     "id": "qingcha",
+     "name": [
+      {
+       "w": "原片",
+       "py": "yuánpiàn",
+       "zy": "ㄩㄢˊ ㄆㄧㄢˋ",
+       "en": "whole-leaf (lit. \"original leaf\")",
+       "chars": [
+        {
+         "c": "原",
+         "py": "yuán",
+         "zy": "ㄩㄢˊ",
+         "tone": 2,
+         "en": "original"
+        },
+        {
+         "c": "片",
+         "py": "piàn",
+         "zy": "ㄆㄧㄢˋ",
+         "tone": 4,
+         "en": "piece, leaf"
+        }
+       ]
+      },
+      {
+       "w": "初露",
+       "py": "chūlù",
+       "zy": "ㄔㄨ ㄌㄨˋ",
+       "en": "first dew (poetic name for fresh, light tea)",
+       "chars": [
+        {
+         "c": "初",
+         "py": "chū",
+         "zy": "ㄔㄨ",
+         "tone": 1,
+         "en": "first, early"
+        },
+        {
+         "c": "露",
+         "py": "lù",
+         "zy": "ㄌㄨˋ",
+         "tone": 4,
+         "en": "dew"
+        }
+       ]
+      },
+      {
+       "w": "青茶",
+       "py": "qīngchá",
+       "zy": "ㄑㄧㄥ ㄔㄚˊ",
+       "en": "qingcha: a lightly oxidized oolong-style tea; Taiwan menus use 青茶 for a light, floral \"green\" oolong",
+       "chars": [
+        {
+         "c": "青",
+         "py": "qīng",
+         "zy": "ㄑㄧㄥ",
+         "tone": 1,
+         "en": "blue-green, verdant"
+        },
+        {
+         "c": "茶",
+         "py": "chá",
+         "zy": "ㄔㄚˊ",
+         "tone": 2,
+         "en": "tea"
+        }
+       ]
+      }
+     ],
+     "nameEn": "Whole-leaf light oolong",
+     "variant": null,
+     "prices": {
+      "L": 30
+     },
+     "tags": [],
+     "descEn": "Light, floral, refreshing oolong tea."
+    },
+    {
+     "id": "amber-oolong",
+     "name": [
+      {
+       "w": "琥珀",
+       "py": "hǔpò",
+       "zy": "ㄏㄨˇ ㄆㄛˋ",
+       "en": "amber (describes the tea's color)",
+       "chars": [
+        {
+         "c": "琥",
+         "py": "hǔ",
+         "zy": "ㄏㄨˇ",
+         "tone": 3,
+         "en": "amber (1st half of 琥珀)"
+        },
+        {
+         "c": "珀",
+         "py": "pò",
+         "zy": "ㄆㄛˋ",
+         "tone": 4,
+         "en": "amber (2nd half of 琥珀)"
+        }
+       ]
+      },
+      {
+       "w": "高峰",
+       "py": "gāofēng",
+       "zy": "ㄍㄠ ㄈㄥ",
+       "en": "high peak (high-mountain grown)",
+       "chars": [
+        {
+         "c": "高",
+         "py": "gāo",
+         "zy": "ㄍㄠ",
+         "tone": 1,
+         "en": "high"
+        },
+        {
+         "c": "峰",
+         "py": "fēng",
+         "zy": "ㄈㄥ",
+         "tone": 1,
+         "en": "peak"
+        }
+       ]
+      },
+      {
+       "w": "烏龍",
+       "py": "wūlóng",
+       "zy": "ㄨ ㄌㄨㄥˊ",
+       "en": "oolong (lit. \"black dragon\")",
+       "chars": [
+        {
+         "c": "烏",
+         "py": "wū",
+         "zy": "ㄨ",
+         "tone": 1,
+         "en": "black (lit. crow)"
+        },
+        {
+         "c": "龍",
+         "py": "lóng",
+         "zy": "ㄌㄨㄥˊ",
+         "tone": 2,
+         "en": "dragon"
+        }
+       ]
+      }
+     ],
+     "nameEn": "Amber high-mountain oolong",
+     "variant": null,
+     "prices": {
+      "L": 30
+     },
+     "tags": [],
+     "descEn": "Roasty, smooth high-mountain oolong."
+    },
+    {
+     "id": "jasmine-green-tea",
+     "name": [
+      {
+       "w": "茉莉",
+       "py": "mòlì",
+       "zy": "ㄇㄛˋ ㄌㄧˋ",
+       "en": "jasmine",
+       "chars": [
+        {
+         "c": "茉",
+         "py": "mò",
+         "zy": "ㄇㄛˋ",
+         "tone": 4,
+         "en": "jasmine (1st half of 茉莉)"
+        },
+        {
+         "c": "莉",
+         "py": "lì",
+         "zy": "ㄌㄧˋ",
+         "tone": 4,
+         "en": "jasmine (2nd half of 茉莉)"
+        }
+       ]
+      },
+      {
+       "w": "原淬",
+       "py": "yuáncuì",
+       "zy": "ㄩㄢˊ ㄘㄨㄟˋ",
+       "en": "purely extracted (a poetic menu word: \"refined from the original\")",
+       "chars": [
+        {
+         "c": "原",
+         "py": "yuán",
+         "zy": "ㄩㄢˊ",
+         "tone": 2,
+         "en": "original"
+        },
+        {
+         "c": "淬",
+         "py": "cuì",
+         "zy": "ㄘㄨㄟˋ",
+         "tone": 4,
+         "en": "quench, temper (refine)"
+        }
+       ]
+      },
+      {
+       "w": "綠茶",
+       "py": "lǜchá",
+       "zy": "ㄌㄩˋ ㄔㄚˊ",
+       "en": "green tea",
+       "chars": [
+        {
+         "c": "綠",
+         "py": "lǜ",
+         "zy": "ㄌㄩˋ",
+         "tone": 4,
+         "en": "green"
+        },
+        {
+         "c": "茶",
+         "py": "chá",
+         "zy": "ㄔㄚˊ",
+         "tone": 2,
+         "en": "tea"
+        }
+       ]
+      }
+     ],
+     "nameEn": "Jasmine green tea",
+     "variant": null,
+     "prices": {
+      "L": 30
+     },
+     "tags": [],
+     "descEn": "Classic fragrant jasmine green tea."
+    },
+    {
+     "id": "winter-melon-tea",
+     "name": [
+      {
+       "w": "原鄉",
+       "py": "yuánxiāng",
+       "zy": "ㄩㄢˊ ㄒㄧㄤ",
+       "en": "hometown-style, old-fashioned",
+       "chars": [
+        {
+         "c": "原",
+         "py": "yuán",
+         "zy": "ㄩㄢˊ",
+         "tone": 2,
+         "en": "original"
+        },
+        {
+         "c": "鄉",
+         "py": "xiāng",
+         "zy": "ㄒㄧㄤ",
+         "tone": 1,
+         "en": "countryside, hometown"
+        }
+       ]
+      },
+      {
+       "w": "冬瓜茶",
+       "py": "dōngguāchá",
+       "zy": "ㄉㄨㄥ ㄍㄨㄚ ㄔㄚˊ",
+       "en": "winter melon tea (a sweet, caramel-like drink; no actual tea)",
+       "chars": [
+        {
+         "c": "冬",
+         "py": "dōng",
+         "zy": "ㄉㄨㄥ",
+         "tone": 1,
+         "en": "winter"
+        },
+        {
+         "c": "瓜",
+         "py": "guā",
+         "zy": "ㄍㄨㄚ",
+         "tone": 1,
+         "en": "melon, gourd"
+        },
+        {
+         "c": "茶",
+         "py": "chá",
+         "zy": "ㄔㄚˊ",
+         "tone": 2,
+         "en": "tea"
+        }
+       ]
+      }
+     ],
+     "nameEn": "Old-fashioned winter melon drink",
+     "variant": null,
+     "prices": {
+      "L": 30
+     },
+     "tags": [
+      "caffeineFree"
+     ],
+     "descEn": "Sweet, caramel-like winter melon drink. No tea, no caffeine."
+    },
+    {
+     "id": "cold-brew-jade",
+     "name": [
+      {
+       "w": "青採",
+       "py": "qīngcǎi",
+       "zy": "ㄑㄧㄥ ㄘㄞˇ",
+       "en": "freshly picked (lit. \"picked green\")",
+       "chars": [
+        {
+         "c": "青",
+         "py": "qīng",
+         "zy": "ㄑㄧㄥ",
+         "tone": 1,
+         "en": "blue-green"
+        },
+        {
+         "c": "採",
+         "py": "cǎi",
+         "zy": "ㄘㄞˇ",
+         "tone": 3,
+         "en": "pick, pluck"
+        }
+       ]
+      },
+      {
+       "w": "翠玉",
+       "py": "cuìyù",
+       "zy": "ㄘㄨㄟˋ ㄩˋ",
+       "en": "Tsuiyu (Jade Oolong, Taiwan tea cultivar TTES No. 13; lit. \"emerald jade\")",
+       "chars": [
+        {
+         "c": "翠",
+         "py": "cuì",
+         "zy": "ㄘㄨㄟˋ",
+         "tone": 4,
+         "en": "emerald green"
+        },
+        {
+         "c": "玉",
+         "py": "yù",
+         "zy": "ㄩˋ",
+         "tone": 4,
+         "en": "jade"
+        }
+       ]
+      }
+     ],
+     "nameEn": "Cold-brew Jade Oolong",
+     "variant": [
+      {
+       "w": "杯裝",
+       "py": "bēizhuāng",
+       "zy": "ㄅㄟ ㄓㄨㄤ",
+       "en": "in a cup, pre-packed in cups",
+       "chars": [
+        {
+         "c": "杯",
+         "py": "bēi",
+         "zy": "ㄅㄟ",
+         "tone": 1,
+         "en": "cup"
+        },
+        {
+         "c": "裝",
+         "py": "zhuāng",
+         "zy": "ㄓㄨㄤ",
+         "tone": 1,
+         "en": "pack, hold"
+        }
+       ]
+      },
+      {
+       "w": "冷泡",
+       "py": "lěngpào",
+       "zy": "ㄌㄥˇ ㄆㄠˋ",
+       "en": "cold brew",
+       "chars": [
+        {
+         "c": "冷",
+         "py": "lěng",
+         "zy": "ㄌㄥˇ",
+         "tone": 3,
+         "en": "cold"
+        },
+        {
+         "c": "泡",
+         "py": "pào",
+         "zy": "ㄆㄠˋ",
+         "tone": 4,
+         "en": "steep, soak"
+        }
+       ]
+      },
+      {
+       "w": "|",
+       "en": "and"
+      },
+      {
+       "w": "無糖",
+       "py": "wútáng",
+       "zy": "ㄨˊ ㄊㄤˊ",
+       "en": "no sugar, unsweetened",
+       "chars": [
+        {
+         "c": "無",
+         "py": "wú",
+         "zy": "ㄨˊ",
+         "tone": 2,
+         "en": "without, no"
+        },
+        {
+         "c": "糖",
+         "py": "táng",
+         "zy": "ㄊㄤˊ",
+         "tone": 2,
+         "en": "sugar"
+        }
+       ]
+      }
+     ],
+     "prices": {
+      "L": 40
+     },
+     "tags": [
+      "coldOnly"
+     ],
+     "descEn": "Unsweetened cold-brew oolong, sold pre-packed in a cup."
+    }
+   ]
+  },
+  {
+   "id": "specials",
+   "title": [
+    {
+     "w": "手作",
+     "py": "shǒuzuò",
+     "zy": "ㄕㄡˇ ㄗㄨㄛˋ",
+     "en": "handmade",
+     "chars": [
+      {
+       "c": "手",
+       "py": "shǒu",
+       "zy": "ㄕㄡˇ",
+       "tone": 3,
+       "en": "hand"
+      },
+      {
+       "c": "作",
+       "py": "zuò",
+       "zy": "ㄗㄨㄛˋ",
+       "tone": 4,
+       "en": "make"
+      }
+     ]
+    },
+    {
+     "w": "特調",
+     "py": "tèdiào",
+     "zy": "ㄊㄜˋ ㄉㄧㄠˋ",
+     "en": "special blend (signature mixed drinks)",
+     "chars": [
+      {
+       "c": "特",
+       "py": "tè",
+       "zy": "ㄊㄜˋ",
+       "tone": 4,
+       "en": "special"
+      },
+      {
+       "c": "調",
+       "py": "diào",
+       "zy": "ㄉㄧㄠˋ",
+       "tone": 4,
+       "en": "blend, mix"
+      }
+     ]
+    }
+   ],
+   "titleEn": "Handmade specials",
+   "sizes": [
+    "L"
+   ],
+   "note": null,
+   "items": [
+    {
+     "id": "honey-lemon-jelly",
+     "name": [
+      {
+       "w": "蜂蜜",
+       "py": "fēngmì",
+       "zy": "ㄈㄥ ㄇㄧˋ",
+       "en": "honey",
+       "chars": [
+        {
+         "c": "蜂",
+         "py": "fēng",
+         "zy": "ㄈㄥ",
+         "tone": 1,
+         "en": "bee"
+        },
+        {
+         "c": "蜜",
+         "py": "mì",
+         "zy": "ㄇㄧˋ",
+         "tone": 4,
+         "en": "honey"
+        }
+       ]
+      },
+      {
+       "w": "檸檬",
+       "py": "níngméng",
+       "zy": "ㄋㄧㄥˊ ㄇㄥˊ",
+       "en": "lemon",
+       "chars": [
+        {
+         "c": "檸",
+         "py": "níng",
+         "zy": "ㄋㄧㄥˊ",
+         "tone": 2,
+         "en": "lemon (1st half of 檸檬)"
+        },
+        {
+         "c": "檬",
+         "py": "méng",
+         "zy": "ㄇㄥˊ",
+         "tone": 2,
+         "en": "lemon (2nd half of 檸檬)"
+        }
+       ]
+      },
+      {
+       "w": "晶凍",
+       "py": "jīngdòng",
+       "zy": "ㄐㄧㄥ ㄉㄨㄥˋ",
+       "en": "jelly cubes (lit. \"crystal jelly\")",
+       "chars": [
+        {
+         "c": "晶",
+         "py": "jīng",
+         "zy": "ㄐㄧㄥ",
+         "tone": 1,
+         "en": "crystal"
+        },
+        {
+         "c": "凍",
+         "py": "dòng",
+         "zy": "ㄉㄨㄥˋ",
+         "tone": 4,
+         "en": "jelly; to freeze"
+        }
+       ]
+      }
+     ],
+     "nameEn": "Honey lemon with jelly cubes",
+     "variant": null,
+     "prices": {
+      "L": 50
+     },
+     "tags": [
+      "new"
+     ],
+     "descEn": "Sweet-sour honey lemonade with jelly cubes."
+    },
+    {
+     "id": "roselle-plum",
+     "name": [
+      {
+       "w": "冰糖",
+       "py": "bīngtáng",
+       "zy": "ㄅㄧㄥ ㄊㄤˊ",
+       "en": "rock sugar (lit. \"ice sugar\")",
+       "chars": [
+        {
+         "c": "冰",
+         "py": "bīng",
+         "zy": "ㄅㄧㄥ",
+         "tone": 1,
+         "en": "ice"
+        },
+        {
+         "c": "糖",
+         "py": "táng",
+         "zy": "ㄊㄤˊ",
+         "tone": 2,
+         "en": "sugar"
+        }
+       ]
+      },
+      {
+       "w": "洛神",
+       "py": "luòshén",
+       "zy": "ㄌㄨㄛˋ ㄕㄣˊ",
+       "en": "roselle (hibiscus); lit. \"Goddess of the Luo River\"",
+       "chars": [
+        {
+         "c": "洛",
+         "py": "luò",
+         "zy": "ㄌㄨㄛˋ",
+         "tone": 4,
+         "en": "\"luo\" (sound)"
+        },
+        {
+         "c": "神",
+         "py": "shén",
+         "zy": "ㄕㄣˊ",
+         "tone": 2,
+         "en": "god, spirit"
+        }
+       ]
+      },
+      {
+       "w": "梅",
+       "py": "méi",
+       "zy": "ㄇㄟˊ",
+       "en": "plum (sour preserved plum)",
+       "chars": [
+        {
+         "c": "梅",
+         "py": "méi",
+         "zy": "ㄇㄟˊ",
+         "tone": 2,
+         "en": "plum"
+        }
+       ]
+      }
+     ],
+     "nameEn": "Rock-sugar roselle plum drink",
+     "variant": null,
+     "prices": {
+      "L": 40
+     },
+     "tags": [
+      "caffeineFree"
+     ],
+     "descEn": "Tart, ruby-red hibiscus and plum drink. No caffeine."
+    },
+    {
+     "id": "lemon-tea",
+     "name": [
+      {
+       "w": "水漾",
+       "py": "shuǐyàng",
+       "zy": "ㄕㄨㄟˇ ㄧㄤˋ",
+       "en": "watery, refreshing (lit. \"water ripple\")",
+       "chars": [
+        {
+         "c": "水",
+         "py": "shuǐ",
+         "zy": "ㄕㄨㄟˇ",
+         "tone": 3,
+         "en": "water"
+        },
+        {
+         "c": "漾",
+         "py": "yàng",
+         "zy": "ㄧㄤˋ",
+         "tone": 4,
+         "en": "ripple"
+        }
+       ]
+      },
+      {
+       "w": "檸紅",
+       "py": "nínghóng",
+       "zy": "ㄋㄧㄥˊ ㄏㄨㄥˊ",
+       "en": "lemon black tea (檸檬 + 紅茶)",
+       "chars": [
+        {
+         "c": "檸",
+         "py": "níng",
+         "zy": "ㄋㄧㄥˊ",
+         "tone": 2,
+         "en": "lemon (short for 檸檬)"
+        },
+        {
+         "c": "紅",
+         "py": "hóng",
+         "zy": "ㄏㄨㄥˊ",
+         "tone": 2,
+         "en": "black tea (short for 紅茶)"
+        }
+       ]
+      },
+      {
+       "w": "/",
+       "en": "or"
+      },
+      {
+       "w": "檸綠",
+       "py": "nínglǜ",
+       "zy": "ㄋㄧㄥˊ ㄌㄩˋ",
+       "en": "lemon green tea (檸檬 + 綠茶)",
+       "chars": [
+        {
+         "c": "檸",
+         "py": "níng",
+         "zy": "ㄋㄧㄥˊ",
+         "tone": 2,
+         "en": "lemon (short for 檸檬)"
+        },
+        {
+         "c": "綠",
+         "py": "lǜ",
+         "zy": "ㄌㄩˋ",
+         "tone": 4,
+         "en": "green tea (short for 綠茶)"
+        }
+       ]
+      }
+     ],
+     "nameEn": "Lemon black tea / lemon green tea",
+     "variant": null,
+     "prices": {
+      "L": 40
+     },
+     "tags": [],
+     "descEn": "Refreshing lemon tea; pick black or green tea."
+    },
+    {
+     "id": "winter-melon-barley",
+     "name": [
+      {
+       "w": "冬瓜",
+       "py": "dōngguā",
+       "zy": "ㄉㄨㄥ ㄍㄨㄚ",
+       "en": "winter melon (wax gourd); short for winter melon tea",
+       "chars": [
+        {
+         "c": "冬",
+         "py": "dōng",
+         "zy": "ㄉㄨㄥ",
+         "tone": 1,
+         "en": "winter"
+        },
+        {
+         "c": "瓜",
+         "py": "guā",
+         "zy": "ㄍㄨㄚ",
+         "tone": 1,
+         "en": "melon, gourd"
+        }
+       ]
+      },
+      {
+       "w": "麥茶",
+       "py": "màichá",
+       "zy": "ㄇㄞˋ ㄔㄚˊ",
+       "en": "barley tea",
+       "chars": [
+        {
+         "c": "麥",
+         "py": "mài",
+         "zy": "ㄇㄞˋ",
+         "tone": 4,
+         "en": "wheat, barley"
+        },
+        {
+         "c": "茶",
+         "py": "chá",
+         "zy": "ㄔㄚˊ",
+         "tone": 2,
+         "en": "tea"
+        }
+       ]
+      }
+     ],
+     "nameEn": "Winter melon barley tea",
+     "variant": null,
+     "prices": {
+      "L": 40
+     },
+     "tags": [
+      "caffeineFree"
+     ],
+     "descEn": "Sweet winter melon mixed with roasted barley tea."
+    },
+    {
+     "id": "winter-melon-lemon",
+     "name": [
+      {
+       "w": "冬瓜",
+       "py": "dōngguā",
+       "zy": "ㄉㄨㄥ ㄍㄨㄚ",
+       "en": "winter melon (wax gourd); short for winter melon tea",
+       "chars": [
+        {
+         "c": "冬",
+         "py": "dōng",
+         "zy": "ㄉㄨㄥ",
+         "tone": 1,
+         "en": "winter"
+        },
+        {
+         "c": "瓜",
+         "py": "guā",
+         "zy": "ㄍㄨㄚ",
+         "tone": 1,
+         "en": "melon, gourd"
+        }
+       ]
+      },
+      {
+       "w": "檸檬",
+       "py": "níngméng",
+       "zy": "ㄋㄧㄥˊ ㄇㄥˊ",
+       "en": "lemon",
+       "chars": [
+        {
+         "c": "檸",
+         "py": "níng",
+         "zy": "ㄋㄧㄥˊ",
+         "tone": 2,
+         "en": "lemon (1st half of 檸檬)"
+        },
+        {
+         "c": "檬",
+         "py": "méng",
+         "zy": "ㄇㄥˊ",
+         "tone": 2,
+         "en": "lemon (2nd half of 檸檬)"
+        }
+       ]
+      }
+     ],
+     "nameEn": "Winter melon lemon",
+     "variant": null,
+     "prices": {
+      "L": 45
+     },
+     "tags": [
+      "caffeineFree"
+     ],
+     "descEn": "Sweet winter melon drink with a squeeze of lemon."
+    },
+    {
+     "id": "winter-melon-qingcha",
+     "name": [
+      {
+       "w": "冬瓜",
+       "py": "dōngguā",
+       "zy": "ㄉㄨㄥ ㄍㄨㄚ",
+       "en": "winter melon (wax gourd); short for winter melon tea",
+       "chars": [
+        {
+         "c": "冬",
+         "py": "dōng",
+         "zy": "ㄉㄨㄥ",
+         "tone": 1,
+         "en": "winter"
+        },
+        {
+         "c": "瓜",
+         "py": "guā",
+         "zy": "ㄍㄨㄚ",
+         "tone": 1,
+         "en": "melon, gourd"
+        }
+       ]
+      },
+      {
+       "w": "青茶",
+       "py": "qīngchá",
+       "zy": "ㄑㄧㄥ ㄔㄚˊ",
+       "en": "qingcha: a lightly oxidized oolong-style tea; Taiwan menus use 青茶 for a light, floral \"green\" oolong",
+       "chars": [
+        {
+         "c": "青",
+         "py": "qīng",
+         "zy": "ㄑㄧㄥ",
+         "tone": 1,
+         "en": "blue-green, verdant"
+        },
+        {
+         "c": "茶",
+         "py": "chá",
+         "zy": "ㄔㄚˊ",
+         "tone": 2,
+         "en": "tea"
+        }
+       ]
+      }
+     ],
+     "nameEn": "Winter melon light oolong",
+     "variant": null,
+     "prices": {
+      "L": 45
+     },
+     "tags": [],
+     "descEn": "Winter melon sweetness mixed with light oolong tea."
+    },
+    {
+     "id": "sugarcane-qingcha",
+     "name": [
+      {
+       "w": "白",
+       "py": "bái",
+       "zy": "ㄅㄞˊ",
+       "en": "white",
+       "chars": [
+        {
+         "c": "白",
+         "py": "bái",
+         "zy": "ㄅㄞˊ",
+         "tone": 2,
+         "en": "white"
+        }
+       ]
+      },
+      {
+       "w": "甘蔗",
+       "py": "gānzhè",
+       "zy": "ㄍㄢ ㄓㄜˋ",
+       "en": "sugarcane",
+       "chars": [
+        {
+         "c": "甘",
+         "py": "gān",
+         "zy": "ㄍㄢ",
+         "tone": 1,
+         "en": "sweet"
+        },
+        {
+         "c": "蔗",
+         "py": "zhè",
+         "zy": "ㄓㄜˋ",
+         "tone": 4,
+         "en": "sugarcane"
+        }
+       ]
+      },
+      {
+       "w": "青茶",
+       "py": "qīngchá",
+       "zy": "ㄑㄧㄥ ㄔㄚˊ",
+       "en": "qingcha: a lightly oxidized oolong-style tea; Taiwan menus use 青茶 for a light, floral \"green\" oolong",
+       "chars": [
+        {
+         "c": "青",
+         "py": "qīng",
+         "zy": "ㄑㄧㄥ",
+         "tone": 1,
+         "en": "blue-green, verdant"
+        },
+        {
+         "c": "茶",
+         "py": "chá",
+         "zy": "ㄔㄚˊ",
+         "tone": 2,
+         "en": "tea"
+        }
+       ]
+      }
+     ],
+     "nameEn": "White sugarcane light oolong",
+     "variant": null,
+     "prices": {
+      "L": 65
+     },
+     "tags": [],
+     "descEn": "Light oolong tea sweetened with fresh sugarcane juice."
+    },
+    {
+     "id": "yakult-green",
+     "name": [
+      {
+       "w": "養樂多",
+       "py": "Yǎnglèduō",
+       "zy": "ㄧㄤˇ ㄌㄜˋ ㄉㄨㄛ",
+       "en": "Yakult (sound loan for the Japanese probiotic yogurt drink)",
+       "chars": [
+        {
+         "c": "養",
+         "py": "yǎng",
+         "zy": "ㄧㄤˇ",
+         "tone": 3,
+         "en": "\"Ya\" (sound; lit. nourish)"
+        },
+        {
+         "c": "樂",
+         "py": "lè",
+         "zy": "ㄌㄜˋ",
+         "tone": 4,
+         "en": "\"ku\" (sound; lit. happy)"
+        },
+        {
+         "c": "多",
+         "py": "duō",
+         "zy": "ㄉㄨㄛ",
+         "tone": 1,
+         "en": "\"lt\" (sound; lit. many)"
+        }
+       ]
+      },
+      {
+       "w": "綠",
+       "py": "lǜ",
+       "zy": "ㄌㄩˋ",
+       "en": "green tea (short for 綠茶)",
+       "chars": [
+        {
+         "c": "綠",
+         "py": "lǜ",
+         "zy": "ㄌㄩˋ",
+         "tone": 4,
+         "en": "green"
+        }
+       ]
+      }
+     ],
+     "nameEn": "Yakult green tea",
+     "variant": null,
+     "prices": {
+      "L": 45
+     },
+     "tags": [
+      "coldOnly"
+     ],
+     "descEn": "Green tea mixed with Yakult: sweet, tangy and creamy."
+    },
+    {
+     "id": "pomelo-green-tea",
+     "name": [
+      {
+       "w": "香柚",
+       "py": "xiāngyòu",
+       "zy": "ㄒㄧㄤ ㄧㄡˋ",
+       "en": "fragrant pomelo / citron",
+       "chars": [
+        {
+         "c": "香",
+         "py": "xiāng",
+         "zy": "ㄒㄧㄤ",
+         "tone": 1,
+         "en": "fragrant"
+        },
+        {
+         "c": "柚",
+         "py": "yòu",
+         "zy": "ㄧㄡˋ",
+         "tone": 4,
+         "en": "pomelo"
+        }
+       ]
+      },
+      {
+       "w": "綠茶",
+       "py": "lǜchá",
+       "zy": "ㄌㄩˋ ㄔㄚˊ",
+       "en": "green tea",
+       "chars": [
+        {
+         "c": "綠",
+         "py": "lǜ",
+         "zy": "ㄌㄩˋ",
+         "tone": 4,
+         "en": "green"
+        },
+        {
+         "c": "茶",
+         "py": "chá",
+         "zy": "ㄔㄚˊ",
+         "tone": 2,
+         "en": "tea"
+        }
+       ]
+      }
+     ],
+     "nameEn": "Citrus pomelo green tea",
+     "variant": null,
+     "prices": {
+      "L": 50
+     },
+     "tags": [
+      "recommended",
+      "coldOnly"
+     ],
+     "descEn": "Green tea with sweet citrus-pomelo jam."
+    },
+    {
+     "id": "iced-lemon",
+     "name": [
+      {
+       "w": "冰萃",
+       "py": "bīngcuì",
+       "zy": "ㄅㄧㄥ ㄘㄨㄟˋ",
+       "en": "ice-extracted (cold-steeped)",
+       "chars": [
+        {
+         "c": "冰",
+         "py": "bīng",
+         "zy": "ㄅㄧㄥ",
+         "tone": 1,
+         "en": "ice"
+        },
+        {
+         "c": "萃",
+         "py": "cuì",
+         "zy": "ㄘㄨㄟˋ",
+         "tone": 4,
+         "en": "extract"
+        }
+       ]
+      },
+      {
+       "w": "檸檬",
+       "py": "níngméng",
+       "zy": "ㄋㄧㄥˊ ㄇㄥˊ",
+       "en": "lemon",
+       "chars": [
+        {
+         "c": "檸",
+         "py": "níng",
+         "zy": "ㄋㄧㄥˊ",
+         "tone": 2,
+         "en": "lemon (1st half of 檸檬)"
+        },
+        {
+         "c": "檬",
+         "py": "méng",
+         "zy": "ㄇㄥˊ",
+         "tone": 2,
+         "en": "lemon (2nd half of 檸檬)"
+        }
+       ]
+      }
+     ],
+     "nameEn": "Cold-pressed lemon",
+     "variant": null,
+     "prices": {
+      "L": 50
+     },
+     "tags": [
+      "coldOnly"
+     ],
+     "descEn": "Fresh, icy lemon drink."
+    },
+    {
+     "id": "iced-orange",
+     "name": [
+      {
+       "w": "冰萃",
+       "py": "bīngcuì",
+       "zy": "ㄅㄧㄥ ㄘㄨㄟˋ",
+       "en": "ice-extracted (cold-steeped)",
+       "chars": [
+        {
+         "c": "冰",
+         "py": "bīng",
+         "zy": "ㄅㄧㄥ",
+         "tone": 1,
+         "en": "ice"
+        },
+        {
+         "c": "萃",
+         "py": "cuì",
+         "zy": "ㄘㄨㄟˋ",
+         "tone": 4,
+         "en": "extract"
+        }
+       ]
+      },
+      {
+       "w": "柳丁",
+       "py": "liǔdīng",
+       "zy": "ㄌㄧㄡˇ ㄉㄧㄥ",
+       "en": "Taiwanese orange (Taiwan word; mainland says 橙子)",
+       "chars": [
+        {
+         "c": "柳",
+         "py": "liǔ",
+         "zy": "ㄌㄧㄡˇ",
+         "tone": 3,
+         "en": "\"liu\" (lit. willow)"
+        },
+        {
+         "c": "丁",
+         "py": "dīng",
+         "zy": "ㄉㄧㄥ",
+         "tone": 1,
+         "en": "\"ding\" (lit. small cube)"
+        }
+       ]
+      }
+     ],
+     "nameEn": "Cold-pressed orange",
+     "variant": null,
+     "prices": {
+      "L": 55
+     },
+     "tags": [
+      "coldOnly"
+     ],
+     "descEn": "Fresh Taiwanese orange juice drink, served cold."
+    },
+    {
+     "id": "lime-tea",
+     "name": [
+      {
+       "w": "青檸",
+       "py": "qīngníng",
+       "zy": "ㄑㄧㄥ ㄋㄧㄥˊ",
+       "en": "green lime",
+       "chars": [
+        {
+         "c": "青",
+         "py": "qīng",
+         "zy": "ㄑㄧㄥ",
+         "tone": 1,
+         "en": "blue-green"
+        },
+        {
+         "c": "檸",
+         "py": "níng",
+         "zy": "ㄋㄧㄥˊ",
+         "tone": 2,
+         "en": "lemon, lime"
+        }
+       ]
+      },
+      {
+       "w": "香茶",
+       "py": "xiāngchá",
+       "zy": "ㄒㄧㄤ ㄔㄚˊ",
+       "en": "fragrant tea",
+       "chars": [
+        {
+         "c": "香",
+         "py": "xiāng",
+         "zy": "ㄒㄧㄤ",
+         "tone": 1,
+         "en": "fragrant"
+        },
+        {
+         "c": "茶",
+         "py": "chá",
+         "zy": "ㄔㄚˊ",
+         "tone": 2,
+         "en": "tea"
+        }
+       ]
+      }
+     ],
+     "nameEn": "Green lime tea",
+     "variant": null,
+     "prices": {
+      "L": 60
+     },
+     "tags": [
+      "recommended",
+      "coldOnly"
+     ],
+     "descEn": "Zesty lime with fragrant tea."
+    },
+    {
+     "id": "orange-tea",
+     "name": [
+      {
+       "w": "柳丁",
+       "py": "liǔdīng",
+       "zy": "ㄌㄧㄡˇ ㄉㄧㄥ",
+       "en": "Taiwanese orange (Taiwan word; mainland says 橙子)",
+       "chars": [
+        {
+         "c": "柳",
+         "py": "liǔ",
+         "zy": "ㄌㄧㄡˇ",
+         "tone": 3,
+         "en": "\"liu\" (lit. willow)"
+        },
+        {
+         "c": "丁",
+         "py": "dīng",
+         "zy": "ㄉㄧㄥ",
+         "tone": 1,
+         "en": "\"ding\" (lit. small cube)"
+        }
+       ]
+      },
+      {
+       "w": "綠茶",
+       "py": "lǜchá",
+       "zy": "ㄌㄩˋ ㄔㄚˊ",
+       "en": "green tea",
+       "chars": [
+        {
+         "c": "綠",
+         "py": "lǜ",
+         "zy": "ㄌㄩˋ",
+         "tone": 4,
+         "en": "green"
+        },
+        {
+         "c": "茶",
+         "py": "chá",
+         "zy": "ㄔㄚˊ",
+         "tone": 2,
+         "en": "tea"
+        }
+       ]
+      },
+      {
+       "w": "/",
+       "en": "or"
+      },
+      {
+       "w": "青茶",
+       "py": "qīngchá",
+       "zy": "ㄑㄧㄥ ㄔㄚˊ",
+       "en": "qingcha: a lightly oxidized oolong-style tea; Taiwan menus use 青茶 for a light, floral \"green\" oolong",
+       "chars": [
+        {
+         "c": "青",
+         "py": "qīng",
+         "zy": "ㄑㄧㄥ",
+         "tone": 1,
+         "en": "blue-green, verdant"
+        },
+        {
+         "c": "茶",
+         "py": "chá",
+         "zy": "ㄔㄚˊ",
+         "tone": 2,
+         "en": "tea"
+        }
+       ]
+      }
+     ],
+     "nameEn": "Orange green tea / light oolong",
+     "variant": null,
+     "prices": {
+      "L": 65
+     },
+     "tags": [
+      "recommended",
+      "coldOnly"
+     ],
+     "descEn": "Fresh orange juice with green tea or light oolong."
+    }
+   ]
+  },
+  {
+   "id": "fresh-milk",
+   "title": [
+    {
+     "w": "綠光",
+     "py": "lǜguāng",
+     "zy": "ㄌㄩˋ ㄍㄨㄤ",
+     "en": "Lvguang Farm (a Taiwanese dairy brand; lit. \"green light\")",
+     "chars": [
+      {
+       "c": "綠",
+       "py": "lǜ",
+       "zy": "ㄌㄩˋ",
+       "tone": 4,
+       "en": "green"
+      },
+      {
+       "c": "光",
+       "py": "guāng",
+       "zy": "ㄍㄨㄤ",
+       "tone": 1,
+       "en": "light"
+      }
+     ]
+    },
+    {
+     "w": "牧場",
+     "py": "mùchǎng",
+     "zy": "ㄇㄨˋ ㄔㄤˇ",
+     "en": "ranch, dairy farm",
+     "chars": [
+      {
+       "c": "牧",
+       "py": "mù",
+       "zy": "ㄇㄨˋ",
+       "tone": 4,
+       "en": "herd, graze"
+      },
+      {
+       "c": "場",
+       "py": "chǎng",
+       "zy": "ㄔㄤˇ",
+       "tone": 3,
+       "en": "place, field"
+      }
+     ]
+    },
+    {
+     "w": "鮮奶",
+     "py": "xiānnǎi",
+     "zy": "ㄒㄧㄢ ㄋㄞˇ",
+     "en": "fresh milk",
+     "chars": [
+      {
+       "c": "鮮",
+       "py": "xiān",
+       "zy": "ㄒㄧㄢ",
+       "tone": 1,
+       "en": "fresh"
+      },
+      {
+       "c": "奶",
+       "py": "nǎi",
+       "zy": "ㄋㄞˇ",
+       "tone": 3,
+       "en": "milk"
+      }
+     ]
+    }
+   ],
+   "titleEn": "Lvguang Farm fresh milk",
+   "sizes": [
+    "M"
+   ],
+   "note": [
+    {
+     "w": "升級",
+     "py": "shēngjí",
+     "zy": "ㄕㄥ ㄐㄧˊ",
+     "en": "upgrade",
+     "chars": [
+      {
+       "c": "升",
+       "py": "shēng",
+       "zy": "ㄕㄥ",
+       "tone": 1,
+       "en": "rise"
+      },
+      {
+       "c": "級",
+       "py": "jí",
+       "zy": "ㄐㄧˊ",
+       "tone": 2,
+       "en": "level, grade"
+      }
+     ]
+    },
+    {
+     "w": "L",
+     "en": "L = large"
+    },
+    {
+     "w": "杯",
+     "py": "bēi",
+     "zy": "ㄅㄟ",
+     "en": "cup",
+     "chars": [
+      {
+       "c": "杯",
+       "py": "bēi",
+       "zy": "ㄅㄟ",
+       "tone": 1,
+       "en": "cup"
+      }
+     ]
+    },
+    {
+     "w": "+",
+     "en": "plus"
+    },
+    {
+     "w": "20",
+     "en": "twenty"
+    },
+    {
+     "w": "元",
+     "py": "yuán",
+     "zy": "ㄩㄢˊ",
+     "en": "NT dollars",
+     "chars": [
+      {
+       "c": "元",
+       "py": "yuán",
+       "zy": "ㄩㄢˊ",
+       "tone": 2,
+       "en": "dollar (NT$)"
+      }
+     ]
+    }
+   ],
+   "items": [
+    {
+     "id": "brown-sugar-milk",
+     "name": [
+      {
+       "w": "手炒",
+       "py": "shǒuchǎo",
+       "zy": "ㄕㄡˇ ㄔㄠˇ",
+       "en": "hand-stir-fried (the brown sugar is cooked by hand in a wok)",
+       "chars": [
+        {
+         "c": "手",
+         "py": "shǒu",
+         "zy": "ㄕㄡˇ",
+         "tone": 3,
+         "en": "hand"
+        },
+        {
+         "c": "炒",
+         "py": "chǎo",
+         "zy": "ㄔㄠˇ",
+         "tone": 3,
+         "en": "stir-fry"
+        }
+       ]
+      },
+      {
+       "w": "黑糖",
+       "py": "hēitáng",
+       "zy": "ㄏㄟ ㄊㄤˊ",
+       "en": "brown sugar (lit. \"black sugar\")",
+       "chars": [
+        {
+         "c": "黑",
+         "py": "hēi",
+         "zy": "ㄏㄟ",
+         "tone": 1,
+         "en": "black"
+        },
+        {
+         "c": "糖",
+         "py": "táng",
+         "zy": "ㄊㄤˊ",
+         "tone": 2,
+         "en": "sugar"
+        }
+       ]
+      },
+      {
+       "w": "鮮奶",
+       "py": "xiānnǎi",
+       "zy": "ㄒㄧㄢ ㄋㄞˇ",
+       "en": "fresh milk",
+       "chars": [
+        {
+         "c": "鮮",
+         "py": "xiān",
+         "zy": "ㄒㄧㄢ",
+         "tone": 1,
+         "en": "fresh"
+        },
+        {
+         "c": "奶",
+         "py": "nǎi",
+         "zy": "ㄋㄞˇ",
+         "tone": 3,
+         "en": "milk"
+        }
+       ]
+      }
+     ],
+     "nameEn": "Hand-fried brown sugar milk",
+     "variant": null,
+     "prices": {
+      "M": 60
+     },
+     "tags": [
+      "recommended",
+      "caffeineFree"
+     ],
+     "descEn": "Fresh milk with smoky, hand-cooked brown sugar syrup."
+    },
+    {
+     "id": "grass-jelly-milk",
+     "name": [
+      {
+       "w": "嫩",
+       "py": "nèn",
+       "zy": "ㄋㄣˋ",
+       "en": "tender, silky-soft",
+       "chars": [
+        {
+         "c": "嫩",
+         "py": "nèn",
+         "zy": "ㄋㄣˋ",
+         "tone": 4,
+         "en": "tender, soft"
+        }
+       ]
+      },
+      {
+       "w": "仙草凍",
+       "py": "xiāncǎodòng",
+       "zy": "ㄒㄧㄢ ㄘㄠˇ ㄉㄨㄥˋ",
+       "en": "grass jelly (a dark herbal jelly; lit. \"immortal-herb jelly\")",
+       "chars": [
+        {
+         "c": "仙",
+         "py": "xiān",
+         "zy": "ㄒㄧㄢ",
+         "tone": 1,
+         "en": "immortal, fairy"
+        },
+        {
+         "c": "草",
+         "py": "cǎo",
+         "zy": "ㄘㄠˇ",
+         "tone": 3,
+         "en": "grass, herb"
+        },
+        {
+         "c": "凍",
+         "py": "dòng",
+         "zy": "ㄉㄨㄥˋ",
+         "tone": 4,
+         "en": "jelly; to freeze"
+        }
+       ]
+      },
+      {
+       "w": "奶",
+       "py": "nǎi",
+       "zy": "ㄋㄞˇ",
+       "en": "milk",
+       "chars": [
+        {
+         "c": "奶",
+         "py": "nǎi",
+         "zy": "ㄋㄞˇ",
+         "tone": 3,
+         "en": "milk"
+        }
+       ]
+      }
+     ],
+     "nameEn": "Soft grass jelly milk",
+     "variant": null,
+     "prices": {
+      "M": 60
+     },
+     "tags": [
+      "recommended",
+      "caffeineFree"
+     ],
+     "descEn": "Fresh milk with soft, herbal grass jelly pieces."
+    },
+    {
+     "id": "valrhona-cocoa-milk",
+     "name": [
+      {
+       "w": "法芙娜",
+       "py": "Fǎfúnà",
+       "zy": "ㄈㄚˇ ㄈㄨˊ ㄋㄚˋ",
+       "en": "Valrhona (French chocolate brand; sound loan)",
+       "chars": [
+        {
+         "c": "法",
+         "py": "fǎ",
+         "zy": "ㄈㄚˇ",
+         "tone": 3,
+         "en": "\"Va\" (sound; lit. law, France)"
+        },
+        {
+         "c": "芙",
+         "py": "fú",
+         "zy": "ㄈㄨˊ",
+         "tone": 2,
+         "en": "\"lrh\" (sound; lit. lotus)"
+        },
+        {
+         "c": "娜",
+         "py": "nà",
+         "zy": "ㄋㄚˋ",
+         "tone": 4,
+         "en": "\"na\" (sound)"
+        }
+       ]
+      },
+      {
+       "w": "純",
+       "py": "chún",
+       "zy": "ㄔㄨㄣˊ",
+       "en": "pure",
+       "chars": [
+        {
+         "c": "純",
+         "py": "chún",
+         "zy": "ㄔㄨㄣˊ",
+         "tone": 2,
+         "en": "pure"
+        }
+       ]
+      },
+      {
+       "w": "可可",
+       "py": "kěkě",
+       "zy": "ㄎㄜˇ ㄎㄜˇ",
+       "en": "cocoa (sound loan)",
+       "chars": [
+        {
+         "c": "可",
+         "py": "kě",
+         "zy": "ㄎㄜˇ",
+         "tone": 3,
+         "en": "\"ke\" (sound)"
+        },
+        {
+         "c": "可",
+         "py": "kě",
+         "zy": "ㄎㄜˇ",
+         "tone": 3,
+         "en": "\"ke\" (sound)"
+        }
+       ]
+      },
+      {
+       "w": "鮮奶",
+       "py": "xiānnǎi",
+       "zy": "ㄒㄧㄢ ㄋㄞˇ",
+       "en": "fresh milk",
+       "chars": [
+        {
+         "c": "鮮",
+         "py": "xiān",
+         "zy": "ㄒㄧㄢ",
+         "tone": 1,
+         "en": "fresh"
+        },
+        {
+         "c": "奶",
+         "py": "nǎi",
+         "zy": "ㄋㄞˇ",
+         "tone": 3,
+         "en": "milk"
+        }
+       ]
+      }
+     ],
+     "nameEn": "Valrhona pure cocoa milk",
+     "variant": null,
+     "prices": {
+      "M": 60
+     },
+     "tags": [],
+     "descEn": "Rich chocolate milk made with French Valrhona cocoa."
+    },
+    {
+     "id": "pudding-milk",
+     "name": [
+      {
+       "w": "布丁",
+       "py": "bùdīng",
+       "zy": "ㄅㄨˋ ㄉㄧㄥ",
+       "en": "pudding (sound loan); a custard pudding topping",
+       "chars": [
+        {
+         "c": "布",
+         "py": "bù",
+         "zy": "ㄅㄨˋ",
+         "tone": 4,
+         "en": "\"pu\" (sound)"
+        },
+        {
+         "c": "丁",
+         "py": "dīng",
+         "zy": "ㄉㄧㄥ",
+         "tone": 1,
+         "en": "\"ding\" (sound)"
+        }
+       ]
+      },
+      {
+       "w": "鮮奶",
+       "py": "xiānnǎi",
+       "zy": "ㄒㄧㄢ ㄋㄞˇ",
+       "en": "fresh milk",
+       "chars": [
+        {
+         "c": "鮮",
+         "py": "xiān",
+         "zy": "ㄒㄧㄢ",
+         "tone": 1,
+         "en": "fresh"
+        },
+        {
+         "c": "奶",
+         "py": "nǎi",
+         "zy": "ㄋㄞˇ",
+         "tone": 3,
+         "en": "milk"
+        }
+       ]
+      }
+     ],
+     "nameEn": "Pudding milk",
+     "variant": null,
+     "prices": {
+      "M": 60
+     },
+     "tags": [
+      "caffeineFree"
+     ],
+     "descEn": "Fresh milk with a sweet custard pudding inside."
+    },
+    {
+     "id": "pearl-milk",
+     "name": [
+      {
+       "w": "珍珠",
+       "py": "zhēnzhū",
+       "zy": "ㄓㄣ ㄓㄨ",
+       "en": "tapioca pearls (lit. \"pearls\"), i.e. boba",
+       "chars": [
+        {
+         "c": "珍",
+         "py": "zhēn",
+         "zy": "ㄓㄣ",
+         "tone": 1,
+         "en": "precious"
+        },
+        {
+         "c": "珠",
+         "py": "zhū",
+         "zy": "ㄓㄨ",
+         "tone": 1,
+         "en": "pearl, bead"
+        }
+       ]
+      },
+      {
+       "w": "鮮奶",
+       "py": "xiānnǎi",
+       "zy": "ㄒㄧㄢ ㄋㄞˇ",
+       "en": "fresh milk",
+       "chars": [
+        {
+         "c": "鮮",
+         "py": "xiān",
+         "zy": "ㄒㄧㄢ",
+         "tone": 1,
+         "en": "fresh"
+        },
+        {
+         "c": "奶",
+         "py": "nǎi",
+         "zy": "ㄋㄞˇ",
+         "tone": 3,
+         "en": "milk"
+        }
+       ]
+      }
+     ],
+     "nameEn": "Boba fresh milk",
+     "variant": null,
+     "prices": {
+      "M": 65
+     },
+     "tags": [
+      "caffeineFree"
+     ],
+     "descEn": "Fresh milk with chewy tapioca pearls. No tea."
+    },
+    {
+     "id": "taro-milk",
+     "name": [
+      {
+       "w": "芋頭",
+       "py": "yùtou",
+       "zy": "ㄩˋ ˙ㄊㄡ",
+       "en": "taro",
+       "chars": [
+        {
+         "c": "芋",
+         "py": "yù",
+         "zy": "ㄩˋ",
+         "tone": 4,
+         "en": "taro"
+        },
+        {
+         "c": "頭",
+         "py": "tou",
+         "zy": "˙ㄊㄡ",
+         "tone": 5,
+         "en": "(noun suffix; lit. head)"
+        }
+       ]
+      },
+      {
+       "w": "鮮奶",
+       "py": "xiānnǎi",
+       "zy": "ㄒㄧㄢ ㄋㄞˇ",
+       "en": "fresh milk",
+       "chars": [
+        {
+         "c": "鮮",
+         "py": "xiān",
+         "zy": "ㄒㄧㄢ",
+         "tone": 1,
+         "en": "fresh"
+        },
+        {
+         "c": "奶",
+         "py": "nǎi",
+         "zy": "ㄋㄞˇ",
+         "tone": 3,
+         "en": "milk"
+        }
+       ]
+      }
+     ],
+     "nameEn": "Taro fresh milk",
+     "variant": null,
+     "prices": {
+      "M": 65
+     },
+     "tags": [
+      "recommended",
+      "caffeineFree"
+     ],
+     "descEn": "Creamy purple taro blended with fresh milk."
+    },
+    {
+     "id": "taro-ball-milk",
+     "name": [
+      {
+       "w": "手感",
+       "py": "shǒugǎn",
+       "zy": "ㄕㄡˇ ㄍㄢˇ",
+       "en": "hand-made feel, handmade",
+       "chars": [
+        {
+         "c": "手",
+         "py": "shǒu",
+         "zy": "ㄕㄡˇ",
+         "tone": 3,
+         "en": "hand"
+        },
+        {
+         "c": "感",
+         "py": "gǎn",
+         "zy": "ㄍㄢˇ",
+         "tone": 3,
+         "en": "feel"
+        }
+       ]
+      },
+      {
+       "w": "芋圓",
+       "py": "yùyuán",
+       "zy": "ㄩˋ ㄩㄢˊ",
+       "en": "taro balls (chewy balls made of taro and starch)",
+       "chars": [
+        {
+         "c": "芋",
+         "py": "yù",
+         "zy": "ㄩˋ",
+         "tone": 4,
+         "en": "taro"
+        },
+        {
+         "c": "圓",
+         "py": "yuán",
+         "zy": "ㄩㄢˊ",
+         "tone": 2,
+         "en": "round; ball"
+        }
+       ]
+      },
+      {
+       "w": "鮮奶",
+       "py": "xiānnǎi",
+       "zy": "ㄒㄧㄢ ㄋㄞˇ",
+       "en": "fresh milk",
+       "chars": [
+        {
+         "c": "鮮",
+         "py": "xiān",
+         "zy": "ㄒㄧㄢ",
+         "tone": 1,
+         "en": "fresh"
+        },
+        {
+         "c": "奶",
+         "py": "nǎi",
+         "zy": "ㄋㄞˇ",
+         "tone": 3,
+         "en": "milk"
+        }
+       ]
+      }
+     ],
+     "nameEn": "Handmade taro-ball milk",
+     "variant": null,
+     "prices": {
+      "M": 70
+     },
+     "tags": [
+      "recommended",
+      "caffeineFree"
+     ],
+     "descEn": "Fresh milk with chewy handmade taro balls."
+    },
+    {
+     "id": "milk-family-bottle",
+     "name": [
+      {
+       "w": "綠光",
+       "py": "lǜguāng",
+       "zy": "ㄌㄩˋ ㄍㄨㄤ",
+       "en": "Lvguang Farm (a Taiwanese dairy brand; lit. \"green light\")",
+       "chars": [
+        {
+         "c": "綠",
+         "py": "lǜ",
+         "zy": "ㄌㄩˋ",
+         "tone": 4,
+         "en": "green"
+        },
+        {
+         "c": "光",
+         "py": "guāng",
+         "zy": "ㄍㄨㄤ",
+         "tone": 1,
+         "en": "light"
+        }
+       ]
+      },
+      {
+       "w": "鮮奶",
+       "py": "xiānnǎi",
+       "zy": "ㄒㄧㄢ ㄋㄞˇ",
+       "en": "fresh milk",
+       "chars": [
+        {
+         "c": "鮮",
+         "py": "xiān",
+         "zy": "ㄒㄧㄢ",
+         "tone": 1,
+         "en": "fresh"
+        },
+        {
+         "c": "奶",
+         "py": "nǎi",
+         "zy": "ㄋㄞˇ",
+         "tone": 3,
+         "en": "milk"
+        }
+       ]
+      },
+      {
+       "w": "家庭號",
+       "py": "jiātínghào",
+       "zy": "ㄐㄧㄚ ㄊㄧㄥˊ ㄏㄠˋ",
+       "en": "family-size (bottle)",
+       "chars": [
+        {
+         "c": "家",
+         "py": "jiā",
+         "zy": "ㄐㄧㄚ",
+         "tone": 1,
+         "en": "home, family"
+        },
+        {
+         "c": "庭",
+         "py": "tíng",
+         "zy": "ㄊㄧㄥˊ",
+         "tone": 2,
+         "en": "courtyard; household"
+        },
+        {
+         "c": "號",
+         "py": "hào",
+         "zy": "ㄏㄠˋ",
+         "tone": 4,
+         "en": "size, number"
+        }
+       ]
+      }
+     ],
+     "nameEn": "Lvguang fresh milk, family-size bottle",
+     "variant": null,
+     "prices": {
+      "M": 164
+     },
+     "tags": [
+      "caffeineFree"
+     ],
+     "descEn": "A big bottle of fresh milk to take home."
+    },
+    {
+     "id": "milk-small-bottle",
+     "name": [
+      {
+       "w": "綠光",
+       "py": "lǜguāng",
+       "zy": "ㄌㄩˋ ㄍㄨㄤ",
+       "en": "Lvguang Farm (a Taiwanese dairy brand; lit. \"green light\")",
+       "chars": [
+        {
+         "c": "綠",
+         "py": "lǜ",
+         "zy": "ㄌㄩˋ",
+         "tone": 4,
+         "en": "green"
+        },
+        {
+         "c": "光",
+         "py": "guāng",
+         "zy": "ㄍㄨㄤ",
+         "tone": 1,
+         "en": "light"
+        }
+       ]
+      },
+      {
+       "w": "鮮奶",
+       "py": "xiānnǎi",
+       "zy": "ㄒㄧㄢ ㄋㄞˇ",
+       "en": "fresh milk",
+       "chars": [
+        {
+         "c": "鮮",
+         "py": "xiān",
+         "zy": "ㄒㄧㄢ",
+         "tone": 1,
+         "en": "fresh"
+        },
+        {
+         "c": "奶",
+         "py": "nǎi",
+         "zy": "ㄋㄞˇ",
+         "tone": 3,
+         "en": "milk"
+        }
+       ]
+      },
+      {
+       "w": "小資瓶",
+       "py": "xiǎozīpíng",
+       "zy": "ㄒㄧㄠˇ ㄗ ㄆㄧㄥˊ",
+       "en": "small \"budget\" bottle (小資 = people on a modest income)",
+       "chars": [
+        {
+         "c": "小",
+         "py": "xiǎo",
+         "zy": "ㄒㄧㄠˇ",
+         "tone": 3,
+         "en": "small"
+        },
+        {
+         "c": "資",
+         "py": "zī",
+         "zy": "ㄗ",
+         "tone": 1,
+         "en": "money, funds"
+        },
+        {
+         "c": "瓶",
+         "py": "píng",
+         "zy": "ㄆㄧㄥˊ",
+         "tone": 2,
+         "en": "bottle"
+        }
+       ]
+      }
+     ],
+     "nameEn": "Lvguang fresh milk, small bottle",
+     "variant": null,
+     "prices": {
+      "M": 92
+     },
+     "tags": [
+      "caffeineFree"
+     ],
+     "descEn": "A smaller bottle of fresh milk to take home."
+    },
+    {
+     "id": "soy-milk-bottle",
+     "name": [
+      {
+       "w": "無加糖",
+       "py": "wújiātáng",
+       "zy": "ㄨˊ ㄐㄧㄚ ㄊㄤˊ",
+       "en": "no added sugar",
+       "chars": [
+        {
+         "c": "無",
+         "py": "wú",
+         "zy": "ㄨˊ",
+         "tone": 2,
+         "en": "without, no"
+        },
+        {
+         "c": "加",
+         "py": "jiā",
+         "zy": "ㄐㄧㄚ",
+         "tone": 1,
+         "en": "add"
+        },
+        {
+         "c": "糖",
+         "py": "táng",
+         "zy": "ㄊㄤˊ",
+         "tone": 2,
+         "en": "sugar"
+        }
+       ]
+      },
+      {
+       "w": "豆漿",
+       "py": "dòujiāng",
+       "zy": "ㄉㄡˋ ㄐㄧㄤ",
+       "en": "soy milk",
+       "chars": [
+        {
+         "c": "豆",
+         "py": "dòu",
+         "zy": "ㄉㄡˋ",
+         "tone": 4,
+         "en": "bean"
+        },
+        {
+         "c": "漿",
+         "py": "jiāng",
+         "zy": "ㄐㄧㄤ",
+         "tone": 1,
+         "en": "thick liquid"
+        }
+       ]
+      }
+     ],
+     "nameEn": "Unsweetened soy milk (bottle)",
+     "variant": [
+      {
+       "w": "台灣",
+       "py": "Táiwān",
+       "zy": "ㄊㄞˊ ㄨㄢ",
+       "en": "Taiwan",
+       "chars": [
+        {
+         "c": "台",
+         "py": "tái",
+         "zy": "ㄊㄞˊ",
+         "tone": 2,
+         "en": "Tai (in Taiwan)"
+        },
+        {
+         "c": "灣",
+         "py": "wān",
+         "zy": "ㄨㄢ",
+         "tone": 1,
+         "en": "bay"
+        }
+       ]
+      },
+      {
+       "w": "黃豆",
+       "py": "huángdòu",
+       "zy": "ㄏㄨㄤˊ ㄉㄡˋ",
+       "en": "soybeans (lit. \"yellow beans\")",
+       "chars": [
+        {
+         "c": "黃",
+         "py": "huáng",
+         "zy": "ㄏㄨㄤˊ",
+         "tone": 2,
+         "en": "yellow"
+        },
+        {
+         "c": "豆",
+         "py": "dòu",
+         "zy": "ㄉㄡˋ",
+         "tone": 4,
+         "en": "bean"
+        }
+       ]
+      }
+     ],
+     "prices": {
+      "M": 89
+     },
+     "tags": [
+      "caffeineFree"
+     ],
+     "descEn": "Bottled soy milk with no added sugar, from Taiwanese soybeans."
+    }
+   ]
+  }
+ ],
+ "options": {
+  "ice": [
+   {
+    "id": "normal",
+    "label": [
+     {
+      "w": "正常",
+      "py": "zhèngcháng",
+      "zy": "ㄓㄥˋ ㄔㄤˊ",
+      "en": "regular, normal",
+      "chars": [
+       {
+        "c": "正",
+        "py": "zhèng",
+        "zy": "ㄓㄥˋ",
+        "tone": 4,
+        "en": "proper, upright"
+       },
+       {
+        "c": "常",
+        "py": "cháng",
+        "zy": "ㄔㄤˊ",
+        "tone": 2,
+        "en": "usual"
+       }
+      ]
+     }
+    ],
+    "en": "regular ice"
+   },
+   {
+    "id": "less",
+    "label": [
+     {
+      "w": "少冰",
+      "py": "shǎobīng",
+      "zy": "ㄕㄠˇ ㄅㄧㄥ",
+      "en": "less ice",
+      "chars": [
+       {
+        "c": "少",
+        "py": "shǎo",
+        "zy": "ㄕㄠˇ",
+        "tone": 3,
+        "en": "less, few"
+       },
+       {
+        "c": "冰",
+        "py": "bīng",
+        "zy": "ㄅㄧㄥ",
+        "tone": 1,
+        "en": "ice"
+       }
+      ]
+     }
+    ],
+    "en": "less ice"
+   },
+   {
+    "id": "light",
+    "label": [
+     {
+      "w": "微冰",
+      "py": "wéibīng",
+      "zy": "ㄨㄟˊ ㄅㄧㄥ",
+      "en": "light ice (just a little)",
+      "chars": [
+       {
+        "c": "微",
+        "py": "wéi",
+        "zy": "ㄨㄟˊ",
+        "tone": 2,
+        "en": "slight, tiny"
+       },
+       {
+        "c": "冰",
+        "py": "bīng",
+        "zy": "ㄅㄧㄥ",
+        "tone": 1,
+        "en": "ice"
+       }
+      ]
+     }
+    ],
+    "en": "light ice"
+   },
+   {
+    "id": "none",
+    "label": [
+     {
+      "w": "去冰",
+      "py": "qùbīng",
+      "zy": "ㄑㄩˋ ㄅㄧㄥ",
+      "en": "no ice (ice removed)",
+      "chars": [
+       {
+        "c": "去",
+        "py": "qù",
+        "zy": "ㄑㄩˋ",
+        "tone": 4,
+        "en": "remove; go"
+       },
+       {
+        "c": "冰",
+        "py": "bīng",
+        "zy": "ㄅㄧㄥ",
+        "tone": 1,
+        "en": "ice"
+       }
+      ]
+     }
+    ],
+    "en": "no ice"
+   },
+   {
+    "id": "warm",
+    "label": [
+     {
+      "w": "溫",
+      "py": "wēn",
+      "zy": "ㄨㄣ",
+      "en": "warm",
+      "chars": [
+       {
+        "c": "溫",
+        "py": "wēn",
+        "zy": "ㄨㄣ",
+        "tone": 1,
+        "en": "warm"
+       }
+      ]
+     }
+    ],
+    "en": "warm"
+   },
+   {
+    "id": "hot",
+    "label": [
+     {
+      "w": "熱",
+      "py": "rè",
+      "zy": "ㄖㄜˋ",
+      "en": "hot",
+      "chars": [
+       {
+        "c": "熱",
+        "py": "rè",
+        "zy": "ㄖㄜˋ",
+        "tone": 4,
+        "en": "hot"
+       }
+      ]
+     }
+    ],
+    "en": "hot"
+   }
+  ],
+  "sugar": [
+   {
+    "id": "normal",
+    "label": [
+     {
+      "w": "正常糖",
+      "py": "zhèngchángtáng",
+      "zy": "ㄓㄥˋ ㄔㄤˊ ㄊㄤˊ",
+      "en": "regular sugar (100%)",
+      "chars": [
+       {
+        "c": "正",
+        "py": "zhèng",
+        "zy": "ㄓㄥˋ",
+        "tone": 4,
+        "en": "proper, upright"
+       },
+       {
+        "c": "常",
+        "py": "cháng",
+        "zy": "ㄔㄤˊ",
+        "tone": 2,
+        "en": "usual"
+       },
+       {
+        "c": "糖",
+        "py": "táng",
+        "zy": "ㄊㄤˊ",
+        "tone": 2,
+        "en": "sugar"
+       }
+      ]
+     }
+    ],
+    "en": "regular sugar"
+   },
+   {
+    "id": "less",
+    "label": [
+     {
+      "w": "少糖",
+      "py": "shǎotáng",
+      "zy": "ㄕㄠˇ ㄊㄤˊ",
+      "en": "less sugar (about 70%)",
+      "chars": [
+       {
+        "c": "少",
+        "py": "shǎo",
+        "zy": "ㄕㄠˇ",
+        "tone": 3,
+        "en": "less, few"
+       },
+       {
+        "c": "糖",
+        "py": "táng",
+        "zy": "ㄊㄤˊ",
+        "tone": 2,
+        "en": "sugar"
+       }
+      ]
+     }
+    ],
+    "en": "less sugar (~70%)"
+   },
+   {
+    "id": "half",
+    "label": [
+     {
+      "w": "半糖",
+      "py": "bàntáng",
+      "zy": "ㄅㄢˋ ㄊㄤˊ",
+      "en": "half sugar (50%)",
+      "chars": [
+       {
+        "c": "半",
+        "py": "bàn",
+        "zy": "ㄅㄢˋ",
+        "tone": 4,
+        "en": "half"
+       },
+       {
+        "c": "糖",
+        "py": "táng",
+        "zy": "ㄊㄤˊ",
+        "tone": 2,
+        "en": "sugar"
+       }
+      ]
+     }
+    ],
+    "en": "half sugar (50%)"
+   },
+   {
+    "id": "light",
+    "label": [
+     {
+      "w": "微糖",
+      "py": "wéitáng",
+      "zy": "ㄨㄟˊ ㄊㄤˊ",
+      "en": "light sugar (about 30%)",
+      "chars": [
+       {
+        "c": "微",
+        "py": "wéi",
+        "zy": "ㄨㄟˊ",
+        "tone": 2,
+        "en": "slight, tiny"
+       },
+       {
+        "c": "糖",
+        "py": "táng",
+        "zy": "ㄊㄤˊ",
+        "tone": 2,
+        "en": "sugar"
+       }
+      ]
+     }
+    ],
+    "en": "light sugar (~30%)"
+   },
+   {
+    "id": "none",
+    "label": [
+     {
+      "w": "無糖",
+      "py": "wútáng",
+      "zy": "ㄨˊ ㄊㄤˊ",
+      "en": "no sugar, unsweetened",
+      "chars": [
+       {
+        "c": "無",
+        "py": "wú",
+        "zy": "ㄨˊ",
+        "tone": 2,
+        "en": "without, no"
+       },
+       {
+        "c": "糖",
+        "py": "táng",
+        "zy": "ㄊㄤˊ",
+        "tone": 2,
+        "en": "sugar"
+       }
+      ]
+     }
+    ],
+    "en": "no sugar"
+   }
+  ],
+  "toppings": [
+   {
+    "id": "pearl",
+    "label": [
+     {
+      "w": "珍珠",
+      "py": "zhēnzhū",
+      "zy": "ㄓㄣ ㄓㄨ",
+      "en": "tapioca pearls (lit. \"pearls\"), i.e. boba",
+      "chars": [
+       {
+        "c": "珍",
+        "py": "zhēn",
+        "zy": "ㄓㄣ",
+        "tone": 1,
+        "en": "precious"
+       },
+       {
+        "c": "珠",
+        "py": "zhū",
+        "zy": "ㄓㄨ",
+        "tone": 1,
+        "en": "pearl, bead"
+       }
+      ]
+     }
+    ],
+    "en": "tapioca pearls",
+    "price": 10
+   },
+   {
+    "id": "pudding",
+    "label": [
+     {
+      "w": "布丁",
+      "py": "bùdīng",
+      "zy": "ㄅㄨˋ ㄉㄧㄥ",
+      "en": "pudding (sound loan); a custard pudding topping",
+      "chars": [
+       {
+        "c": "布",
+        "py": "bù",
+        "zy": "ㄅㄨˋ",
+        "tone": 4,
+        "en": "\"pu\" (sound)"
+       },
+       {
+        "c": "丁",
+        "py": "dīng",
+        "zy": "ㄉㄧㄥ",
+        "tone": 1,
+        "en": "\"ding\" (sound)"
+       }
+      ]
+     }
+    ],
+    "en": "custard pudding",
+    "price": 10
+   },
+   {
+    "id": "grass-jelly",
+    "label": [
+     {
+      "w": "仙草凍",
+      "py": "xiāncǎodòng",
+      "zy": "ㄒㄧㄢ ㄘㄠˇ ㄉㄨㄥˋ",
+      "en": "grass jelly (a dark herbal jelly; lit. \"immortal-herb jelly\")",
+      "chars": [
+       {
+        "c": "仙",
+        "py": "xiān",
+        "zy": "ㄒㄧㄢ",
+        "tone": 1,
+        "en": "immortal, fairy"
+       },
+       {
+        "c": "草",
+        "py": "cǎo",
+        "zy": "ㄘㄠˇ",
+        "tone": 3,
+        "en": "grass, herb"
+       },
+       {
+        "c": "凍",
+        "py": "dòng",
+        "zy": "ㄉㄨㄥˋ",
+        "tone": 4,
+        "en": "jelly; to freeze"
+       }
+      ]
+     }
+    ],
+    "en": "grass jelly",
+    "price": 10
+   },
+   {
+    "id": "green-tea-jelly",
+    "label": [
+     {
+      "w": "綠茶凍",
+      "py": "lǜchádòng",
+      "zy": "ㄌㄩˋ ㄔㄚˊ ㄉㄨㄥˋ",
+      "en": "green-tea jelly",
+      "chars": [
+       {
+        "c": "綠",
+        "py": "lǜ",
+        "zy": "ㄌㄩˋ",
+        "tone": 4,
+        "en": "green"
+       },
+       {
+        "c": "茶",
+        "py": "chá",
+        "zy": "ㄔㄚˊ",
+        "tone": 2,
+        "en": "tea"
+       },
+       {
+        "c": "凍",
+        "py": "dòng",
+        "zy": "ㄉㄨㄥˋ",
+        "tone": 4,
+        "en": "jelly; to freeze"
+       }
+      ]
+     }
+    ],
+    "en": "green-tea jelly",
+    "price": 10
+   },
+   {
+    "id": "earl-grey-jelly",
+    "label": [
+     {
+      "w": "伯爵",
+      "py": "bójué",
+      "zy": "ㄅㄛˊ ㄐㄩㄝˊ",
+      "en": "Earl Grey (lit. \"earl\", the noble title)",
+      "chars": [
+       {
+        "c": "伯",
+        "py": "bó",
+        "zy": "ㄅㄛˊ",
+        "tone": 2,
+        "en": "earl, count"
+       },
+       {
+        "c": "爵",
+        "py": "jué",
+        "zy": "ㄐㄩㄝˊ",
+        "tone": 2,
+        "en": "noble rank"
+       }
+      ]
+     },
+     {
+      "w": "紅茶凍",
+      "py": "hóngchádòng",
+      "zy": "ㄏㄨㄥˊ ㄔㄚˊ ㄉㄨㄥˋ",
+      "en": "black-tea jelly",
+      "chars": [
+       {
+        "c": "紅",
+        "py": "hóng",
+        "zy": "ㄏㄨㄥˊ",
+        "tone": 2,
+        "en": "red"
+       },
+       {
+        "c": "茶",
+        "py": "chá",
+        "zy": "ㄔㄚˊ",
+        "tone": 2,
+        "en": "tea"
+       },
+       {
+        "c": "凍",
+        "py": "dòng",
+        "zy": "ㄉㄨㄥˋ",
+        "tone": 4,
+        "en": "jelly; to freeze"
+       }
+      ]
+     }
+    ],
+    "en": "Earl Grey tea jelly (limited time, 期間限定)",
+    "price": 10
+   },
+   {
+    "id": "taro-ball",
+    "label": [
+     {
+      "w": "芋圓",
+      "py": "yùyuán",
+      "zy": "ㄩˋ ㄩㄢˊ",
+      "en": "taro balls (chewy balls made of taro and starch)",
+      "chars": [
+       {
+        "c": "芋",
+        "py": "yù",
+        "zy": "ㄩˋ",
+        "tone": 4,
+        "en": "taro"
+       },
+       {
+        "c": "圓",
+        "py": "yuán",
+        "zy": "ㄩㄢˊ",
+        "tone": 2,
+        "en": "round; ball"
+       }
+      ]
+     }
+    ],
+    "en": "taro balls",
+    "price": 15
+   },
+   {
+    "id": "golden-q",
+    "label": [
+     {
+      "w": "黃金",
+      "py": "huángjīn",
+      "zy": "ㄏㄨㄤˊ ㄐㄧㄣ",
+      "en": "golden",
+      "chars": [
+       {
+        "c": "黃",
+        "py": "huáng",
+        "zy": "ㄏㄨㄤˊ",
+        "tone": 2,
+        "en": "yellow"
+       },
+       {
+        "c": "金",
+        "py": "jīn",
+        "zy": "ㄐㄧㄣ",
+        "tone": 1,
+        "en": "gold"
+       }
+      ]
+     },
+     {
+      "w": "Q",
+      "en": "Q = chewy, springy (Taiwanese slang from Hokkien \"khiū\")"
+     },
+     {
+      "w": "角",
+      "py": "jiǎo",
+      "zy": "ㄐㄧㄠˇ",
+      "en": "cubes (lit. corners)",
+      "chars": [
+       {
+        "c": "角",
+        "py": "jiǎo",
+        "zy": "ㄐㄧㄠˇ",
+        "tone": 3,
+        "en": "corner, cube"
+       }
+      ]
+     }
+    ],
+    "en": "golden chewy cubes",
+    "price": 15
+   }
+  ]
+ },
+ "legend": [
+  {
+   "tag": "recommended",
+   "label": [
+    {
+     "w": "推薦飲品",
+     "py": "tuījiànyǐnpǐn",
+     "zy": "ㄊㄨㄟ ㄐㄧㄢˋ ㄧㄣˇ ㄆㄧㄣˇ",
+     "en": "recommended drink",
+     "chars": [
+      {
+       "c": "推",
+       "py": "tuī",
+       "zy": "ㄊㄨㄟ",
+       "tone": 1,
+       "en": "push"
+      },
+      {
+       "c": "薦",
+       "py": "jiàn",
+       "zy": "ㄐㄧㄢˋ",
+       "tone": 4,
+       "en": "recommend"
+      },
+      {
+       "c": "飲",
+       "py": "yǐn",
+       "zy": "ㄧㄣˇ",
+       "tone": 3,
+       "en": "drink"
+      },
+      {
+       "c": "品",
+       "py": "pǐn",
+       "zy": "ㄆㄧㄣˇ",
+       "tone": 3,
+       "en": "item, product"
+      }
+     ]
+    }
+   ],
+   "en": "recommended drink"
+  },
+  {
+   "tag": "new",
+   "label": [
+    {
+     "w": "新品上市",
+     "py": "xīnpǐnshàngshì",
+     "zy": "ㄒㄧㄣ ㄆㄧㄣˇ ㄕㄤˋ ㄕˋ",
+     "en": "new item (lit. \"new product hits the market\")",
+     "chars": [
+      {
+       "c": "新",
+       "py": "xīn",
+       "zy": "ㄒㄧㄣ",
+       "tone": 1,
+       "en": "new"
+      },
+      {
+       "c": "品",
+       "py": "pǐn",
+       "zy": "ㄆㄧㄣˇ",
+       "tone": 3,
+       "en": "item, product"
+      },
+      {
+       "c": "上",
+       "py": "shàng",
+       "zy": "ㄕㄤˋ",
+       "tone": 4,
+       "en": "go onto"
+      },
+      {
+       "c": "市",
+       "py": "shì",
+       "zy": "ㄕˋ",
+       "tone": 4,
+       "en": "market"
+      }
+     ]
+    }
+   ],
+   "en": "new item"
+  },
+  {
+   "tag": "coldOnly",
+   "label": [
+    {
+     "w": "冷飲限定",
+     "py": "lěngyǐnxiàndìng",
+     "zy": "ㄌㄥˇ ㄧㄣˇ ㄒㄧㄢˋ ㄉㄧㄥˋ",
+     "en": "cold drinks only",
+     "chars": [
+      {
+       "c": "冷",
+       "py": "lěng",
+       "zy": "ㄌㄥˇ",
+       "tone": 3,
+       "en": "cold"
+      },
+      {
+       "c": "飲",
+       "py": "yǐn",
+       "zy": "ㄧㄣˇ",
+       "tone": 3,
+       "en": "drink"
+      },
+      {
+       "c": "限",
+       "py": "xiàn",
+       "zy": "ㄒㄧㄢˋ",
+       "tone": 4,
+       "en": "limit"
+      },
+      {
+       "c": "定",
+       "py": "dìng",
+       "zy": "ㄉㄧㄥˋ",
+       "tone": 4,
+       "en": "fixed, set"
+      }
+     ]
+    }
+   ],
+   "en": "cold only"
+  },
+  {
+   "tag": "caffeineFree",
+   "label": [
+    {
+     "w": "無咖啡因",
+     "py": "wúkāfēiyīn",
+     "zy": "ㄨˊ ㄎㄚ ㄈㄟ ㄧㄣ",
+     "en": "caffeine-free",
+     "chars": [
+      {
+       "c": "無",
+       "py": "wú",
+       "zy": "ㄨˊ",
+       "tone": 2,
+       "en": "without, no"
+      },
+      {
+       "c": "咖",
+       "py": "kā",
+       "zy": "ㄎㄚ",
+       "tone": 1,
+       "en": "\"ca\" (sound)"
+      },
+      {
+       "c": "啡",
+       "py": "fēi",
+       "zy": "ㄈㄟ",
+       "tone": 1,
+       "en": "\"f\" (sound)"
+      },
+      {
+       "c": "因",
+       "py": "yīn",
+       "zy": "ㄧㄣ",
+       "tone": 1,
+       "en": "\"ine\" (sound)"
+      }
+     ]
+    }
+   ],
+   "en": "caffeine-free"
+  }
+ ],
+ "phrases": [
+  {
+   "id": "hello-order",
+   "zh": [
+    {
+     "w": "你好",
+     "py": "nǐhǎo",
+     "zy": "ㄋㄧˇ ㄏㄠˇ",
+     "en": "hello",
+     "chars": [
+      {
+       "c": "你",
+       "py": "nǐ",
+       "zy": "ㄋㄧˇ",
+       "tone": 3,
+       "en": "you"
+      },
+      {
+       "c": "好",
+       "py": "hǎo",
+       "zy": "ㄏㄠˇ",
+       "tone": 3,
+       "en": "good"
+      }
+     ]
+    },
+    {
+     "w": "，"
+    },
+    {
+     "w": "我",
+     "py": "wǒ",
+     "zy": "ㄨㄛˇ",
+     "en": "I",
+     "chars": [
+      {
+       "c": "我",
+       "py": "wǒ",
+       "zy": "ㄨㄛˇ",
+       "tone": 3,
+       "en": "I, me"
+      }
+     ]
+    },
+    {
+     "w": "要",
+     "py": "yào",
+     "zy": "ㄧㄠˋ",
+     "en": "want, would like",
+     "chars": [
+      {
+       "c": "要",
+       "py": "yào",
+       "zy": "ㄧㄠˋ",
+       "tone": 4,
+       "en": "want"
+      }
+     ]
+    },
+    {
+     "w": "一杯",
+     "py": "yībēi",
+     "zy": "ㄧ ㄅㄟ",
+     "en": "one cup (said yìbēi: 一 changes to 4th tone before a 1st tone)",
+     "chars": [
+      {
+       "c": "一",
+       "py": "yī",
+       "zy": "ㄧ",
+       "tone": 1,
+       "en": "one"
+      },
+      {
+       "c": "杯",
+       "py": "bēi",
+       "zy": "ㄅㄟ",
+       "tone": 1,
+       "en": "cup (measure word for drinks)"
+      }
+     ]
+    },
+    {
+     "w": "…"
+    }
+   ],
+   "en": "Hi, I would like a cup of ..."
+  },
+  {
+   "id": "dine",
+   "zh": [
+    {
+     "w": "內用",
+     "py": "nèiyòng",
+     "zy": "ㄋㄟˋ ㄩㄥˋ",
+     "en": "for here, dine in (lit. \"inside use\")",
+     "chars": [
+      {
+       "c": "內",
+       "py": "nèi",
+       "zy": "ㄋㄟˋ",
+       "tone": 4,
+       "en": "inside"
+      },
+      {
+       "c": "用",
+       "py": "yòng",
+       "zy": "ㄩㄥˋ",
+       "tone": 4,
+       "en": "use"
+      }
+     ]
+    },
+    {
+     "w": "還是",
+     "py": "háishì",
+     "zy": "ㄏㄞˊ ㄕˋ",
+     "en": "or (in questions)",
+     "chars": [
+      {
+       "c": "還",
+       "py": "hái",
+       "zy": "ㄏㄞˊ",
+       "tone": 2,
+       "en": "still; or (in questions)"
+      },
+      {
+       "c": "是",
+       "py": "shì",
+       "zy": "ㄕˋ",
+       "tone": 4,
+       "en": "be"
+      }
+     ]
+    },
+    {
+     "w": "外帶",
+     "py": "wàidài",
+     "zy": "ㄨㄞˋ ㄉㄞˋ",
+     "en": "to go, takeout (lit. \"outside carry\")",
+     "chars": [
+      {
+       "c": "外",
+       "py": "wài",
+       "zy": "ㄨㄞˋ",
+       "tone": 4,
+       "en": "outside"
+      },
+      {
+       "c": "帶",
+       "py": "dài",
+       "zy": "ㄉㄞˋ",
+       "tone": 4,
+       "en": "carry, take"
+      }
+     ]
+    },
+    {
+     "w": "？"
+    }
+   ],
+   "en": "For here or to go?"
+  },
+  {
+   "id": "togo",
+   "zh": [
+    {
+     "w": "外帶",
+     "py": "wàidài",
+     "zy": "ㄨㄞˋ ㄉㄞˋ",
+     "en": "to go, takeout (lit. \"outside carry\")",
+     "chars": [
+      {
+       "c": "外",
+       "py": "wài",
+       "zy": "ㄨㄞˋ",
+       "tone": 4,
+       "en": "outside"
+      },
+      {
+       "c": "帶",
+       "py": "dài",
+       "zy": "ㄉㄞˋ",
+       "tone": 4,
+       "en": "carry, take"
+      }
+     ]
+    }
+   ],
+   "en": "To go."
+  },
+  {
+   "id": "sweet-ice",
+   "zh": [
+    {
+     "w": "甜度",
+     "py": "tiándù",
+     "zy": "ㄊㄧㄢˊ ㄉㄨˋ",
+     "en": "sweetness level",
+     "chars": [
+      {
+       "c": "甜",
+       "py": "tián",
+       "zy": "ㄊㄧㄢˊ",
+       "tone": 2,
+       "en": "sweet"
+      },
+      {
+       "c": "度",
+       "py": "dù",
+       "zy": "ㄉㄨˋ",
+       "tone": 4,
+       "en": "degree, level"
+      }
+     ]
+    },
+    {
+     "w": "冰塊",
+     "py": "bīngkuài",
+     "zy": "ㄅㄧㄥ ㄎㄨㄞˋ",
+     "en": "ice cubes",
+     "chars": [
+      {
+       "c": "冰",
+       "py": "bīng",
+       "zy": "ㄅㄧㄥ",
+       "tone": 1,
+       "en": "ice"
+      },
+      {
+       "c": "塊",
+       "py": "kuài",
+       "zy": "ㄎㄨㄞˋ",
+       "tone": 4,
+       "en": "chunk, lump"
+      }
+     ]
+    },
+    {
+     "w": "呢",
+     "py": "ne",
+     "zy": "˙ㄋㄜ",
+     "en": "(question particle: \"and what about...?\")",
+     "chars": [
+      {
+       "c": "呢",
+       "py": "ne",
+       "zy": "˙ㄋㄜ",
+       "tone": 5,
+       "en": "(question particle: \"and...?\")"
+      }
+     ]
+    },
+    {
+     "w": "？"
+    }
+   ],
+   "en": "And your sugar and ice levels?"
+  },
+  {
+   "id": "half-less",
+   "zh": [
+    {
+     "w": "半糖",
+     "py": "bàntáng",
+     "zy": "ㄅㄢˋ ㄊㄤˊ",
+     "en": "half sugar (50%)",
+     "chars": [
+      {
+       "c": "半",
+       "py": "bàn",
+       "zy": "ㄅㄢˋ",
+       "tone": 4,
+       "en": "half"
+      },
+      {
+       "c": "糖",
+       "py": "táng",
+       "zy": "ㄊㄤˊ",
+       "tone": 2,
+       "en": "sugar"
+      }
+     ]
+    },
+    {
+     "w": "少冰",
+     "py": "shǎobīng",
+     "zy": "ㄕㄠˇ ㄅㄧㄥ",
+     "en": "less ice",
+     "chars": [
+      {
+       "c": "少",
+       "py": "shǎo",
+       "zy": "ㄕㄠˇ",
+       "tone": 3,
+       "en": "less, few"
+      },
+      {
+       "c": "冰",
+       "py": "bīng",
+       "zy": "ㄅㄧㄥ",
+       "tone": 1,
+       "en": "ice"
+      }
+     ]
+    }
+   ],
+   "en": "Half sugar, less ice."
+  },
+  {
+   "id": "topping",
+   "zh": [
+    {
+     "w": "要",
+     "py": "yào",
+     "zy": "ㄧㄠˋ",
+     "en": "want, would like",
+     "chars": [
+      {
+       "c": "要",
+       "py": "yào",
+       "zy": "ㄧㄠˋ",
+       "tone": 4,
+       "en": "want"
+      }
+     ]
+    },
+    {
+     "w": "加料",
+     "py": "jiāliào",
+     "zy": "ㄐㄧㄚ ㄌㄧㄠˋ",
+     "en": "add a topping (lit. \"add ingredient\")",
+     "chars": [
+      {
+       "c": "加",
+       "py": "jiā",
+       "zy": "ㄐㄧㄚ",
+       "tone": 1,
+       "en": "add"
+      },
+      {
+       "c": "料",
+       "py": "liào",
+       "zy": "ㄌㄧㄠˋ",
+       "tone": 4,
+       "en": "ingredient, stuff"
+      }
+     ]
+    },
+    {
+     "w": "嗎",
+     "py": "ma",
+     "zy": "˙ㄇㄚ",
+     "en": "(yes/no question particle)",
+     "chars": [
+      {
+       "c": "嗎",
+       "py": "ma",
+       "zy": "˙ㄇㄚ",
+       "tone": 5,
+       "en": "(yes/no question particle)"
+      }
+     ]
+    },
+    {
+     "w": "？"
+    }
+   ],
+   "en": "Do you want to add a topping?"
+  },
+  {
+   "id": "size",
+   "zh": [
+    {
+     "w": "大杯",
+     "py": "dàbēi",
+     "zy": "ㄉㄚˋ ㄅㄟ",
+     "en": "large cup",
+     "chars": [
+      {
+       "c": "大",
+       "py": "dà",
+       "zy": "ㄉㄚˋ",
+       "tone": 4,
+       "en": "big"
+      },
+      {
+       "c": "杯",
+       "py": "bēi",
+       "zy": "ㄅㄟ",
+       "tone": 1,
+       "en": "cup"
+      }
+     ]
+    },
+    {
+     "w": "還是",
+     "py": "háishì",
+     "zy": "ㄏㄞˊ ㄕˋ",
+     "en": "or (in questions)",
+     "chars": [
+      {
+       "c": "還",
+       "py": "hái",
+       "zy": "ㄏㄞˊ",
+       "tone": 2,
+       "en": "still; or (in questions)"
+      },
+      {
+       "c": "是",
+       "py": "shì",
+       "zy": "ㄕˋ",
+       "tone": 4,
+       "en": "be"
+      }
+     ]
+    },
+    {
+     "w": "中杯",
+     "py": "zhōngbēi",
+     "zy": "ㄓㄨㄥ ㄅㄟ",
+     "en": "medium cup",
+     "chars": [
+      {
+       "c": "中",
+       "py": "zhōng",
+       "zy": "ㄓㄨㄥ",
+       "tone": 1,
+       "en": "middle"
+      },
+      {
+       "c": "杯",
+       "py": "bēi",
+       "zy": "ㄅㄟ",
+       "tone": 1,
+       "en": "cup"
+      }
+     ]
+    },
+    {
+     "w": "？"
+    }
+   ],
+   "en": "Large or medium?"
+  },
+  {
+   "id": "total",
+   "zh": [
+    {
+     "w": "一共",
+     "py": "yīgòng",
+     "zy": "ㄧ ㄍㄨㄥˋ",
+     "en": "altogether, in total (said yígòng: 一 changes to 2nd tone before a 4th tone)",
+     "chars": [
+      {
+       "c": "一",
+       "py": "yī",
+       "zy": "ㄧ",
+       "tone": 1,
+       "en": "one"
+      },
+      {
+       "c": "共",
+       "py": "gòng",
+       "zy": "ㄍㄨㄥˋ",
+       "tone": 4,
+       "en": "together"
+      }
+     ]
+    },
+    {
+     "w": "多少",
+     "py": "duōshǎo",
+     "zy": "ㄉㄨㄛ ㄕㄠˇ",
+     "en": "how much",
+     "chars": [
+      {
+       "c": "多",
+       "py": "duō",
+       "zy": "ㄉㄨㄛ",
+       "tone": 1,
+       "en": "\"lt\" (sound; lit. many)"
+      },
+      {
+       "c": "少",
+       "py": "shǎo",
+       "zy": "ㄕㄠˇ",
+       "tone": 3,
+       "en": "less, few"
+      }
+     ]
+    },
+    {
+     "w": "錢",
+     "py": "qián",
+     "zy": "ㄑㄧㄢˊ",
+     "en": "money",
+     "chars": [
+      {
+       "c": "錢",
+       "py": "qián",
+       "zy": "ㄑㄧㄢˊ",
+       "tone": 2,
+       "en": "money"
+      }
+     ]
+    },
+    {
+     "w": "？"
+    }
+   ],
+   "en": "How much is it altogether?"
+  },
+  {
+   "id": "bag",
+   "zh": [
+    {
+     "w": "要",
+     "py": "yào",
+     "zy": "ㄧㄠˋ",
+     "en": "want, would like",
+     "chars": [
+      {
+       "c": "要",
+       "py": "yào",
+       "zy": "ㄧㄠˋ",
+       "tone": 4,
+       "en": "want"
+      }
+     ]
+    },
+    {
+     "w": "袋子",
+     "py": "dàizi",
+     "zy": "ㄉㄞˋ ˙ㄗ",
+     "en": "bag",
+     "chars": [
+      {
+       "c": "袋",
+       "py": "dài",
+       "zy": "ㄉㄞˋ",
+       "tone": 4,
+       "en": "bag"
+      },
+      {
+       "c": "子",
+       "py": "zi",
+       "zy": "˙ㄗ",
+       "tone": 5,
+       "en": "(noun suffix)"
+      }
+     ]
+    },
+    {
+     "w": "嗎",
+     "py": "ma",
+     "zy": "˙ㄇㄚ",
+     "en": "(yes/no question particle)",
+     "chars": [
+      {
+       "c": "嗎",
+       "py": "ma",
+       "zy": "˙ㄇㄚ",
+       "tone": 5,
+       "en": "(yes/no question particle)"
+      }
+     ]
+    },
+    {
+     "w": "？"
+    }
+   ],
+   "en": "Do you need a bag?"
+  },
+  {
+   "id": "thanks",
+   "zh": [
+    {
+     "w": "謝謝",
+     "py": "xièxie",
+     "zy": "ㄒㄧㄝˋ ˙ㄒㄧㄝ",
+     "en": "thank you",
+     "chars": [
+      {
+       "c": "謝",
+       "py": "xiè",
+       "zy": "ㄒㄧㄝˋ",
+       "tone": 4,
+       "en": "thank"
+      },
+      {
+       "c": "謝",
+       "py": "xie",
+       "zy": "˙ㄒㄧㄝ",
+       "tone": 5,
+       "en": "thank"
+      }
+     ]
+    }
+   ],
+   "en": "Thank you."
+  }
+ ]
+}

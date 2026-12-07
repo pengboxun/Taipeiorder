@@ -1,0 +1,62 @@
+/* Milkshack 鮮奶小屋 — scene / HUD styles (menu styles live in css/menu.css) */
+html, body { margin: 0; height: 100%; overflow: hidden; background: #0c1120; }
+body {
+  font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+  color: #fff; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent;
+}
+#game { position: fixed; inset: 0; }
+#game canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+body.locked #game canvas { cursor: none; }
+
+.hud-pill, #hud-hint {
+  position: fixed; top: max(12px, env(safe-area-inset-top)); left: max(12px, env(safe-area-inset-left));
+  z-index: 10; padding: 7px 12px; border-radius: 999px; font-size: 14px; letter-spacing: .02em;
+  background: rgba(10, 14, 24, .62); border: 1px solid rgba(255,255,255,.14);
+  backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+  transition: opacity 1.2s ease; pointer-events: none;
+}
+#hud-hint.fade { opacity: 0; }
+
+#crosshair {
+  position: fixed; left: 50%; top: 50%; width: 6px; height: 6px; margin: -3px 0 0 -3px; z-index: 10;
+  border-radius: 50%; background: rgba(255,255,255,.7); box-shadow: 0 0 4px rgba(0,0,0,.6);
+  opacity: 0; transition: opacity .2s; pointer-events: none;
+}
+body.locked #crosshair { opacity: 1; }
+
+#order-prompt {
+  position: fixed; left: 50%; bottom: max(28px, calc(env(safe-area-inset-bottom) + 18px)); z-index: 20;
+  transform: translate(-50%, 16px); opacity: 0; pointer-events: none;
+  padding: 12px 22px; border-radius: 999px; border: 2px solid #d9f08a;
+  background: #8fae2b; color: #fff; font: 700 17px/1.2 "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+  box-shadow: 0 6px 24px rgba(0,0,0,.45), 0 0 18px rgba(143,174,43,.55); cursor: pointer;
+  transition: opacity .2s ease, transform .2s ease;
+}
+#order-prompt.show { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+#order-prompt:hover { background: #9dbd34; }
+body.menu-open #order-prompt { opacity: 0; pointer-events: none; }
+
+#credits-btn {
+  position: fixed; right: max(12px, env(safe-area-inset-right)); bottom: max(12px, env(safe-area-inset-bottom)); z-index: 15;
+  width: 30px; height: 30px; border-radius: 50%; border: 1px solid rgba(255,255,255,.35);
+  background: rgba(10,14,24,.6); color: #fff; font: italic 700 15px Georgia, serif; cursor: pointer;
+}
+#credits {
+  position: fixed; right: 12px; bottom: 50px; z-index: 15; max-width: 260px; padding: 10px 12px;
+  border-radius: 10px; font-size: 12.5px; line-height: 1.45; background: rgba(10,14,24,.85);
+  border: 1px solid rgba(255,255,255,.15); display: none;
+}
+#credits.open { display: block; }
+
+#joystick {
+  position: fixed; left: 28px; bottom: 28px; width: 120px; height: 120px; z-index: 12;
+  border-radius: 50%; background: rgba(255,255,255,.08); border: 2px solid rgba(255,255,255,.25);
+  display: none; pointer-events: none;
+}
+#joystick .knob {
+  position: absolute; left: 35px; top: 35px; width: 50px; height: 50px; border-radius: 50%;
+  background: rgba(255,255,255,.35); border: 2px solid rgba(255,255,255,.5);
+}
+body.touch #joystick { display: block; }
+#joystick.active { bottom: auto; background: rgba(255,255,255,.12); }
+body.menu-open #joystick { display: none; }
