@@ -1,6 +1,6 @@
 // Taipei Order — the in-game phone: 飯到了 orders, 地圖, 錢包, 漢字, 執照, 購物, 設定.
 
-import { h, svg, render, S, P, NU, newView, segsText, dictEntry, hideCard, peekedRecently } from './gloss.js';
+import { h, svg, render, S, P, NU, MONEY, newView, segsText, dictEntry, hideCard, peekedRecently } from './gloss.js';
 import { D, restaurant, address, note, nodeFor } from './data.js';
 import { lineSegs, lineEn, orderOptSegs, customerSegs } from './orders.js';
 import { mapView, route, travelMinutes } from './cutscene.js';
@@ -136,7 +136,8 @@ export function initPhone(app) {
     const card = h('article', { class: `tg-oc is-${kind}` },
       h('div', { class: 'tg-oc-head' },
         h('div', { class: 'tg-oc-rest' }, render(r.name, { ctx })),
-        h('div', { class: 'tg-oc-pay' }, `NT$${Math.round(o.base * lic.mult)}`, h('small', null, lic.mult !== 1 ? ` (${o.base}×${lic.mult})` : ''))),
+        h('div', { class: 'tg-oc-pay' }, `NT$${Math.round(o.base * lic.mult)}`, h('small', null, lic.mult !== 1 ? ` (${o.base}×${lic.mult})` : ''),
+          h('div', { class: 'tg-zh-amt' }, render([MONEY(Math.round(o.base * lic.mult))], { ctx })))),
       h('div', { class: 'tg-oc-meta' }, h('span', { class: 'tg-oc-no' }, o.number), h('span', null, `${km} km`), kind === 'current' && PHASE[o.phase] ? h('span', { class: 'tg-oc-phase' }, PHASE[o.phase][0]) : null),
       h('div', { class: 'tg-oc-lines' }, ...o.lines.map(l => h('div', { class: 'tg-oc-line' }, render(lineSegs(l, r), { ctx }))),
         orderOptSegs(o, r) ? h('div', { class: 'tg-oc-line is-opts' }, render(orderOptSegs(o, r), { ctx })) : null),
@@ -231,6 +232,7 @@ export function initPhone(app) {
     body.appendChild(h('div', { class: 'tg-wallet-card' },
       h('div', { class: 'tg-muted' }, 'Balance'),
       h('div', { class: 'tg-wallet-bal' }, `NT$${state.money.toLocaleString('en-US')}`),
+      h('div', { class: 'tg-zh-amt' }, render([MONEY(state.money)], { ctx })),
       h('div', { class: 'tg-wallet-row' },
         h('span', null, render([S('今天'), S('收入')], { ctx, ruby: false }), ` NT$${state.earnedToday || 0}`),
         h('span', null, render([S('評分')], { ctx, ruby: false }), ` ★${state.rating.toFixed(2)}`))));
@@ -261,7 +263,7 @@ export function initPhone(app) {
       const grid = h('div', { class: 'tg-cgrid' });
       for (const c of t.chars) {
         const st = state.chars[c];
-        const cls = isPassed(c) ? 'is-passed' : !st || !st.seen ? 'is-unseen' : st.seen >= 3 ? 'is-ready' : 'is-seen';
+        const cls = isPassed(c) ? 'is-passed' : !st || !st.seen ? 'is-unseen' : st.seen >= 2 ? 'is-ready' : 'is-seen';
         const d = dictEntry(c) || {};
         const tile = h('div', { class: `tg-cc ${cls}`, title: `${c} · seen ${st ? st.seen : 0}×` },
           render([{ w: c, py: d.py, zy: d.zy, en: d.en, chars: [{ c, py: d.py, zy: d.zy, tone: d.tone, en: d.en }] }], { ctx, count: false, ruby: false }),
@@ -297,7 +299,7 @@ export function initPhone(app) {
         h('div', { class: 'tg-progress' }, h('div', { class: 'tg-progress-fill', style: { width: `${Math.round(p.pct * 100)}%` } }), h('div', { class: 'tg-progress-mark' })),
         h('p', { class: 'tg-muted' }, p.eligible
           ? `Eligible! Take it at the learning center (Longquan St). Fee NT$${TEST_FEE}.`
-          : `${p.ready}/${p.total} characters seen 3+ times — need 80% (${Math.ceil(p.total * 0.8)}).`)));
+          : `${p.ready}/${p.total} characters seen 2+ times — need 75% (${Math.ceil(p.total * 0.75)}).`)));
     }
   }
 

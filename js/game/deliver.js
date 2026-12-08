@@ -1,6 +1,6 @@
 // Taipei Order — at the customer's alley: door check, intercom floors, handoff choice, payout.
 
-import { h, render, S, P, NU, newView, segsText } from './gloss.js';
+import { h, render, S, P, NU, newView, segsText, MONEY } from './gloss.js';
 import { D, restaurant, address, note } from './data.js';
 import { computePay, customerSegs } from './orders.js';
 import { log } from './log.js';
@@ -169,7 +169,8 @@ export function payout(order, result, app) {
           row([S('備註')], result.noteOk ? 'Note followed' : 'Note missed', `+${pay.noteTip}`, result.noteOk ? '' : 'is-bad'),
           order.errors ? row([S('錯誤')], `${order.errors} mistake${order.errors > 1 ? 's' : ''}`, `−${pay.errPenalty}`, 'is-bad') : null,
           pay.night ? row([S('夜間獎金')], 'Night bonus', `+${pay.night}`) : null,
-          row([S('總共')], 'Total', `NT$${pay.total}`, 'is-total')),
+          row([S('總共')], 'Total', `NT$${pay.total}`, 'is-total'),
+          h('div', { class: 'tg-zh-amt tg-pay-zh' }, render([MONEY(pay.total)], { ctx }))),
         ok));
     const close = app.overlay(el);
     ok.addEventListener('click', () => { close(); resolve(pay); });

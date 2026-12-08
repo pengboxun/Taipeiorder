@@ -15,10 +15,10 @@ const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = rnd(i 
 // ---------- eligibility ----------
 export function tierProgress(t) {
   const chars = t.chars;
-  const ready = chars.filter(c => (state.chars[c] && state.chars[c].seen >= 3)).length;
+  const ready = chars.filter(c => (state.chars[c] && state.chars[c].seen >= 2)).length;
   const seen = chars.filter(c => (state.chars[c] && state.chars[c].seen > 0)).length;
   const passed = state.passedTiers.includes(t.id);
-  return { total: chars.length, ready, seen, pct: chars.length ? ready / chars.length : 0, eligible: chars.length > 0 && ready / chars.length >= 0.8, passed };
+  return { total: chars.length, ready, seen, pct: chars.length ? ready / chars.length : 0, eligible: chars.length > 0 && ready / chars.length >= 0.75, passed };
 }
 
 function charSeg(c) {
@@ -161,9 +161,9 @@ export function openCenter(app) {
         h('div', { class: 'tg-lc-tier-h' },
           h('span', { class: 'tg-lc-tier-no' }, `T${t.id}`),
           h('span', { class: 'tg-lc-tier-name' }, render(t.name, { ctx }), h('span', { class: 'tg-en' }, ` ${t.nameEn}`)),
-          h('span', { class: 'tg-lc-tier-st' }, p.passed ? '已通過 passed' : p.eligible ? 'Ready' : `${Math.round(p.pct * 100)}% / 80%`)),
+          h('span', { class: 'tg-lc-tier-st' }, p.passed ? '已通過 passed' : p.eligible ? 'Ready' : `${Math.round(p.pct * 100)}% / 75%`)),
         h('div', { class: 'tg-progress' }, h('div', { class: 'tg-progress-fill', style: { width: `${Math.round(p.pct * 100)}%` } }), h('div', { class: 'tg-progress-mark' })),
-        h('div', { class: 'tg-lc-tier-meta' }, `${p.ready} of ${p.total} characters seen 3+ times`, !p.eligible && !p.passed ? ' — keep delivering to see more' : ''),
+        h('div', { class: 'tg-lc-tier-meta' }, `${p.ready} of ${p.total} characters seen 2+ times`, !p.eligible && !p.passed ? ' — keep delivering to see more' : ''),
         h('div', { class: 'tg-lc-tier-btns' }, take, prac)));
     }
     el.appendChild(h('div', { class: 'tg-panel tg-lc-panel' },

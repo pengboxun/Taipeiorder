@@ -259,6 +259,24 @@ export function ZN(n, measure, en) {
   return { ...s, en: en || `${n} ${measure ? '(' + (S(measure).en || measure) + ')' : ''}`.trim() };
 }
 
+/** Chinese numeral for 0-9999 (e.g. 85 → 八十五, 105 → 一百零五, 120 → 一百二十, 15 → 十五) */
+export function zhNumber(n) {
+  n = Math.max(0, Math.floor(n));
+  if (n === 0) return '零';
+  const D = ['零', '一', '二', '三', '四', '五', '六', '七', '八', '九'];
+  let out = '';
+  const th = Math.floor(n / 1000), hu = Math.floor(n / 100) % 10, te = Math.floor(n / 10) % 10, on = n % 10;
+  if (th) out += (th === 2 ? '兩' : D[th]) + '千';
+  if (hu) out += (hu === 2 ? '兩' : D[hu]) + '百';
+  else if (th && (te || on)) out += '零';
+  if (te) { out += (te === 1 && !th && !hu ? '' : D[te]) + '十'; }
+  else if (hu && on) out += '零';
+  if (on) out += D[on];
+  return out;
+}
+/** Seg for a money amount written in Chinese, e.g. MONEY(85) → 八十五元 ("NT$85") */
+export function MONEY(n) { const s = S(zhNumber(n) + '元'); return { ...s, en: `NT$${Math.round(n)}` }; }
+
 export const segsText = segs => (segs || []).map(s => (s && s.w) || '').join('');
 export function asSegs(x) {
   if (!x) return [];

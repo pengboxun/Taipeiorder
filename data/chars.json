@@ -382,7 +382,8 @@
     "了",
     "店",
     "方",
-    "道"
+    "道",
+    "往"
    ]
   },
   {
@@ -12642,6 +12643,63 @@
      }
     ]
    ]
+  },
+  "往": {
+   "py": "wǎng",
+   "zy": "ㄨㄤˇ",
+   "tone": 3,
+   "en": "toward; to go",
+   "tier": 4,
+   "examples": [
+    [
+     {
+      "w": "往東",
+      "py": "wǎngdōng",
+      "zy": "ㄨㄤˇ ㄉㄨㄥ",
+      "en": "heading east",
+      "chars": [
+       {
+        "c": "往",
+        "py": "wǎng",
+        "zy": "ㄨㄤˇ",
+        "tone": 3,
+        "en": "toward; to go"
+       },
+       {
+        "c": "東",
+        "py": "dōng",
+        "zy": "ㄉㄨㄥ",
+        "tone": 1,
+        "en": "east"
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "w": "往西",
+      "py": "wǎngxī",
+      "zy": "ㄨㄤˇ ㄒㄧ",
+      "en": "heading west",
+      "chars": [
+       {
+        "c": "往",
+        "py": "wǎng",
+        "zy": "ㄨㄤˇ",
+        "tone": 3,
+        "en": "toward; to go"
+       },
+       {
+        "c": "西",
+        "py": "xī",
+        "zy": "ㄒㄧ",
+        "tone": 1,
+        "en": "west"
+       }
+      ]
+     }
+    ]
+   ]
   }
  },
  "words": {
@@ -17737,6 +17795,94 @@
      "zy": "ㄨ",
      "tone": 1,
      "en": "house, hut"
+    }
+   ]
+  },
+  "往東": {
+   "w": "往東",
+   "py": "wǎngdōng",
+   "zy": "ㄨㄤˇ ㄉㄨㄥ",
+   "en": "heading east",
+   "chars": [
+    {
+     "c": "往",
+     "py": "wǎng",
+     "zy": "ㄨㄤˇ",
+     "tone": 3,
+     "en": "toward; to go"
+    },
+    {
+     "c": "東",
+     "py": "dōng",
+     "zy": "ㄉㄨㄥ",
+     "tone": 1,
+     "en": "east"
+    }
+   ]
+  },
+  "往西": {
+   "w": "往西",
+   "py": "wǎngxī",
+   "zy": "ㄨㄤˇ ㄒㄧ",
+   "en": "heading west",
+   "chars": [
+    {
+     "c": "往",
+     "py": "wǎng",
+     "zy": "ㄨㄤˇ",
+     "tone": 3,
+     "en": "toward; to go"
+    },
+    {
+     "c": "西",
+     "py": "xī",
+     "zy": "ㄒㄧ",
+     "tone": 1,
+     "en": "west"
+    }
+   ]
+  },
+  "往南": {
+   "w": "往南",
+   "py": "wǎngnán",
+   "zy": "ㄨㄤˇ ㄋㄢˊ",
+   "en": "heading south",
+   "chars": [
+    {
+     "c": "往",
+     "py": "wǎng",
+     "zy": "ㄨㄤˇ",
+     "tone": 3,
+     "en": "toward; to go"
+    },
+    {
+     "c": "南",
+     "py": "nán",
+     "zy": "ㄋㄢˊ",
+     "tone": 2,
+     "en": "south"
+    }
+   ]
+  },
+  "往北": {
+   "w": "往北",
+   "py": "wǎngběi",
+   "zy": "ㄨㄤˇ ㄅㄟˇ",
+   "en": "heading north",
+   "chars": [
+    {
+     "c": "往",
+     "py": "wǎng",
+     "zy": "ㄨㄤˇ",
+     "tone": 3,
+     "en": "toward; to go"
+    },
+    {
+     "c": "北",
+     "py": "běi",
+     "zy": "ㄅㄟˇ",
+     "tone": 3,
+     "en": "north"
     }
    ]
   }

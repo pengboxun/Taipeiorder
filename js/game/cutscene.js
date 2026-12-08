@@ -177,6 +177,16 @@ export function play(opts) {
     const minutes = travelMinutes(r.length, opts.speed);
     const dur = Math.max(900, opts.seconds ? opts.seconds * 1000 : 4000 / Math.max(0.5, opts.speed || 1));
     const ctx = newView('cutscene');
+    let dirWord = '', dirEn = '';
+    if (r.points && r.points.length > 1) {
+      const a0 = r.points[0], a1 = r.points[r.points.length - 1];
+      const dx = a1.x - a0.x, dy = a1.y - a0.y;
+      if (Math.hypot(dx, dy) > 30) {
+        const east = Math.abs(dx) > Math.abs(dy);
+        dirWord = '往' + (east ? (dx > 0 ? '東' : '西') : (dy > 0 ? '南' : '北'));
+        dirEn = 'heading ' + (east ? (dx > 0 ? 'east' : 'west') : (dy > 0 ? 'south' : 'north'));
+      }
+    }
     const map = mapView({ route: r, from: opts.from, to: opts.to, ctx, toLabel: opts.toLabel, fromLabel: opts.fromLabel });
     const rider = h('div', { class: 'tg-rider' }, riderIcon(opts.vehicleKind || 'bike'));
     map._stage.appendChild(rider);
@@ -185,7 +195,8 @@ export function play(opts) {
     const bar = h('div', { class: 'tg-cs-bar' }, h('div', { class: 'tg-cs-fill' }));
     const el = h('div', { class: 'tg-screen tg-cutscene', role: 'dialog', 'aria-label': 'Riding' },
       h('div', { class: 'tg-cs-top' },
-        h('div', { class: 'tg-cs-title' }, render([S('出發'), P(' → ')], { ctx }), render(opts.title || [], { ctx })),
+        h('div', { class: 'tg-cs-title' }, render([S('出發'), P(' → ')], { ctx }), render(opts.title || [], { ctx }),
+          dirWord ? h('span', { class: 'tg-cs-dir' }, ' · ', render([S(dirWord)], { ctx }), h('span', { class: 'tg-en' }, ' ' + dirEn)) : null),
         h('div', { class: 'tg-cs-meta' }, clockEl, h('span', { class: 'tg-cs-min' }, `+${minutes} min`))),
       map, bar, skip);
     (opts.layer || document.body).appendChild(el);
