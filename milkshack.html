@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#0c1120">
+  <link rel="icon" href="data:,">
+  <title>Milkshack 鮮奶小屋</title>
+  <link rel="stylesheet" href="css/game.css">
+  <link rel="stylesheet" href="css/menu.css">
+  <script type="importmap">
+  {"imports":{"three":"./js/vendor/three.module.js","three/addons/":"./js/vendor/addons/"}}
+  </script>
+</head>
+<body>
+  <div id="game"></div>
+
+  <div id="hud-hint" class="hud-pill"></div>
+  <div id="crosshair"></div>
+  <button id="order-prompt" type="button">點餐 Order — press E / tap</button>
+  <div id="joystick" aria-hidden="true"><div class="knob"></div></div>
+
+  <button id="credits-btn" type="button" aria-label="About / credits">i</button>
+  <div id="credits" role="note">Milkshack is a fictional shop inspired by Taipei's milk-tea stands. Three.js (MIT).</div>
+
+  <div id="menu-root"></div>
+
+  <script type="module" src="js/scene.js"></script>
+  <script type="module" src="js/menu-ui.js"></script>
+</body>
+</html>

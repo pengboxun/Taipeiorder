@@ -1,0 +1,2827 @@
+{
+ "restaurants": [
+  {
+   "id": "milkshack",
+   "name": [
+    {
+     "w": "鮮奶小屋",
+     "py": "xiānnǎixiǎowū",
+     "zy": "ㄒㄧㄢ ㄋㄞˇ ㄒㄧㄠˇ ㄨ",
+     "en": "Milkshack (lit. \"fresh-milk hut\")",
+     "chars": [
+      {
+       "c": "鮮",
+       "py": "xiān",
+       "zy": "ㄒㄧㄢ",
+       "tone": 1,
+       "en": "fresh"
+      },
+      {
+       "c": "奶",
+       "py": "nǎi",
+       "zy": "ㄋㄞˇ",
+       "tone": 3,
+       "en": "milk"
+      },
+      {
+       "c": "小",
+       "py": "xiǎo",
+       "zy": "ㄒㄧㄠˇ",
+       "tone": 3,
+       "en": "small"
+      },
+      {
+       "c": "屋",
+       "py": "wū",
+       "zy": "ㄨ",
+       "tone": 1,
+       "en": "house, hut"
+      }
+     ]
+    }
+   ],
+   "nameEn": "Milkshack",
+   "street": [
+    {
+     "w": "龍泉街",
+     "py": "lóngquánjiē",
+     "zy": "ㄌㄨㄥˊ ㄑㄩㄢˊ ㄐㄧㄝ",
+     "en": "Longquan Street",
+     "chars": [
+      {
+       "c": "龍",
+       "py": "lóng",
+       "zy": "ㄌㄨㄥˊ",
+       "tone": 2,
+       "en": "dragon"
+      },
+      {
+       "c": "泉",
+       "py": "quán",
+       "zy": "ㄑㄩㄢˊ",
+       "tone": 2,
+       "en": "spring (water)"
+      },
+      {
+       "c": "街",
+       "py": "jiē",
+       "zy": "ㄐㄧㄝ",
+       "tone": 1,
+       "en": "street"
+      }
+     ]
+    }
+   ],
+   "address": [
+    {
+     "w": "龍泉街",
+     "py": "lóngquánjiē",
+     "zy": "ㄌㄨㄥˊ ㄑㄩㄢˊ ㄐㄧㄝ",
+     "en": "Longquan Street",
+     "chars": [
+      {
+       "c": "龍",
+       "py": "lóng",
+       "zy": "ㄌㄨㄥˊ",
+       "tone": 2,
+       "en": "dragon"
+      },
+      {
+       "c": "泉",
+       "py": "quán",
+       "zy": "ㄑㄩㄢˊ",
+       "tone": 2,
+       "en": "spring (water)"
+      },
+      {
+       "c": "街",
+       "py": "jiē",
+       "zy": "ㄐㄧㄝ",
+       "tone": 1,
+       "en": "street"
+      }
+     ]
+    },
+    {
+     "w": "19"
+    },
+    {
+     "w": "號",
+     "py": "hào",
+     "zy": "ㄏㄠˋ",
+     "en": "No. (house number)",
+     "chars": [
+      {
+       "c": "號",
+       "py": "hào",
+       "zy": "ㄏㄠˋ",
+       "tone": 4,
+       "en": "number; house no."
+      }
+     ]
+    }
+   ],
+   "mapNode": "milkshack",
+   "location": "shop:milkshack",
+   "licenseRequired": 0,
+   "payBase": 60,
+   "menuRef": "data/menu.json",
+   "items": [
+    {
+     "id": "pearl-black-latte",
+     "menuId": "pearl-black-latte",
+     "name": [
+      {
+       "w": "珍珠",
+       "py": "zhēnzhū",
+       "zy": "ㄓㄣ ㄓㄨ",
+       "en": "tapioca pearls (lit. \"pearls\"), i.e. boba",
+       "chars": [
+        {
+         "c": "珍",
+         "py": "zhēn",
+         "zy": "ㄓㄣ",
+         "tone": 1,
+         "en": "precious"
+        },
+        {
+         "c": "珠",
+         "py": "zhū",
+         "zy": "ㄓㄨ",
+         "tone": 1,
+         "en": "pearl, bead"
+        }
+       ]
+      },
+      {
+       "w": "紅茶",
+       "py": "hóngchá",
+       "zy": "ㄏㄨㄥˊ ㄔㄚˊ",
+       "en": "black tea (lit. \"red tea\")",
+       "chars": [
+        {
+         "c": "紅",
+         "py": "hóng",
+         "zy": "ㄏㄨㄥˊ",
+         "tone": 2,
+         "en": "red"
+        },
+        {
+         "c": "茶",
+         "py": "chá",
+         "zy": "ㄔㄚˊ",
+         "tone": 2,
+         "en": "tea"
+        }
+       ]
+      },
+      {
+       "w": "拿鐵",
+       "py": "nátiě",
+       "zy": "ㄋㄚˊ ㄊㄧㄝˇ",
+       "en": "latte (sound loan); on tea menus = tea + milk",
+       "chars": [
+        {
+         "c": "拿",
+         "py": "ná",
+         "zy": "ㄋㄚˊ",
+         "tone": 2,
+         "en": "take (\"la\" sound)"
+        },
+        {
+         "c": "鐵",
+         "py": "tiě",
+         "zy": "ㄊㄧㄝˇ",
+         "tone": 3,
+         "en": "iron (\"tte\" sound)"
+        }
+       ]
+      }
+     ],
+     "nameEn": "Boba black tea latte",
+     "sizes": [
+      "M",
+      "L"
+     ],
+     "prices": {
+      "M": 60,
+      "L": 70
+     },
+     "price": 70,
+     "mw": "杯",
+     "coldOnly": false,
+     "slipEn": "Boba black tea latte"
+    },
+    {
+     "id": "nabei-latte",
+     "menuId": "nabei-latte",
+     "name": [
+      {
+       "w": "娜杯",
+       "py": "nàbēi",
+       "zy": "ㄋㄚˋ ㄅㄟ",
+       "en": "Nabei: a black-tea name (a transliteration, not a real word); just read it as a brand of tea",
+       "chars": [
+        {
+         "c": "娜",
+         "py": "nà",
+         "zy": "ㄋㄚˋ",
+         "tone": 4,
+         "en": "\"na\" (used for its sound)"
+        },
+        {
+         "c": "杯",
+         "py": "bēi",
+         "zy": "ㄅㄟ",
+         "tone": 1,
+         "en": "\"bei\" (sound; lit. cup)"
+        }
+       ]
+      },
+      {
+       "w": "紅茶",
+       "py": "hóngchá",
+       "zy": "ㄏㄨㄥˊ ㄔㄚˊ",
+       "en": "black tea (lit. \"red tea\")",
+       "chars": [
+        {
+         "c": "紅",
+         "py": "hóng",
+         "zy": "ㄏㄨㄥˊ",
+         "tone": 2,
+         "en": "red"
+        },
+        {
+         "c": "茶",
+         "py": "chá",
+         "zy": "ㄔㄚˊ",
+         "tone": 2,
+         "en": "tea"
+        }
+       ]
+      },
+      {
+       "w": "拿鐵",
+       "py": "nátiě",
+       "zy": "ㄋㄚˊ ㄊㄧㄝˇ",
+       "en": "latte (sound loan); on tea menus = tea + milk",
+       "chars": [
+        {
+         "c": "拿",
+         "py": "ná",
+         "zy": "ㄋㄚˊ",
+         "tone": 2,
+         "en": "take (\"la\" sound)"
+        },
+        {
+         "c": "鐵",
+         "py": "tiě",
+         "zy": "ㄊㄧㄝˇ",
+         "tone": 3,
+         "en": "iron (\"tte\" sound)"
+        }
+       ]
+      }
+     ],
+     "nameEn": "Nabei black tea latte",
+     "sizes": [
+      "M",
+      "L"
+     ],
+     "prices": {
+      "M": 50,
+      "L": 60
+     },
+     "price": 60,
+     "mw": "杯",
+     "coldOnly": false,
+     "slipEn": "Nabei black tea latte"
+    },
+    {
+     "id": "earl-latte",
+     "menuId": "earl-latte",
+     "name": [
+      {
+       "w": "伯爵",
+       "py": "bójué",
+       "zy": "ㄅㄛˊ ㄐㄩㄝˊ",
+       "en": "Earl Grey (lit. \"earl\", the noble title)",
+       "chars": [
+        {
+         "c": "伯",
+         "py": "bó",
+         "zy": "ㄅㄛˊ",
+         "tone": 2,
+         "en": "earl, count"
+        },
+        {
+         "c": "爵",
+         "py": "jué",
+         "zy": "ㄐㄩㄝˊ",
+         "tone": 2,
+         "en": "noble rank"
+        }
+       ]
+      },
+      {
+       "w": "紅茶",
+       "py": "hóngchá",
+       "zy": "ㄏㄨㄥˊ ㄔㄚˊ",
+       "en": "black tea (lit. \"red tea\")",
+       "chars": [
+        {
+         "c": "紅",
+         "py": "hóng",
+         "zy": "ㄏㄨㄥˊ",
+         "tone": 2,
+         "en": "red"
+        },
+        {
+         "c": "茶",
+         "py": "chá",
+         "zy": "ㄔㄚˊ",
+         "tone": 2,
+         "en": "tea"
+        }
+       ]
+      },
+      {
+       "w": "拿鐵",
+       "py": "nátiě",
+       "zy": "ㄋㄚˊ ㄊㄧㄝˇ",
+       "en": "latte (sound loan); on tea menus = tea + milk",
+       "chars": [
+        {
+         "c": "拿",
+         "py": "ná",
+         "zy": "ㄋㄚˊ",
+         "tone": 2,
+         "en": "take (\"la\" sound)"
+        },
+        {
+         "c": "鐵",
+         "py": "tiě",
+         "zy": "ㄊㄧㄝˇ",
+         "tone": 3,
+         "en": "iron (\"tte\" sound)"
+        }
+       ]
+      }
+     ],
+     "nameEn": "Earl Grey tea latte",
+     "sizes": [
+      "M",
+      "L"
+     ],
+     "prices": {
+      "M": 50,
+      "L": 60
+     },
+     "price": 60,
+     "mw": "杯",
+     "coldOnly": false,
+     "slipEn": "Earl Grey latte"
+    },
+    {
+     "id": "taisho-latte",
+     "menuId": "taisho-latte",
+     "name": [
+      {
+       "w": "大正",
+       "py": "Dàzhèng",
+       "zy": "ㄉㄚˋ ㄓㄥˋ",
+       "en": "Taisho: a Japanese era name (1912-26); here the name of a black-tea blend",
+       "chars": [
+        {
+         "c": "大",
+         "py": "dà",
+         "zy": "ㄉㄚˋ",
+         "tone": 4,
+         "en": "great"
+        },
+        {
+         "c": "正",
+         "py": "zhèng",
+         "zy": "ㄓㄥˋ",
+         "tone": 4,
+         "en": "upright, proper"
+        }
+       ]
+      },
+      {
+       "w": "紅茶",
+       "py": "hóngchá",
+       "zy": "ㄏㄨㄥˊ ㄔㄚˊ",
+       "en": "black tea (lit. \"red tea\")",
+       "chars": [
+        {
+         "c": "紅",
+         "py": "hóng",
+         "zy": "ㄏㄨㄥˊ",
+         "tone": 2,
+         "en": "red"
+        },
+        {
+         "c": "茶",
+         "py": "chá",
+         "zy": "ㄔㄚˊ",
+         "tone": 2,
+         "en": "tea"
+        }
+       ]
+      },
+      {
+       "w": "拿鐵",
+       "py": "nátiě",
+       "zy": "ㄋㄚˊ ㄊㄧㄝˇ",
+       "en": "latte (sound loan); on tea menus = tea + milk",
+       "chars": [
+        {
+         "c": "拿",
+         "py": "ná",
+         "zy": "ㄋㄚˊ",
+         "tone": 2,
+         "en": "take (\"la\" sound)"
+        },
+        {
+         "c": "鐵",
+         "py": "tiě",
+         "zy": "ㄊㄧㄝˇ",
+         "tone": 3,
+         "en": "iron (\"tte\" sound)"
+        }
+       ]
+      }
+     ],
+     "nameEn": "Taisho black tea latte",
+     "sizes": [
+      "M",
+      "L"
+     ],
+     "prices": {
+      "M": 50,
+      "L": 60
+     },
+     "price": 60,
+     "mw": "杯",
+     "coldOnly": false,
+     "slipEn": "Taisho black tea latte"
+    },
+    {
+     "id": "jasmine-latte",
+     "menuId": "jasmine-latte",
+     "name": [
+      {
+       "w": "茉香",
+       "py": "mòxiāng",
+       "zy": "ㄇㄛˋ ㄒㄧㄤ",
+       "en": "jasmine-scented (short for 茉莉香)",
+       "chars": [
+        {
+         "c": "茉",
+         "py": "mò",
+         "zy": "ㄇㄛˋ",
+         "tone": 4,
+         "en": "jasmine (short for 茉莉)"
+        },
+        {
+         "c": "香",
+         "py": "xiāng",
+         "zy": "ㄒㄧㄤ",
+         "tone": 1,
+         "en": "fragrant"
+        }
+       ]
+      },
+      {
+       "w": "綠茶",
+       "py": "lǜchá",
+       "zy": "ㄌㄩˋ ㄔㄚˊ",
+       "en": "green tea",
+       "chars": [
+        {
+         "c": "綠",
+         "py": "lǜ",
+         "zy": "ㄌㄩˋ",
+         "tone": 4,
+         "en": "green"
+        },
+        {
+         "c": "茶",
+         "py": "chá",
+         "zy": "ㄔㄚˊ",
+         "tone": 2,
+         "en": "tea"
+        }
+       ]
+      },
+      {
+       "w": "拿鐵",
+       "py": "nátiě",
+       "zy": "ㄋㄚˊ ㄊㄧㄝˇ",
+       "en": "latte (sound loan); on tea menus = tea + milk",
+       "chars": [
+        {
+         "c": "拿",
+         "py": "ná",
+         "zy": "ㄋㄚˊ",
+         "tone": 2,
+         "en": "take (\"la\" sound)"
+        },
+        {
+         "c": "鐵",
+         "py": "tiě",
+         "zy": "ㄊㄧㄝˇ",
+         "tone": 3,
+         "en": "iron (\"tte\" sound)"
+        }
+       ]
+      }
+     ],
+     "nameEn": "Jasmine green tea latte",
+     "sizes": [
+      "M",
+      "L"
+     ],
+     "prices": {
+      "M": 45,
+      "L": 55
+     },
+     "price": 55,
+     "mw": "杯",
+     "coldOnly": false,
+     "slipEn": "Jasmine green tea latte"
+    },
+    {
+     "id": "brown-sugar-milk",
+     "menuId": "brown-sugar-milk",
+     "name": [
+      {
+       "w": "手炒",
+       "py": "shǒuchǎo",
+       "zy": "ㄕㄡˇ ㄔㄠˇ",
+       "en": "hand-stir-fried (the brown sugar is cooked by hand in a wok)",
+       "chars": [
+        {
+         "c": "手",
+         "py": "shǒu",
+         "zy": "ㄕㄡˇ",
+         "tone": 3,
+         "en": "hand"
+        },
+        {
+         "c": "炒",
+         "py": "chǎo",
+         "zy": "ㄔㄠˇ",
+         "tone": 3,
+         "en": "stir-fry"
+        }
+       ]
+      },
+      {
+       "w": "黑糖",
+       "py": "hēitáng",
+       "zy": "ㄏㄟ ㄊㄤˊ",
+       "en": "brown sugar (lit. \"black sugar\")",
+       "chars": [
+        {
+         "c": "黑",
+         "py": "hēi",
+         "zy": "ㄏㄟ",
+         "tone": 1,
+         "en": "black"
+        },
+        {
+         "c": "糖",
+         "py": "táng",
+         "zy": "ㄊㄤˊ",
+         "tone": 2,
+         "en": "sugar"
+        }
+       ]
+      },
+      {
+       "w": "鮮奶",
+       "py": "xiānnǎi",
+       "zy": "ㄒㄧㄢ ㄋㄞˇ",
+       "en": "fresh milk",
+       "chars": [
+        {
+         "c": "鮮",
+         "py": "xiān",
+         "zy": "ㄒㄧㄢ",
+         "tone": 1,
+         "en": "fresh"
+        },
+        {
+         "c": "奶",
+         "py": "nǎi",
+         "zy": "ㄋㄞˇ",
+         "tone": 3,
+         "en": "milk"
+        }
+       ]
+      }
+     ],
+     "nameEn": "Hand-fried brown sugar milk",
+     "sizes": [
+      "M"
+     ],
+     "prices": {
+      "M": 60
+     },
+     "price": 60,
+     "mw": "杯",
+     "coldOnly": false,
+     "slipEn": "Brown sugar milk"
+    },
+    {
+     "id": "pearl-milk",
+     "menuId": "pearl-milk",
+     "name": [
+      {
+       "w": "珍珠",
+       "py": "zhēnzhū",
+       "zy": "ㄓㄣ ㄓㄨ",
+       "en": "tapioca pearls (lit. \"pearls\"), i.e. boba",
+       "chars": [
+        {
+         "c": "珍",
+         "py": "zhēn",
+         "zy": "ㄓㄣ",
+         "tone": 1,
+         "en": "precious"
+        },
+        {
+         "c": "珠",
+         "py": "zhū",
+         "zy": "ㄓㄨ",
+         "tone": 1,
+         "en": "pearl, bead"
+        }
+       ]
+      },
+      {
+       "w": "鮮奶",
+       "py": "xiānnǎi",
+       "zy": "ㄒㄧㄢ ㄋㄞˇ",
+       "en": "fresh milk",
+       "chars": [
+        {
+         "c": "鮮",
+         "py": "xiān",
+         "zy": "ㄒㄧㄢ",
+         "tone": 1,
+         "en": "fresh"
+        },
+        {
+         "c": "奶",
+         "py": "nǎi",
+         "zy": "ㄋㄞˇ",
+         "tone": 3,
+         "en": "milk"
+        }
+       ]
+      }
+     ],
+     "nameEn": "Boba fresh milk",
+     "sizes": [
+      "M"
+     ],
+     "prices": {
+      "M": 65
+     },
+     "price": 65,
+     "mw": "杯",
+     "coldOnly": false,
+     "slipEn": "Boba milk"
+    },
+    {
+     "id": "taro-milk",
+     "menuId": "taro-milk",
+     "name": [
+      {
+       "w": "芋頭",
+       "py": "yùtou",
+       "zy": "ㄩˋ ˙ㄊㄡ",
+       "en": "taro",
+       "chars": [
+        {
+         "c": "芋",
+         "py": "yù",
+         "zy": "ㄩˋ",
+         "tone": 4,
+         "en": "taro"
+        },
+        {
+         "c": "頭",
+         "py": "tou",
+         "zy": "˙ㄊㄡ",
+         "tone": 5,
+         "en": "(noun suffix; lit. head)"
+        }
+       ]
+      },
+      {
+       "w": "鮮奶",
+       "py": "xiānnǎi",
+       "zy": "ㄒㄧㄢ ㄋㄞˇ",
+       "en": "fresh milk",
+       "chars": [
+        {
+         "c": "鮮",
+         "py": "xiān",
+         "zy": "ㄒㄧㄢ",
+         "tone": 1,
+         "en": "fresh"
+        },
+        {
+         "c": "奶",
+         "py": "nǎi",
+         "zy": "ㄋㄞˇ",
+         "tone": 3,
+         "en": "milk"
+        }
+       ]
+      }
+     ],
+     "nameEn": "Taro fresh milk",
+     "sizes": [
+      "M"
+     ],
+     "prices": {
+      "M": 65
+     },
+     "price": 65,
+     "mw": "杯",
+     "coldOnly": false,
+     "slipEn": "Taro milk"
+    },
+    {
+     "id": "nabei-black-tea",
+     "menuId": "nabei-black-tea",
+     "name": [
+      {
+       "w": "娜杯",
+       "py": "nàbēi",
+       "zy": "ㄋㄚˋ ㄅㄟ",
+       "en": "Nabei: a black-tea name (a transliteration, not a real word); just read it as a brand of tea",
+       "chars": [
+        {
+         "c": "娜",
+         "py": "nà",
+         "zy": "ㄋㄚˋ",
+         "tone": 4,
+         "en": "\"na\" (used for its sound)"
+        },
+        {
+         "c": "杯",
+         "py": "bēi",
+         "zy": "ㄅㄟ",
+         "tone": 1,
+         "en": "\"bei\" (sound; lit. cup)"
+        }
+       ]
+      },
+      {
+       "w": "紅茶",
+       "py": "hóngchá",
+       "zy": "ㄏㄨㄥˊ ㄔㄚˊ",
+       "en": "black tea (lit. \"red tea\")",
+       "chars": [
+        {
+         "c": "紅",
+         "py": "hóng",
+         "zy": "ㄏㄨㄥˊ",
+         "tone": 2,
+         "en": "red"
+        },
+        {
+         "c": "茶",
+         "py": "chá",
+         "zy": "ㄔㄚˊ",
+         "tone": 2,
+         "en": "tea"
+        }
+       ]
+      }
+     ],
+     "nameEn": "Nabei black tea",
+     "sizes": [
+      "L"
+     ],
+     "prices": {
+      "L": 35
+     },
+     "price": 35,
+     "mw": "杯",
+     "coldOnly": false,
+     "slipEn": "Nabei black tea"
+    },
+    {
+     "id": "jasmine-green-tea",
+     "menuId": "jasmine-green-tea",
+     "name": [
+      {
+       "w": "茉莉",
+       "py": "mòlì",
+       "zy": "ㄇㄛˋ ㄌㄧˋ",
+       "en": "jasmine",
+       "chars": [
+        {
+         "c": "茉",
+         "py": "mò",
+         "zy": "ㄇㄛˋ",
+         "tone": 4,
+         "en": "jasmine (1st half of 茉莉)"
+        },
+        {
+         "c": "莉",
+         "py": "lì",
+         "zy": "ㄌㄧˋ",
+         "tone": 4,
+         "en": "jasmine (2nd half of 茉莉)"
+        }
+       ]
+      },
+      {
+       "w": "原淬",
+       "py": "yuáncuì",
+       "zy": "ㄩㄢˊ ㄘㄨㄟˋ",
+       "en": "purely extracted (a poetic menu word: \"refined from the original\")",
+       "chars": [
+        {
+         "c": "原",
+         "py": "yuán",
+         "zy": "ㄩㄢˊ",
+         "tone": 2,
+         "en": "original"
+        },
+        {
+         "c": "淬",
+         "py": "cuì",
+         "zy": "ㄘㄨㄟˋ",
+         "tone": 4,
+         "en": "quench, temper (refine)"
+        }
+       ]
+      },
+      {
+       "w": "綠茶",
+       "py": "lǜchá",
+       "zy": "ㄌㄩˋ ㄔㄚˊ",
+       "en": "green tea",
+       "chars": [
+        {
+         "c": "綠",
+         "py": "lǜ",
+         "zy": "ㄌㄩˋ",
+         "tone": 4,
+         "en": "green"
+        },
+        {
+         "c": "茶",
+         "py": "chá",
+         "zy": "ㄔㄚˊ",
+         "tone": 2,
+         "en": "tea"
+        }
+       ]
+      }
+     ],
+     "nameEn": "Jasmine green tea",
+     "sizes": [
+      "L"
+     ],
+     "prices": {
+      "L": 30
+     },
+     "price": 30,
+     "mw": "杯",
+     "coldOnly": false,
+     "slipEn": "Jasmine green tea"
+    },
+    {
+     "id": "winter-melon-qingcha",
+     "menuId": "winter-melon-qingcha",
+     "name": [
+      {
+       "w": "冬瓜",
+       "py": "dōngguā",
+       "zy": "ㄉㄨㄥ ㄍㄨㄚ",
+       "en": "winter melon (wax gourd); short for winter melon tea",
+       "chars": [
+        {
+         "c": "冬",
+         "py": "dōng",
+         "zy": "ㄉㄨㄥ",
+         "tone": 1,
+         "en": "winter"
+        },
+        {
+         "c": "瓜",
+         "py": "guā",
+         "zy": "ㄍㄨㄚ",
+         "tone": 1,
+         "en": "melon, gourd"
+        }
+       ]
+      },
+      {
+       "w": "青茶",
+       "py": "qīngchá",
+       "zy": "ㄑㄧㄥ ㄔㄚˊ",
+       "en": "qingcha: a lightly oxidized oolong-style tea; Taiwan menus use 青茶 for a light, floral \"green\" oolong",
+       "chars": [
+        {
+         "c": "青",
+         "py": "qīng",
+         "zy": "ㄑㄧㄥ",
+         "tone": 1,
+         "en": "blue-green, verdant"
+        },
+        {
+         "c": "茶",
+         "py": "chá",
+         "zy": "ㄔㄚˊ",
+         "tone": 2,
+         "en": "tea"
+        }
+       ]
+      }
+     ],
+     "nameEn": "Winter melon light oolong",
+     "sizes": [
+      "L"
+     ],
+     "prices": {
+      "L": 45
+     },
+     "price": 45,
+     "mw": "杯",
+     "coldOnly": false,
+     "slipEn": "Winter melon oolong"
+    },
+    {
+     "id": "pomelo-green-tea",
+     "menuId": "pomelo-green-tea",
+     "name": [
+      {
+       "w": "香柚",
+       "py": "xiāngyòu",
+       "zy": "ㄒㄧㄤ ㄧㄡˋ",
+       "en": "fragrant pomelo / citron",
+       "chars": [
+        {
+         "c": "香",
+         "py": "xiāng",
+         "zy": "ㄒㄧㄤ",
+         "tone": 1,
+         "en": "fragrant"
+        },
+        {
+         "c": "柚",
+         "py": "yòu",
+         "zy": "ㄧㄡˋ",
+         "tone": 4,
+         "en": "pomelo"
+        }
+       ]
+      },
+      {
+       "w": "綠茶",
+       "py": "lǜchá",
+       "zy": "ㄌㄩˋ ㄔㄚˊ",
+       "en": "green tea",
+       "chars": [
+        {
+         "c": "綠",
+         "py": "lǜ",
+         "zy": "ㄌㄩˋ",
+         "tone": 4,
+         "en": "green"
+        },
+        {
+         "c": "茶",
+         "py": "chá",
+         "zy": "ㄔㄚˊ",
+         "tone": 2,
+         "en": "tea"
+        }
+       ]
+      }
+     ],
+     "nameEn": "Citrus pomelo green tea",
+     "sizes": [
+      "L"
+     ],
+     "prices": {
+      "L": 50
+     },
+     "price": 50,
+     "mw": "杯",
+     "coldOnly": true,
+     "slipEn": "Pomelo green tea"
+    }
+   ],
+   "options": {
+    "size": [
+     {
+      "id": "M",
+      "label": [
+       {
+        "w": "中杯",
+        "py": "zhōngbēi",
+        "zy": "ㄓㄨㄥ ㄅㄟ",
+        "en": "medium cup (M)",
+        "chars": [
+         {
+          "c": "中",
+          "py": "zhōng",
+          "zy": "ㄓㄨㄥ",
+          "tone": 1,
+          "en": "middle; medium"
+         },
+         {
+          "c": "杯",
+          "py": "bēi",
+          "zy": "ㄅㄟ",
+          "tone": 1,
+          "en": "cup (measure word)"
+         }
+        ]
+       }
+      ],
+      "en": "medium (M)"
+     },
+     {
+      "id": "L",
+      "label": [
+       {
+        "w": "大杯",
+        "py": "dàbēi",
+        "zy": "ㄉㄚˋ ㄅㄟ",
+        "en": "large cup (L)",
+        "chars": [
+         {
+          "c": "大",
+          "py": "dà",
+          "zy": "ㄉㄚˋ",
+          "tone": 4,
+          "en": "big"
+         },
+         {
+          "c": "杯",
+          "py": "bēi",
+          "zy": "ㄅㄟ",
+          "tone": 1,
+          "en": "cup (measure word)"
+         }
+        ]
+       }
+      ],
+      "en": "large (L)"
+     }
+    ],
+    "sugar": [
+     {
+      "id": "normal",
+      "label": [
+       {
+        "w": "正常糖",
+        "py": "zhèngchángtáng",
+        "zy": "ㄓㄥˋ ㄔㄤˊ ㄊㄤˊ",
+        "en": "regular sugar (100%)",
+        "chars": [
+         {
+          "c": "正",
+          "py": "zhèng",
+          "zy": "ㄓㄥˋ",
+          "tone": 4,
+          "en": "proper, upright"
+         },
+         {
+          "c": "常",
+          "py": "cháng",
+          "zy": "ㄔㄤˊ",
+          "tone": 2,
+          "en": "usual"
+         },
+         {
+          "c": "糖",
+          "py": "táng",
+          "zy": "ㄊㄤˊ",
+          "tone": 2,
+          "en": "sugar"
+         }
+        ]
+       }
+      ],
+      "en": "regular sugar"
+     },
+     {
+      "id": "less",
+      "label": [
+       {
+        "w": "少糖",
+        "py": "shǎotáng",
+        "zy": "ㄕㄠˇ ㄊㄤˊ",
+        "en": "less sugar (about 70%)",
+        "chars": [
+         {
+          "c": "少",
+          "py": "shǎo",
+          "zy": "ㄕㄠˇ",
+          "tone": 3,
+          "en": "less, few"
+         },
+         {
+          "c": "糖",
+          "py": "táng",
+          "zy": "ㄊㄤˊ",
+          "tone": 2,
+          "en": "sugar"
+         }
+        ]
+       }
+      ],
+      "en": "less sugar (~70%)"
+     },
+     {
+      "id": "half",
+      "label": [
+       {
+        "w": "半糖",
+        "py": "bàntáng",
+        "zy": "ㄅㄢˋ ㄊㄤˊ",
+        "en": "half sugar (50%)",
+        "chars": [
+         {
+          "c": "半",
+          "py": "bàn",
+          "zy": "ㄅㄢˋ",
+          "tone": 4,
+          "en": "half"
+         },
+         {
+          "c": "糖",
+          "py": "táng",
+          "zy": "ㄊㄤˊ",
+          "tone": 2,
+          "en": "sugar"
+         }
+        ]
+       }
+      ],
+      "en": "half sugar (50%)"
+     },
+     {
+      "id": "light",
+      "label": [
+       {
+        "w": "微糖",
+        "py": "wéitáng",
+        "zy": "ㄨㄟˊ ㄊㄤˊ",
+        "en": "light sugar (about 30%)",
+        "chars": [
+         {
+          "c": "微",
+          "py": "wéi",
+          "zy": "ㄨㄟˊ",
+          "tone": 2,
+          "en": "slight, tiny"
+         },
+         {
+          "c": "糖",
+          "py": "táng",
+          "zy": "ㄊㄤˊ",
+          "tone": 2,
+          "en": "sugar"
+         }
+        ]
+       }
+      ],
+      "en": "light sugar (~30%)"
+     },
+     {
+      "id": "none",
+      "label": [
+       {
+        "w": "無糖",
+        "py": "wútáng",
+        "zy": "ㄨˊ ㄊㄤˊ",
+        "en": "no sugar, unsweetened",
+        "chars": [
+         {
+          "c": "無",
+          "py": "wú",
+          "zy": "ㄨˊ",
+          "tone": 2,
+          "en": "without, no"
+         },
+         {
+          "c": "糖",
+          "py": "táng",
+          "zy": "ㄊㄤˊ",
+          "tone": 2,
+          "en": "sugar"
+         }
+        ]
+       }
+      ],
+      "en": "no sugar"
+     }
+    ],
+    "ice": [
+     {
+      "id": "normal",
+      "label": [
+       {
+        "w": "正常",
+        "py": "zhèngcháng",
+        "zy": "ㄓㄥˋ ㄔㄤˊ",
+        "en": "regular, normal",
+        "chars": [
+         {
+          "c": "正",
+          "py": "zhèng",
+          "zy": "ㄓㄥˋ",
+          "tone": 4,
+          "en": "proper, upright"
+         },
+         {
+          "c": "常",
+          "py": "cháng",
+          "zy": "ㄔㄤˊ",
+          "tone": 2,
+          "en": "usual"
+         }
+        ]
+       }
+      ],
+      "en": "regular ice"
+     },
+     {
+      "id": "less",
+      "label": [
+       {
+        "w": "少冰",
+        "py": "shǎobīng",
+        "zy": "ㄕㄠˇ ㄅㄧㄥ",
+        "en": "less ice",
+        "chars": [
+         {
+          "c": "少",
+          "py": "shǎo",
+          "zy": "ㄕㄠˇ",
+          "tone": 3,
+          "en": "less, few"
+         },
+         {
+          "c": "冰",
+          "py": "bīng",
+          "zy": "ㄅㄧㄥ",
+          "tone": 1,
+          "en": "ice"
+         }
+        ]
+       }
+      ],
+      "en": "less ice"
+     },
+     {
+      "id": "light",
+      "label": [
+       {
+        "w": "微冰",
+        "py": "wéibīng",
+        "zy": "ㄨㄟˊ ㄅㄧㄥ",
+        "en": "light ice (just a little)",
+        "chars": [
+         {
+          "c": "微",
+          "py": "wéi",
+          "zy": "ㄨㄟˊ",
+          "tone": 2,
+          "en": "slight, tiny"
+         },
+         {
+          "c": "冰",
+          "py": "bīng",
+          "zy": "ㄅㄧㄥ",
+          "tone": 1,
+          "en": "ice"
+         }
+        ]
+       }
+      ],
+      "en": "light ice"
+     },
+     {
+      "id": "none",
+      "label": [
+       {
+        "w": "去冰",
+        "py": "qùbīng",
+        "zy": "ㄑㄩˋ ㄅㄧㄥ",
+        "en": "no ice (ice removed)",
+        "chars": [
+         {
+          "c": "去",
+          "py": "qù",
+          "zy": "ㄑㄩˋ",
+          "tone": 4,
+          "en": "remove; go"
+         },
+         {
+          "c": "冰",
+          "py": "bīng",
+          "zy": "ㄅㄧㄥ",
+          "tone": 1,
+          "en": "ice"
+         }
+        ]
+       }
+      ],
+      "en": "no ice"
+     },
+     {
+      "id": "hot",
+      "label": [
+       {
+        "w": "熱",
+        "py": "rè",
+        "zy": "ㄖㄜˋ",
+        "en": "hot",
+        "chars": [
+         {
+          "c": "熱",
+          "py": "rè",
+          "zy": "ㄖㄜˋ",
+          "tone": 4,
+          "en": "hot"
+         }
+        ]
+       }
+      ],
+      "en": "hot"
+     }
+    ]
+   },
+   "optionNote": "Every drink gets one size (from its own sizes), one sugar and one ice level. Hot (熱) only for drinks that are not coldOnly."
+  },
+  {
+   "id": "ama",
+   "name": [
+    {
+     "w": "阿嬤",
+     "py": "āmà",
+     "zy": "ㄚ ㄇㄚˋ",
+     "en": "grandma (Taiwanese \"a-má\")",
+     "chars": [
+      {
+       "c": "阿",
+       "py": "ā",
+       "zy": "ㄚ",
+       "tone": 1,
+       "en": "(friendly prefix)"
+      },
+      {
+       "c": "嬤",
+       "py": "mà",
+       "zy": "ㄇㄚˋ",
+       "tone": 4,
+       "en": "grandma (阿嬤)"
+      }
+     ]
+    },
+    {
+     "w": "滷肉飯",
+     "py": "lǔròufàn",
+     "zy": "ㄌㄨˇ ㄖㄡˋ ㄈㄢˋ",
+     "en": "braised pork rice",
+     "chars": [
+      {
+       "c": "滷",
+       "py": "lǔ",
+       "zy": "ㄌㄨˇ",
+       "tone": 3,
+       "en": "braise in soy sauce"
+      },
+      {
+       "c": "肉",
+       "py": "ròu",
+       "zy": "ㄖㄡˋ",
+       "tone": 4,
+       "en": "meat"
+      },
+      {
+       "c": "飯",
+       "py": "fàn",
+       "zy": "ㄈㄢˋ",
+       "tone": 4,
+       "en": "cooked rice; meal"
+      }
+     ]
+    }
+   ],
+   "nameEn": "A-Ma Braised Pork Rice",
+   "street": [
+    {
+     "w": "龍泉街",
+     "py": "lóngquánjiē",
+     "zy": "ㄌㄨㄥˊ ㄑㄩㄢˊ ㄐㄧㄝ",
+     "en": "Longquan Street",
+     "chars": [
+      {
+       "c": "龍",
+       "py": "lóng",
+       "zy": "ㄌㄨㄥˊ",
+       "tone": 2,
+       "en": "dragon"
+      },
+      {
+       "c": "泉",
+       "py": "quán",
+       "zy": "ㄑㄩㄢˊ",
+       "tone": 2,
+       "en": "spring (water)"
+      },
+      {
+       "c": "街",
+       "py": "jiē",
+       "zy": "ㄐㄧㄝ",
+       "tone": 1,
+       "en": "street"
+      }
+     ]
+    }
+   ],
+   "address": [
+    {
+     "w": "龍泉街",
+     "py": "lóngquánjiē",
+     "zy": "ㄌㄨㄥˊ ㄑㄩㄢˊ ㄐㄧㄝ",
+     "en": "Longquan Street",
+     "chars": [
+      {
+       "c": "龍",
+       "py": "lóng",
+       "zy": "ㄌㄨㄥˊ",
+       "tone": 2,
+       "en": "dragon"
+      },
+      {
+       "c": "泉",
+       "py": "quán",
+       "zy": "ㄑㄩㄢˊ",
+       "tone": 2,
+       "en": "spring (water)"
+      },
+      {
+       "c": "街",
+       "py": "jiē",
+       "zy": "ㄐㄧㄝ",
+       "tone": 1,
+       "en": "street"
+      }
+     ]
+    },
+    {
+     "w": "21"
+    },
+    {
+     "w": "號",
+     "py": "hào",
+     "zy": "ㄏㄠˋ",
+     "en": "No. (house number)",
+     "chars": [
+      {
+       "c": "號",
+       "py": "hào",
+       "zy": "ㄏㄠˋ",
+       "tone": 4,
+       "en": "number; house no."
+      }
+     ]
+    }
+   ],
+   "mapNode": "ama",
+   "location": "shop:ama",
+   "licenseRequired": 1,
+   "payBase": 90,
+   "items": [
+    {
+     "id": "lurou-s",
+     "name": [
+      {
+       "w": "滷肉飯",
+       "py": "lǔròufàn",
+       "zy": "ㄌㄨˇ ㄖㄡˋ ㄈㄢˋ",
+       "en": "braised pork rice",
+       "chars": [
+        {
+         "c": "滷",
+         "py": "lǔ",
+         "zy": "ㄌㄨˇ",
+         "tone": 3,
+         "en": "braise in soy sauce"
+        },
+        {
+         "c": "肉",
+         "py": "ròu",
+         "zy": "ㄖㄡˋ",
+         "tone": 4,
+         "en": "meat"
+        },
+        {
+         "c": "飯",
+         "py": "fàn",
+         "zy": "ㄈㄢˋ",
+         "tone": 4,
+         "en": "cooked rice; meal"
+        }
+       ]
+      },
+      {
+       "w": "（"
+      },
+      {
+       "w": "小",
+       "py": "xiǎo",
+       "zy": "ㄒㄧㄠˇ",
+       "en": "small",
+       "chars": [
+        {
+         "c": "小",
+         "py": "xiǎo",
+         "zy": "ㄒㄧㄠˇ",
+         "tone": 3,
+         "en": "small"
+        }
+       ]
+      },
+      {
+       "w": "）"
+      }
+     ],
+     "nameEn": "Braised pork rice (small)",
+     "price": 40,
+     "mw": "碗",
+     "slip": [
+      {
+       "w": "滷肉飯",
+       "py": "lǔròufàn",
+       "zy": "ㄌㄨˇ ㄖㄡˋ ㄈㄢˋ",
+       "en": "braised pork rice",
+       "chars": [
+        {
+         "c": "滷",
+         "py": "lǔ",
+         "zy": "ㄌㄨˇ",
+         "tone": 3,
+         "en": "braise in soy sauce"
+        },
+        {
+         "c": "肉",
+         "py": "ròu",
+         "zy": "ㄖㄡˋ",
+         "tone": 4,
+         "en": "meat"
+        },
+        {
+         "c": "飯",
+         "py": "fàn",
+         "zy": "ㄈㄢˋ",
+         "tone": 4,
+         "en": "cooked rice; meal"
+        }
+       ]
+      },
+      {
+       "w": "小",
+       "py": "xiǎo",
+       "zy": "ㄒㄧㄠˇ",
+       "en": "small",
+       "chars": [
+        {
+         "c": "小",
+         "py": "xiǎo",
+         "zy": "ㄒㄧㄠˇ",
+         "tone": 3,
+         "en": "small"
+        }
+       ]
+      }
+     ],
+     "confusable": [
+      "lurou-l",
+      "jirou"
+     ]
+    },
+    {
+     "id": "lurou-l",
+     "name": [
+      {
+       "w": "滷肉飯",
+       "py": "lǔròufàn",
+       "zy": "ㄌㄨˇ ㄖㄡˋ ㄈㄢˋ",
+       "en": "braised pork rice",
+       "chars": [
+        {
+         "c": "滷",
+         "py": "lǔ",
+         "zy": "ㄌㄨˇ",
+         "tone": 3,
+         "en": "braise in soy sauce"
+        },
+        {
+         "c": "肉",
+         "py": "ròu",
+         "zy": "ㄖㄡˋ",
+         "tone": 4,
+         "en": "meat"
+        },
+        {
+         "c": "飯",
+         "py": "fàn",
+         "zy": "ㄈㄢˋ",
+         "tone": 4,
+         "en": "cooked rice; meal"
+        }
+       ]
+      },
+      {
+       "w": "（"
+      },
+      {
+       "w": "大",
+       "py": "dà",
+       "zy": "ㄉㄚˋ",
+       "en": "large",
+       "chars": [
+        {
+         "c": "大",
+         "py": "dà",
+         "zy": "ㄉㄚˋ",
+         "tone": 4,
+         "en": "big"
+        }
+       ]
+      },
+      {
+       "w": "）"
+      }
+     ],
+     "nameEn": "Braised pork rice (large)",
+     "price": 55,
+     "mw": "碗",
+     "slip": [
+      {
+       "w": "滷肉飯",
+       "py": "lǔròufàn",
+       "zy": "ㄌㄨˇ ㄖㄡˋ ㄈㄢˋ",
+       "en": "braised pork rice",
+       "chars": [
+        {
+         "c": "滷",
+         "py": "lǔ",
+         "zy": "ㄌㄨˇ",
+         "tone": 3,
+         "en": "braise in soy sauce"
+        },
+        {
+         "c": "肉",
+         "py": "ròu",
+         "zy": "ㄖㄡˋ",
+         "tone": 4,
+         "en": "meat"
+        },
+        {
+         "c": "飯",
+         "py": "fàn",
+         "zy": "ㄈㄢˋ",
+         "tone": 4,
+         "en": "cooked rice; meal"
+        }
+       ]
+      },
+      {
+       "w": "大",
+       "py": "dà",
+       "zy": "ㄉㄚˋ",
+       "en": "large",
+       "chars": [
+        {
+         "c": "大",
+         "py": "dà",
+         "zy": "ㄉㄚˋ",
+         "tone": 4,
+         "en": "big"
+        }
+       ]
+      }
+     ],
+     "confusable": [
+      "lurou-s",
+      "kongrou"
+     ]
+    },
+    {
+     "id": "jirou",
+     "name": [
+      {
+       "w": "雞肉飯",
+       "py": "jīròufàn",
+       "zy": "ㄐㄧ ㄖㄡˋ ㄈㄢˋ",
+       "en": "shredded chicken rice",
+       "chars": [
+        {
+         "c": "雞",
+         "py": "jī",
+         "zy": "ㄐㄧ",
+         "tone": 1,
+         "en": "chicken"
+        },
+        {
+         "c": "肉",
+         "py": "ròu",
+         "zy": "ㄖㄡˋ",
+         "tone": 4,
+         "en": "meat"
+        },
+        {
+         "c": "飯",
+         "py": "fàn",
+         "zy": "ㄈㄢˋ",
+         "tone": 4,
+         "en": "cooked rice; meal"
+        }
+       ]
+      }
+     ],
+     "nameEn": "Shredded chicken rice",
+     "price": 50,
+     "mw": "碗",
+     "confusable": [
+      "lurou-s",
+      "kongrou"
+     ]
+    },
+    {
+     "id": "kongrou",
+     "name": [
+      {
+       "w": "控肉飯",
+       "py": "kòngròufàn",
+       "zy": "ㄎㄨㄥˋ ㄖㄡˋ ㄈㄢˋ",
+       "en": "braised pork belly rice",
+       "chars": [
+        {
+         "c": "控",
+         "py": "kòng",
+         "zy": "ㄎㄨㄥˋ",
+         "tone": 4,
+         "en": "braise (控肉 braised pork belly)"
+        },
+        {
+         "c": "肉",
+         "py": "ròu",
+         "zy": "ㄖㄡˋ",
+         "tone": 4,
+         "en": "meat"
+        },
+        {
+         "c": "飯",
+         "py": "fàn",
+         "zy": "ㄈㄢˋ",
+         "tone": 4,
+         "en": "cooked rice; meal"
+        }
+       ]
+      }
+     ],
+     "nameEn": "Braised pork belly rice",
+     "price": 95,
+     "mw": "碗",
+     "confusable": [
+      "lurou-l",
+      "jirou"
+     ]
+    },
+    {
+     "id": "gongwan-soup",
+     "name": [
+      {
+       "w": "貢丸湯",
+       "py": "gòngwántāng",
+       "zy": "ㄍㄨㄥˋ ㄨㄢˊ ㄊㄤ",
+       "en": "pork ball soup",
+       "chars": [
+        {
+         "c": "貢",
+         "py": "gòng",
+         "zy": "ㄍㄨㄥˋ",
+         "tone": 4,
+         "en": "tribute (貢丸 pork ball)"
+        },
+        {
+         "c": "丸",
+         "py": "wán",
+         "zy": "ㄨㄢˊ",
+         "tone": 2,
+         "en": "ball (food)"
+        },
+        {
+         "c": "湯",
+         "py": "tāng",
+         "zy": "ㄊㄤ",
+         "tone": 1,
+         "en": "soup"
+        }
+       ]
+      }
+     ],
+     "nameEn": "Pork ball soup",
+     "price": 40,
+     "mw": "碗",
+     "confusable": [
+      "miso-soup"
+     ]
+    },
+    {
+     "id": "miso-soup",
+     "name": [
+      {
+       "w": "味噌湯",
+       "py": "wèicēngtāng",
+       "zy": "ㄨㄟˋ ㄘㄥ ㄊㄤ",
+       "en": "miso soup",
+       "chars": [
+        {
+         "c": "味",
+         "py": "wèi",
+         "zy": "ㄨㄟˋ",
+         "tone": 4,
+         "en": "taste (\"mi\" sound)"
+        },
+        {
+         "c": "噌",
+         "py": "cēng",
+         "zy": "ㄘㄥ",
+         "tone": 1,
+         "en": "\"so\" sound (味噌 miso)"
+        },
+        {
+         "c": "湯",
+         "py": "tāng",
+         "zy": "ㄊㄤ",
+         "tone": 1,
+         "en": "soup"
+        }
+       ]
+      }
+     ],
+     "nameEn": "Miso soup",
+     "price": 35,
+     "mw": "碗",
+     "confusable": [
+      "gongwan-soup"
+     ]
+    },
+    {
+     "id": "greens",
+     "name": [
+      {
+       "w": "燙青菜",
+       "py": "tàngqīngcài",
+       "zy": "ㄊㄤˋ ㄑㄧㄥ ㄘㄞˋ",
+       "en": "blanched greens (with sauce)",
+       "chars": [
+        {
+         "c": "燙",
+         "py": "tàng",
+         "zy": "ㄊㄤˋ",
+         "tone": 4,
+         "en": "blanch; scalding"
+        },
+        {
+         "c": "青",
+         "py": "qīng",
+         "zy": "ㄑㄧㄥ",
+         "tone": 1,
+         "en": "blue-green"
+        },
+        {
+         "c": "菜",
+         "py": "cài",
+         "zy": "ㄘㄞˋ",
+         "tone": 4,
+         "en": "vegetable; dish"
+        }
+       ]
+      }
+     ],
+     "nameEn": "Blanched greens",
+     "price": 45,
+     "mw": "份",
+     "confusable": [
+      "dougan",
+      "you-doufu"
+     ]
+    },
+    {
+     "id": "lu-egg",
+     "name": [
+      {
+       "w": "滷蛋",
+       "py": "lǔdàn",
+       "zy": "ㄌㄨˇ ㄉㄢˋ",
+       "en": "soy-braised egg",
+       "chars": [
+        {
+         "c": "滷",
+         "py": "lǔ",
+         "zy": "ㄌㄨˇ",
+         "tone": 3,
+         "en": "braise in soy sauce"
+        },
+        {
+         "c": "蛋",
+         "py": "dàn",
+         "zy": "ㄉㄢˋ",
+         "tone": 4,
+         "en": "egg"
+        }
+       ]
+      }
+     ],
+     "nameEn": "Soy-braised egg",
+     "price": 15,
+     "mw": "顆",
+     "confusable": [
+      "dougan"
+     ]
+    },
+    {
+     "id": "dougan",
+     "name": [
+      {
+       "w": "豆干",
+       "py": "dòugān",
+       "zy": "ㄉㄡˋ ㄍㄢ",
+       "en": "dried tofu",
+       "chars": [
+        {
+         "c": "豆",
+         "py": "dòu",
+         "zy": "ㄉㄡˋ",
+         "tone": 4,
+         "en": "bean"
+        },
+        {
+         "c": "干",
+         "py": "gān",
+         "zy": "ㄍㄢ",
+         "tone": 1,
+         "en": "dried (豆干 dried tofu)"
+        }
+       ]
+      }
+     ],
+     "nameEn": "Dried tofu",
+     "price": 20,
+     "mw": "份",
+     "confusable": [
+      "you-doufu",
+      "lu-egg"
+     ]
+    },
+    {
+     "id": "you-doufu",
+     "name": [
+      {
+       "w": "油豆腐",
+       "py": "yóudòufu",
+       "zy": "ㄧㄡˊ ㄉㄡˋ ˙ㄈㄨ",
+       "en": "fried tofu puffs",
+       "chars": [
+        {
+         "c": "油",
+         "py": "yóu",
+         "zy": "ㄧㄡˊ",
+         "tone": 2,
+         "en": "oil"
+        },
+        {
+         "c": "豆",
+         "py": "dòu",
+         "zy": "ㄉㄡˋ",
+         "tone": 4,
+         "en": "bean"
+        },
+        {
+         "c": "腐",
+         "py": "fu",
+         "zy": "˙ㄈㄨ",
+         "tone": 5,
+         "en": "rotten; (豆腐 tofu)"
+        }
+       ]
+      }
+     ],
+     "nameEn": "Fried tofu puffs",
+     "price": 20,
+     "mw": "份",
+     "confusable": [
+      "dougan"
+     ]
+    }
+   ],
+   "options": {}
+  },
+  {
+   "id": "yansuji",
+   "name": [
+    {
+     "w": "師大",
+     "py": "shīdà",
+     "zy": "ㄕ ㄉㄚˋ",
+     "en": "Shida (short for National Taiwan Normal University)",
+     "chars": [
+      {
+       "c": "師",
+       "py": "shī",
+       "zy": "ㄕ",
+       "tone": 1,
+       "en": "teacher"
+      },
+      {
+       "c": "大",
+       "py": "dà",
+       "zy": "ㄉㄚˋ",
+       "tone": 4,
+       "en": "university (short for 大學)"
+      }
+     ]
+    },
+    {
+     "w": "鹽酥雞",
+     "py": "yánsūjī",
+     "zy": "ㄧㄢˊ ㄙㄨ ㄐㄧ",
+     "en": "Taiwanese popcorn chicken (lit. \"salty crispy chicken\")",
+     "chars": [
+      {
+       "c": "鹽",
+       "py": "yán",
+       "zy": "ㄧㄢˊ",
+       "tone": 2,
+       "en": "salt"
+      },
+      {
+       "c": "酥",
+       "py": "sū",
+       "zy": "ㄙㄨ",
+       "tone": 1,
+       "en": "crispy"
+      },
+      {
+       "c": "雞",
+       "py": "jī",
+       "zy": "ㄐㄧ",
+       "tone": 1,
+       "en": "chicken"
+      }
+     ]
+    }
+   ],
+   "nameEn": "Shida Popcorn Chicken",
+   "street": [
+    {
+     "w": "龍泉街",
+     "py": "lóngquánjiē",
+     "zy": "ㄌㄨㄥˊ ㄑㄩㄢˊ ㄐㄧㄝ",
+     "en": "Longquan Street",
+     "chars": [
+      {
+       "c": "龍",
+       "py": "lóng",
+       "zy": "ㄌㄨㄥˊ",
+       "tone": 2,
+       "en": "dragon"
+      },
+      {
+       "c": "泉",
+       "py": "quán",
+       "zy": "ㄑㄩㄢˊ",
+       "tone": 2,
+       "en": "spring (water)"
+      },
+      {
+       "c": "街",
+       "py": "jiē",
+       "zy": "ㄐㄧㄝ",
+       "tone": 1,
+       "en": "street"
+      }
+     ]
+    }
+   ],
+   "address": [
+    {
+     "w": "龍泉街",
+     "py": "lóngquánjiē",
+     "zy": "ㄌㄨㄥˊ ㄑㄩㄢˊ ㄐㄧㄝ",
+     "en": "Longquan Street",
+     "chars": [
+      {
+       "c": "龍",
+       "py": "lóng",
+       "zy": "ㄌㄨㄥˊ",
+       "tone": 2,
+       "en": "dragon"
+      },
+      {
+       "c": "泉",
+       "py": "quán",
+       "zy": "ㄑㄩㄢˊ",
+       "tone": 2,
+       "en": "spring (water)"
+      },
+      {
+       "c": "街",
+       "py": "jiē",
+       "zy": "ㄐㄧㄝ",
+       "tone": 1,
+       "en": "street"
+      }
+     ]
+    },
+    {
+     "w": "23"
+    },
+    {
+     "w": "號",
+     "py": "hào",
+     "zy": "ㄏㄠˋ",
+     "en": "No. (house number)",
+     "chars": [
+      {
+       "c": "號",
+       "py": "hào",
+       "zy": "ㄏㄠˋ",
+       "tone": 4,
+       "en": "number; house no."
+      }
+     ]
+    }
+   ],
+   "mapNode": "yansuji",
+   "location": "shop:yansuji",
+   "licenseRequired": 0,
+   "payBase": 70,
+   "items": [
+    {
+     "id": "yansuji",
+     "name": [
+      {
+       "w": "鹽酥雞",
+       "py": "yánsūjī",
+       "zy": "ㄧㄢˊ ㄙㄨ ㄐㄧ",
+       "en": "Taiwanese popcorn chicken (lit. \"salty crispy chicken\")",
+       "chars": [
+        {
+         "c": "鹽",
+         "py": "yán",
+         "zy": "ㄧㄢˊ",
+         "tone": 2,
+         "en": "salt"
+        },
+        {
+         "c": "酥",
+         "py": "sū",
+         "zy": "ㄙㄨ",
+         "tone": 1,
+         "en": "crispy"
+        },
+        {
+         "c": "雞",
+         "py": "jī",
+         "zy": "ㄐㄧ",
+         "tone": 1,
+         "en": "chicken"
+        }
+       ]
+      }
+     ],
+     "nameEn": "Popcorn chicken",
+     "price": 80,
+     "mw": "份",
+     "confusable": [
+      "jipai",
+      "jipi"
+     ]
+    },
+    {
+     "id": "jipai",
+     "name": [
+      {
+       "w": "雞排",
+       "py": "jīpái",
+       "zy": "ㄐㄧ ㄆㄞˊ",
+       "en": "fried chicken cutlet",
+       "chars": [
+        {
+         "c": "雞",
+         "py": "jī",
+         "zy": "ㄐㄧ",
+         "tone": 1,
+         "en": "chicken"
+        },
+        {
+         "c": "排",
+         "py": "pái",
+         "zy": "ㄆㄞˊ",
+         "tone": 2,
+         "en": "cutlet; row"
+        }
+       ]
+      }
+     ],
+     "nameEn": "Fried chicken cutlet",
+     "price": 90,
+     "mw": "份",
+     "confusable": [
+      "yansuji",
+      "jipi"
+     ]
+    },
+    {
+     "id": "jipi",
+     "name": [
+      {
+       "w": "雞皮",
+       "py": "jīpí",
+       "zy": "ㄐㄧ ㄆㄧˊ",
+       "en": "chicken skin",
+       "chars": [
+        {
+         "c": "雞",
+         "py": "jī",
+         "zy": "ㄐㄧ",
+         "tone": 1,
+         "en": "chicken"
+        },
+        {
+         "c": "皮",
+         "py": "pí",
+         "zy": "ㄆㄧˊ",
+         "tone": 2,
+         "en": "skin"
+        }
+       ]
+      }
+     ],
+     "nameEn": "Chicken skin",
+     "price": 40,
+     "mw": "份",
+     "confusable": [
+      "yansuji",
+      "jipai"
+     ]
+    },
+    {
+     "id": "tempura",
+     "name": [
+      {
+       "w": "甜不辣",
+       "py": "tiánbùlà",
+       "zy": "ㄊㄧㄢˊ ㄅㄨˋ ㄌㄚˋ",
+       "en": "tempura fish cake (sound loan from Japanese)",
+       "chars": [
+        {
+         "c": "甜",
+         "py": "tián",
+         "zy": "ㄊㄧㄢˊ",
+         "tone": 2,
+         "en": "sweet (\"tem\" sound)"
+        },
+        {
+         "c": "不",
+         "py": "bù",
+         "zy": "ㄅㄨˋ",
+         "tone": 4,
+         "en": "\"bu\" (sound)"
+        },
+        {
+         "c": "辣",
+         "py": "là",
+         "zy": "ㄌㄚˋ",
+         "tone": 4,
+         "en": "\"ra\" (sound)"
+        }
+       ]
+      }
+     ],
+     "nameEn": "Tempura fish cake",
+     "price": 40,
+     "mw": "份",
+     "confusable": [
+      "mixue",
+      "huazhiwan"
+     ]
+    },
+    {
+     "id": "mushroom",
+     "name": [
+      {
+       "w": "杏鮑菇",
+       "py": "xìngbàogū",
+       "zy": "ㄒㄧㄥˋ ㄅㄠˋ ㄍㄨ",
+       "en": "king oyster mushroom",
+       "chars": [
+        {
+         "c": "杏",
+         "py": "xìng",
+         "zy": "ㄒㄧㄥˋ",
+         "tone": 4,
+         "en": "apricot (杏鮑菇)"
+        },
+        {
+         "c": "鮑",
+         "py": "bào",
+         "zy": "ㄅㄠˋ",
+         "tone": 4,
+         "en": "abalone (杏鮑菇)"
+        },
+        {
+         "c": "菇",
+         "py": "gū",
+         "zy": "ㄍㄨ",
+         "tone": 1,
+         "en": "mushroom"
+        }
+       ]
+      }
+     ],
+     "nameEn": "King oyster mushroom",
+     "price": 50,
+     "mw": "份",
+     "confusable": [
+      "green-beans",
+      "baby-corn"
+     ]
+    },
+    {
+     "id": "green-beans",
+     "name": [
+      {
+       "w": "四季豆",
+       "py": "sìjìdòu",
+       "zy": "ㄙˋ ㄐㄧˋ ㄉㄡˋ",
+       "en": "green beans (lit. \"four-season beans\")",
+       "chars": [
+        {
+         "c": "四",
+         "py": "sì",
+         "zy": "ㄙˋ",
+         "tone": 4,
+         "en": "four"
+        },
+        {
+         "c": "季",
+         "py": "jì",
+         "zy": "ㄐㄧˋ",
+         "tone": 4,
+         "en": "season"
+        },
+        {
+         "c": "豆",
+         "py": "dòu",
+         "zy": "ㄉㄡˋ",
+         "tone": 4,
+         "en": "bean"
+        }
+       ]
+      }
+     ],
+     "nameEn": "Green beans",
+     "price": 45,
+     "mw": "份",
+     "confusable": [
+      "mushroom",
+      "baby-corn"
+     ]
+    },
+    {
+     "id": "huazhiwan",
+     "name": [
+      {
+       "w": "花枝丸",
+       "py": "huāzhīwán",
+       "zy": "ㄏㄨㄚ ㄓ ㄨㄢˊ",
+       "en": "cuttlefish ball",
+       "chars": [
+        {
+         "c": "花",
+         "py": "huā",
+         "zy": "ㄏㄨㄚ",
+         "tone": 1,
+         "en": "flower"
+        },
+        {
+         "c": "枝",
+         "py": "zhī",
+         "zy": "ㄓ",
+         "tone": 1,
+         "en": "branch (花枝 = cuttlefish)"
+        },
+        {
+         "c": "丸",
+         "py": "wán",
+         "zy": "ㄨㄢˊ",
+         "tone": 2,
+         "en": "ball (food)"
+        }
+       ]
+      }
+     ],
+     "nameEn": "Cuttlefish balls",
+     "price": 45,
+     "mw": "份",
+     "confusable": [
+      "tempura"
+     ]
+    },
+    {
+     "id": "mixue",
+     "name": [
+      {
+       "w": "米血",
+       "py": "mǐxiě",
+       "zy": "ㄇㄧˇ ㄒㄧㄝˇ",
+       "en": "rice blood cake (sticky rice + pork blood)",
+       "chars": [
+        {
+         "c": "米",
+         "py": "mǐ",
+         "zy": "ㄇㄧˇ",
+         "tone": 3,
+         "en": "rice (uncooked)"
+        },
+        {
+         "c": "血",
+         "py": "xiě",
+         "zy": "ㄒㄧㄝˇ",
+         "tone": 3,
+         "en": "blood"
+        }
+       ]
+      }
+     ],
+     "nameEn": "Rice blood cake",
+     "price": 35,
+     "mw": "份",
+     "confusable": [
+      "tempura",
+      "sweet-potato"
+     ]
+    },
+    {
+     "id": "sweet-potato",
+     "name": [
+      {
+       "w": "地瓜",
+       "py": "dìguā",
+       "zy": "ㄉㄧˋ ㄍㄨㄚ",
+       "en": "sweet potato",
+       "chars": [
+        {
+         "c": "地",
+         "py": "dì",
+         "zy": "ㄉㄧˋ",
+         "tone": 4,
+         "en": "ground, earth"
+        },
+        {
+         "c": "瓜",
+         "py": "guā",
+         "zy": "ㄍㄨㄚ",
+         "tone": 1,
+         "en": "melon, gourd"
+        }
+       ]
+      }
+     ],
+     "nameEn": "Sweet potato",
+     "price": 40,
+     "mw": "份",
+     "confusable": [
+      "mixue"
+     ]
+    },
+    {
+     "id": "dougan",
+     "name": [
+      {
+       "w": "豆干",
+       "py": "dòugān",
+       "zy": "ㄉㄡˋ ㄍㄢ",
+       "en": "dried tofu",
+       "chars": [
+        {
+         "c": "豆",
+         "py": "dòu",
+         "zy": "ㄉㄡˋ",
+         "tone": 4,
+         "en": "bean"
+        },
+        {
+         "c": "干",
+         "py": "gān",
+         "zy": "ㄍㄢ",
+         "tone": 1,
+         "en": "dried (豆干 dried tofu)"
+        }
+       ]
+      }
+     ],
+     "nameEn": "Dried tofu",
+     "price": 35,
+     "mw": "份",
+     "confusable": [
+      "baiye-tofu"
+     ]
+    },
+    {
+     "id": "baiye-tofu",
+     "name": [
+      {
+       "w": "百頁豆腐",
+       "py": "bǎiyèdòufu",
+       "zy": "ㄅㄞˇ ㄧㄝˋ ㄉㄡˋ ˙ㄈㄨ",
+       "en": "\"hundred-page\" tofu (springy tofu)",
+       "chars": [
+        {
+         "c": "百",
+         "py": "bǎi",
+         "zy": "ㄅㄞˇ",
+         "tone": 3,
+         "en": "hundred"
+        },
+        {
+         "c": "頁",
+         "py": "yè",
+         "zy": "ㄧㄝˋ",
+         "tone": 4,
+         "en": "page (百頁 = \"hundred pages\")"
+        },
+        {
+         "c": "豆",
+         "py": "dòu",
+         "zy": "ㄉㄡˋ",
+         "tone": 4,
+         "en": "bean"
+        },
+        {
+         "c": "腐",
+         "py": "fu",
+         "zy": "˙ㄈㄨ",
+         "tone": 5,
+         "en": "rotten; (豆腐 tofu)"
+        }
+       ]
+      }
+     ],
+     "nameEn": "\"Hundred-page\" tofu",
+     "price": 45,
+     "mw": "份",
+     "confusable": [
+      "dougan"
+     ]
+    },
+    {
+     "id": "baby-corn",
+     "name": [
+      {
+       "w": "玉米筍",
+       "py": "yùmǐsǔn",
+       "zy": "ㄩˋ ㄇㄧˇ ㄙㄨㄣˇ",
+       "en": "baby corn",
+       "chars": [
+        {
+         "c": "玉",
+         "py": "yù",
+         "zy": "ㄩˋ",
+         "tone": 4,
+         "en": "jade (玉米 corn)"
+        },
+        {
+         "c": "米",
+         "py": "mǐ",
+         "zy": "ㄇㄧˇ",
+         "tone": 3,
+         "en": "rice (uncooked)"
+        },
+        {
+         "c": "筍",
+         "py": "sǔn",
+         "zy": "ㄙㄨㄣˇ",
+         "tone": 3,
+         "en": "bamboo shoot"
+        }
+       ]
+      }
+     ],
+     "nameEn": "Baby corn",
+     "price": 45,
+     "mw": "份",
+     "confusable": [
+      "green-beans",
+      "mushroom"
+     ]
+    }
+   ],
+   "options": {
+    "spice": [
+     {
+      "id": "none",
+      "label": [
+       {
+        "w": "不辣",
+        "py": "bùlà",
+        "zy": "ㄅㄨˋ ㄌㄚˋ",
+        "en": "not spicy",
+        "chars": [
+         {
+          "c": "不",
+          "py": "bù",
+          "zy": "ㄅㄨˋ",
+          "tone": 4,
+          "en": "not"
+         },
+         {
+          "c": "辣",
+          "py": "là",
+          "zy": "ㄌㄚˋ",
+          "tone": 4,
+          "en": "spicy"
+         }
+        ]
+       }
+      ],
+      "en": "not spicy"
+     },
+     {
+      "id": "mild",
+      "label": [
+       {
+        "w": "小辣",
+        "py": "xiǎolà",
+        "zy": "ㄒㄧㄠˇ ㄌㄚˋ",
+        "en": "a little spicy (mild)",
+        "chars": [
+         {
+          "c": "小",
+          "py": "xiǎo",
+          "zy": "ㄒㄧㄠˇ",
+          "tone": 3,
+          "en": "small"
+         },
+         {
+          "c": "辣",
+          "py": "là",
+          "zy": "ㄌㄚˋ",
+          "tone": 4,
+          "en": "spicy"
+         }
+        ]
+       }
+      ],
+      "en": "a little spicy"
+     },
+     {
+      "id": "spicy",
+      "label": [
+       {
+        "w": "要辣",
+        "py": "yàolà",
+        "zy": "ㄧㄠˋ ㄌㄚˋ",
+        "en": "spicy, please (lit. \"want spicy\")",
+        "chars": [
+         {
+          "c": "要",
+          "py": "yào",
+          "zy": "ㄧㄠˋ",
+          "tone": 4,
+          "en": "want"
+         },
+         {
+          "c": "辣",
+          "py": "là",
+          "zy": "ㄌㄚˋ",
+          "tone": 4,
+          "en": "spicy"
+         }
+        ]
+       }
+      ],
+      "en": "spicy"
+     }
+    ],
+    "addons": [
+     {
+      "id": "basil",
+      "label": [
+       {
+        "w": "加",
+        "py": "jiā",
+        "zy": "ㄐㄧㄚ",
+        "en": "add",
+        "chars": [
+         {
+          "c": "加",
+          "py": "jiā",
+          "zy": "ㄐㄧㄚ",
+          "tone": 1,
+          "en": "add"
+         }
+        ]
+       },
+       {
+        "w": "九層塔",
+        "py": "jiǔcéngtǎ",
+        "zy": "ㄐㄧㄡˇ ㄘㄥˊ ㄊㄚˇ",
+        "en": "Thai basil (lit. \"nine-layer tower\")",
+        "chars": [
+         {
+          "c": "九",
+          "py": "jiǔ",
+          "zy": "ㄐㄧㄡˇ",
+          "tone": 3,
+          "en": "nine"
+         },
+         {
+          "c": "層",
+          "py": "céng",
+          "zy": "ㄘㄥˊ",
+          "tone": 2,
+          "en": "layer"
+         },
+         {
+          "c": "塔",
+          "py": "tǎ",
+          "zy": "ㄊㄚˇ",
+          "tone": 3,
+          "en": "tower, pagoda"
+         }
+        ]
+       }
+      ],
+      "en": "add Thai basil",
+      "price": 0
+     },
+     {
+      "id": "garlic",
+      "label": [
+       {
+        "w": "加",
+        "py": "jiā",
+        "zy": "ㄐㄧㄚ",
+        "en": "add",
+        "chars": [
+         {
+          "c": "加",
+          "py": "jiā",
+          "zy": "ㄐㄧㄚ",
+          "tone": 1,
+          "en": "add"
+         }
+        ]
+       },
+       {
+        "w": "蒜",
+        "py": "suàn",
+        "zy": "ㄙㄨㄢˋ",
+        "en": "garlic",
+        "chars": [
+         {
+          "c": "蒜",
+          "py": "suàn",
+          "zy": "ㄙㄨㄢˋ",
+          "tone": 4,
+          "en": "garlic"
+         }
+        ]
+       }
+      ],
+      "en": "add garlic",
+      "price": 0
+     }
+    ]
+   },
+   "optionNote": "One spice level per order (applies to the whole bag, as at a real 鹽酥雞 stand); 0-2 addons."
+  }
+ ],
+ "note": "Prices in NT$, realistic for Taipei in 2026. mw = measure word used on slips (一杯, 兩碗, 三份, 一顆)."
+}

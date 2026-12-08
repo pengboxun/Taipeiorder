@@ -1,33 +1,24 @@
-# Milkshack 鮮奶小屋
+# Taipei Order 台北外送
 
-A walkable low-poly Taiwanese milk-tea shop for learners of Chinese. Walk up to the counter, open the menu, hover any word for its meaning, reading and character breakdown, then build an order (size, 甜度, 冰量, 加料) and hear it read back as a Chinese sentence.
+A browser game for Chinese learners living in Taipei. You start as a broke delivery driver in a run-down apartment near Shida. Orders arrive on your phone (the original app 飯到了). Reading Chinese is how you earn: read the order, ride there, pick the right bag by its slip, find the right alley, door and floor, and deliver. Pass character tests at the learning center to lock the pinyin for those characters, upgrade your license for a pay multiplier, and spend your money on scooters and furniture.
 
-Milkshack is a fictional shop inspired by Taipei's milk-tea stands.
+All shops, people and house numbers are fictional. Street names are real.
 
 ## Play
-- **Desktop:** click to look around, WASD to walk (Shift = faster), **E** at the counter to order, Esc to close.
-- **Phone:** touch the left half to walk, drag the right half to look, tap the 點餐 pill.
+Open `index.html` through a web server (ES modules need http): `python3 -m http.server 8000`, then http://localhost:8000.
+- **Desktop:** click to look, WASD to walk, **E** to interact, **P** for the phone.
+- **Phone:** left half to walk, drag right half to look, tap the phone button.
+- Dev shortcut: `index.html?loc=apartment` (or `shop:milkshack`, `learning-center`).
 
-## Run locally
-Static files, no build step. Serve the folder (ES modules need http, not file://):
-
-```
-python3 -m http.server 8000
-```
-Then open http://localhost:8000. For GitHub Pages, push the folder as-is and enable Pages on the branch root.
+## Research logging
+Opt-in, anonymous, stored on the player's device only. Phone → 設定 → Export research data gives a JSON event log and a per-character CSV. Declining consent logs nothing. See `CONTRACT-DELIVERY.md` for the event list.
 
 ## Files
 | Path | What |
 | --- | --- |
-| `index.html` | Page, import map, HUD |
-| `js/scene.js`, `js/scene-world.js`, `js/scene-textures.js` | Three.js world, controls, Canvas2D signage |
-| `js/menu-ui.js`, `css/menu.css` | Menu overlay, hover glosses, order builder |
-| `data/menu.json` | Menu: 54 drinks, word-segmented with pinyin, 注音, English, per-character glosses |
-| `js/vendor/` | Three.js r187 (MIT), vendored, no CDN |
-| `CONTRACT.md` | Event names and the `menu.json` schema |
-
-## Adding a shop later
-Write a new `menu.json` following the schema in `CONTRACT.md`; the menu UI renders any shop that matches it.
-
-## Credits
-Three.js © three.js authors (MIT).
+| `index.html`, `js/world/` | 3D world: apartment, Shida street, classroom, alleys |
+| `js/game/`, `css/game-ui.css` | Phone, orders, cutscene, pickup, delivery, tests, shop, logging |
+| `data/*.json` | Characters (261, 6 tiers), restaurants, addresses and street map, orders, notes, shop |
+| `milkshack.html`, `js/scene*.js`, `js/menu-ui.js` | The original Milkshack walk-around menu slice |
+| `CONTRACT.md`, `CONTRACT-DELIVERY.md` | Schemas and events |
+| `js/vendor/` | Three.js r187 (MIT) |

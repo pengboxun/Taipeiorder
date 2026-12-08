@@ -1,0 +1,97 @@
+/* Taipei Order — WORLD layer (3D canvas + HUD bits owned by the WORLD agent).
+   z-index budget: canvas 0, HUD 10–30, fade 40. SYSTEMS overlays in #ui-root should sit above 40. */
+html, body { margin: 0; height: 100%; overflow: hidden; background: #05070d; }
+body {
+  font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+  color: #fff; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent;
+}
+#world { position: fixed; inset: 0; z-index: 0; }
+#world canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+body.world-locked #world canvas { cursor: none; }
+
+.world-pill, #world-hint {
+  position: fixed; top: max(12px, env(safe-area-inset-top)); left: max(12px, env(safe-area-inset-left));
+  z-index: 10; padding: 7px 12px; border-radius: 999px; font-size: 14px; letter-spacing: .02em;
+  background: rgba(10, 14, 24, .62); border: 1px solid rgba(255,255,255,.14);
+  backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+  transition: opacity 1.2s ease; pointer-events: none;
+}
+#world-hint.fade { opacity: 0; }
+
+#world-toast {
+  position: fixed; left: 50%; top: max(16px, env(safe-area-inset-top)); z-index: 11;
+  transform: translate(-50%, -8px); opacity: 0; pointer-events: none;
+  padding: 8px 18px; border-radius: 10px; font: 700 18px/1.3 "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  background: rgba(10, 14, 24, .7); border: 1px solid rgba(255,255,255,.16); letter-spacing: .04em;
+  transition: opacity .35s ease, transform .35s ease;
+}
+#world-toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+#world-crosshair {
+  position: fixed; left: 50%; top: 50%; width: 6px; height: 6px; margin: -3px 0 0 -3px; z-index: 10;
+  border-radius: 50%; background: rgba(255,255,255,.7); box-shadow: 0 0 4px rgba(0,0,0,.6);
+  opacity: 0; transition: opacity .2s; pointer-events: none;
+}
+body.world-locked #world-crosshair { opacity: 1; }
+
+/* interaction prompt pill */
+#world-prompt {
+  position: fixed; left: 50%; bottom: max(30px, calc(env(safe-area-inset-bottom) + 20px)); z-index: 20;
+  transform: translate(-50%, 16px); opacity: 0; pointer-events: none;
+  display: flex; align-items: center; gap: 10px;
+  padding: 9px 20px 9px 9px; border-radius: 999px; border: 2px solid #ffb38a;
+  background: #e2452a; color: #fff; font: 700 18px/1.2 "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+  box-shadow: 0 6px 24px rgba(0,0,0,.45), 0 0 18px rgba(226,69,42,.45); cursor: pointer;
+  transition: opacity .18s ease, transform .18s ease;
+}
+#world-prompt .key {
+  min-width: 30px; height: 30px; padding: 0 6px; box-sizing: border-box; border-radius: 8px; display: grid; place-items: center;
+  background: #fff; color: #c8361e; font: 800 15px/1 system-ui, sans-serif;
+}
+#world-prompt.show { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+#world-prompt:hover { background: #ec5536; }
+body.world-input-off #world-prompt { opacity: 0; pointer-events: none; }
+
+/* phone button (bottom-right) */
+#phone-btn {
+  position: fixed; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, calc(env(safe-area-inset-bottom) + 10px)); z-index: 30;
+  width: 58px; height: 58px; border-radius: 18px; border: 2px solid rgba(255,255,255,.25);
+  background: linear-gradient(160deg, #24283a, #12141e); color: #fff; cursor: pointer;
+  display: grid; place-items: center; box-shadow: 0 6px 18px rgba(0,0,0,.5);
+}
+#phone-btn:hover { border-color: #ff8a5c; }
+#phone-btn .kbd {
+  position: absolute; top: -6px; left: -6px; width: 20px; height: 20px; border-radius: 6px;
+  background: #e2452a; font: 800 11px/20px system-ui, sans-serif; text-align: center;
+}
+body.touch #phone-btn .kbd { display: none; }
+
+/* touch joystick */
+#world-joystick {
+  position: fixed; left: 28px; bottom: 28px; width: 120px; height: 120px; z-index: 12;
+  border-radius: 50%; background: rgba(255,255,255,.08); border: 2px solid rgba(255,255,255,.25);
+  display: none; pointer-events: none;
+}
+#world-joystick .knob {
+  position: absolute; left: 35px; top: 35px; width: 50px; height: 50px; border-radius: 50%;
+  background: rgba(255,255,255,.35); border: 2px solid rgba(255,255,255,.5);
+}
+body.touch #world-joystick { display: block; }
+#world-joystick.active { bottom: auto; background: rgba(255,255,255,.12); }
+body.world-input-off #world-joystick { display: none; }
+
+/* fade to black between locations */
+#world-fade {
+  position: fixed; inset: 0; z-index: 40; background: #000; opacity: 0; pointer-events: none;
+  transition: opacity .25s ease;
+}
+#world-fade.on { opacity: 1; }
+
+@media (max-width: 640px) {
+  #world-toast { top: max(58px, calc(env(safe-area-inset-top) + 46px)); font-size: 15px; white-space: nowrap; max-width: 92vw; overflow: hidden; text-overflow: ellipsis; }
+  #world-hint { font-size: 12px; }
+  #world-prompt { font-size: 16px; }
+}
+
+/* SYSTEMS layer sits above every WORLD element (including the fade). */
+#ui-root { position: relative; z-index: 50; }

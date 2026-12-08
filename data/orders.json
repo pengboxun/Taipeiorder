@@ -1,0 +1,1026 @@
+{
+ "note": "Generator rules. SYSTEMS builds an order: pick restaurant (licenseRequired <= player license), address, note, items, options; then a printed slip; then 3-5 distractor slips that differ from the real slip by exactly ONE thing.",
+ "offersPerRefresh": 3,
+ "restaurantWeights": {
+  "milkshack": 4,
+  "yansuji": 3,
+  "ama": 3
+ },
+ "rules": {
+  "milkshack": {
+   "itemsMin": 1,
+   "itemsMax": 3,
+   "lineQty": {
+    "1": 0.75,
+    "2": 0.2,
+    "3": 0.05
+   },
+   "maxCups": 4,
+   "perLine": [
+    "size",
+    "sugar",
+    "ice"
+   ],
+   "sugarWeights": {
+    "normal": 1,
+    "less": 2,
+    "half": 4,
+    "light": 3,
+    "none": 2
+   },
+   "iceWeights": {
+    "normal": 2,
+    "less": 4,
+    "light": 3,
+    "none": 2,
+    "hot": 1
+   },
+   "hotOnlyIfNotColdOnly": true,
+   "sizeFromItem": true
+  },
+  "ama": {
+   "itemsMin": 1,
+   "itemsMax": 3,
+   "lineQty": {
+    "1": 0.7,
+    "2": 0.25,
+    "3": 0.05
+   },
+   "mustInclude": [
+    "lurou-s",
+    "lurou-l",
+    "jirou",
+    "kongrou"
+   ],
+   "note": "At least one rice bowl; sides/soups fill the rest. No duplicate item lines."
+  },
+  "yansuji": {
+   "itemsMin": 1,
+   "itemsMax": 3,
+   "lineQty": {
+    "1": 0.85,
+    "2": 0.15
+   },
+   "perOrder": [
+    "spice",
+    "addons"
+   ],
+   "spiceWeights": {
+    "none": 3,
+    "mild": 4,
+    "spicy": 3
+   },
+   "addonChance": {
+    "basil": 0.5,
+    "garlic": 0.4
+   }
+  }
+ },
+ "noteChance": 0.6,
+ "pay": {
+  "base": "restaurant.payBase",
+  "perExtraLine": 10,
+  "perMapUnits": {
+   "units": 100,
+   "ntd": 5
+  },
+  "distanceFrom": "restaurant mapNode to address mapNode (shortest path over map edges)",
+  "min": 60,
+  "max": 120,
+  "multiplier": "license multiplier (applied after clamp)"
+ },
+ "orderNumber": {
+  "format": "#{letter}{n}",
+  "letters": [
+   "A",
+   "B",
+   "C"
+  ],
+  "min": 10,
+  "max": 99,
+  "note": "Printed as a non-Chinese seg, e.g. {\"w\":\"#A17\"}."
+ },
+ "quantityWords": {
+  "杯": {
+   "1": [
+    {
+     "w": "一杯",
+     "py": "yībēi",
+     "zy": "ㄧ ㄅㄟ",
+     "en": "1 cup",
+     "chars": [
+      {
+       "c": "一",
+       "py": "yī",
+       "zy": "ㄧ",
+       "tone": 1,
+       "en": "one"
+      },
+      {
+       "c": "杯",
+       "py": "bēi",
+       "zy": "ㄅㄟ",
+       "tone": 1,
+       "en": "cup (measure word)"
+      }
+     ]
+    }
+   ],
+   "2": [
+    {
+     "w": "兩杯",
+     "py": "liǎngbēi",
+     "zy": "ㄌㄧㄤˇ ㄅㄟ",
+     "en": "2 cups",
+     "chars": [
+      {
+       "c": "兩",
+       "py": "liǎng",
+       "zy": "ㄌㄧㄤˇ",
+       "tone": 3,
+       "en": "two (of something)"
+      },
+      {
+       "c": "杯",
+       "py": "bēi",
+       "zy": "ㄅㄟ",
+       "tone": 1,
+       "en": "cup (measure word)"
+      }
+     ]
+    }
+   ],
+   "3": [
+    {
+     "w": "三杯",
+     "py": "sānbēi",
+     "zy": "ㄙㄢ ㄅㄟ",
+     "en": "3 cups",
+     "chars": [
+      {
+       "c": "三",
+       "py": "sān",
+       "zy": "ㄙㄢ",
+       "tone": 1,
+       "en": "three"
+      },
+      {
+       "c": "杯",
+       "py": "bēi",
+       "zy": "ㄅㄟ",
+       "tone": 1,
+       "en": "cup (measure word)"
+      }
+     ]
+    }
+   ]
+  },
+  "碗": {
+   "1": [
+    {
+     "w": "一碗",
+     "py": "yīwǎn",
+     "zy": "ㄧ ㄨㄢˇ",
+     "en": "1 bowl",
+     "chars": [
+      {
+       "c": "一",
+       "py": "yī",
+       "zy": "ㄧ",
+       "tone": 1,
+       "en": "one"
+      },
+      {
+       "c": "碗",
+       "py": "wǎn",
+       "zy": "ㄨㄢˇ",
+       "tone": 3,
+       "en": "bowl"
+      }
+     ]
+    }
+   ],
+   "2": [
+    {
+     "w": "兩碗",
+     "py": "liǎngwǎn",
+     "zy": "ㄌㄧㄤˇ ㄨㄢˇ",
+     "en": "2 bowls",
+     "chars": [
+      {
+       "c": "兩",
+       "py": "liǎng",
+       "zy": "ㄌㄧㄤˇ",
+       "tone": 3,
+       "en": "two (of something)"
+      },
+      {
+       "c": "碗",
+       "py": "wǎn",
+       "zy": "ㄨㄢˇ",
+       "tone": 3,
+       "en": "bowl"
+      }
+     ]
+    }
+   ],
+   "3": [
+    {
+     "w": "三碗",
+     "py": "sānwǎn",
+     "zy": "ㄙㄢ ㄨㄢˇ",
+     "en": "3 bowls",
+     "chars": [
+      {
+       "c": "三",
+       "py": "sān",
+       "zy": "ㄙㄢ",
+       "tone": 1,
+       "en": "three"
+      },
+      {
+       "c": "碗",
+       "py": "wǎn",
+       "zy": "ㄨㄢˇ",
+       "tone": 3,
+       "en": "bowl"
+      }
+     ]
+    }
+   ]
+  },
+  "份": {
+   "1": [
+    {
+     "w": "一份",
+     "py": "yīfèn",
+     "zy": "ㄧ ㄈㄣˋ",
+     "en": "1 portion",
+     "chars": [
+      {
+       "c": "一",
+       "py": "yī",
+       "zy": "ㄧ",
+       "tone": 1,
+       "en": "one"
+      },
+      {
+       "c": "份",
+       "py": "fèn",
+       "zy": "ㄈㄣˋ",
+       "tone": 4,
+       "en": "portion, serving"
+      }
+     ]
+    }
+   ],
+   "2": [
+    {
+     "w": "兩份",
+     "py": "liǎngfèn",
+     "zy": "ㄌㄧㄤˇ ㄈㄣˋ",
+     "en": "2 portions",
+     "chars": [
+      {
+       "c": "兩",
+       "py": "liǎng",
+       "zy": "ㄌㄧㄤˇ",
+       "tone": 3,
+       "en": "two (of something)"
+      },
+      {
+       "c": "份",
+       "py": "fèn",
+       "zy": "ㄈㄣˋ",
+       "tone": 4,
+       "en": "portion, serving"
+      }
+     ]
+    }
+   ],
+   "3": [
+    {
+     "w": "三份",
+     "py": "sānfèn",
+     "zy": "ㄙㄢ ㄈㄣˋ",
+     "en": "3 portions",
+     "chars": [
+      {
+       "c": "三",
+       "py": "sān",
+       "zy": "ㄙㄢ",
+       "tone": 1,
+       "en": "three"
+      },
+      {
+       "c": "份",
+       "py": "fèn",
+       "zy": "ㄈㄣˋ",
+       "tone": 4,
+       "en": "portion, serving"
+      }
+     ]
+    }
+   ]
+  },
+  "顆": {
+   "1": [
+    {
+     "w": "一顆",
+     "py": "yīkē",
+     "zy": "ㄧ ㄎㄜ",
+     "en": "one (egg, ball...)",
+     "chars": [
+      {
+       "c": "一",
+       "py": "yī",
+       "zy": "ㄧ",
+       "tone": 1,
+       "en": "one"
+      },
+      {
+       "c": "顆",
+       "py": "kē",
+       "zy": "ㄎㄜ",
+       "tone": 1,
+       "en": "(measure word: round things)"
+      }
+     ]
+    }
+   ],
+   "2": [
+    {
+     "w": "兩顆",
+     "py": "liǎngkē",
+     "zy": "ㄌㄧㄤˇ ㄎㄜ",
+     "en": "two (eggs, balls...)",
+     "chars": [
+      {
+       "c": "兩",
+       "py": "liǎng",
+       "zy": "ㄌㄧㄤˇ",
+       "tone": 3,
+       "en": "two (of something)"
+      },
+      {
+       "c": "顆",
+       "py": "kē",
+       "zy": "ㄎㄜ",
+       "tone": 1,
+       "en": "(measure word: round things)"
+      }
+     ]
+    }
+   ],
+   "3": [
+    {
+     "w": "三顆",
+     "py": "sānkē",
+     "zy": "ㄙㄢ ㄎㄜ",
+     "en": "three (eggs, balls...)",
+     "chars": [
+      {
+       "c": "三",
+       "py": "sān",
+       "zy": "ㄙㄢ",
+       "tone": 1,
+       "en": "three"
+      },
+      {
+       "c": "顆",
+       "py": "kē",
+       "zy": "ㄎㄜ",
+       "tone": 1,
+       "en": "(measure word: round things)"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "quantityStyle": {
+  "zh": 0.6,
+  "x": 0.4,
+  "xFormat": "×{n}",
+  "note": "zh = print 兩杯 / 一碗 / 三份 from quantityWords[item.mw]; x = print ×2 after the item (×1 never printed)."
+ },
+ "slip": {
+  "header": [
+   {
+    "w": "飯到了",
+    "py": "fàndàole",
+    "zy": "ㄈㄢˋ ㄉㄠˋ ˙ㄌㄜ",
+    "en": "Fan Dao Le (\"the food's here!\"), the delivery app",
+    "chars": [
+     {
+      "c": "飯",
+      "py": "fàn",
+      "zy": "ㄈㄢˋ",
+      "tone": 4,
+      "en": "cooked rice; meal"
+     },
+     {
+      "c": "到",
+      "py": "dào",
+      "zy": "ㄉㄠˋ",
+      "tone": 4,
+      "en": "arrive; to"
+     },
+     {
+      "c": "了",
+      "py": "le",
+      "zy": "˙ㄌㄜ",
+      "tone": 5,
+      "en": "(change / done particle)"
+     }
+    ]
+   }
+  ],
+  "lines": [
+   "orderNumber",
+   "items",
+   "options",
+   "customer"
+  ],
+  "itemLine": {
+   "milkshack": [
+    "name",
+    "size",
+    "sugar",
+    "ice",
+    "qty"
+   ],
+   "ama": [
+    "slipName",
+    "qty"
+   ],
+   "yansuji": [
+    "name",
+    "qty"
+   ]
+  },
+  "orderOptionsLine": {
+   "yansuji": [
+    "spice",
+    "addons"
+   ]
+  },
+  "customerChance": 0.6,
+  "customerFormat": [
+   "surname",
+   "title"
+  ],
+  "note": "slipName = item.slip if present, else item.name. Milkshack size prints as 中杯/大杯, sugar and ice as their labels (e.g. 大杯 半糖 少冰).",
+  "example": [
+   {
+    "w": "#A17"
+   },
+   {
+    "w": "娜杯",
+    "py": "nàbēi",
+    "zy": "ㄋㄚˋ ㄅㄟ",
+    "en": "Nabei: a black-tea name (sound loan)",
+    "chars": [
+     {
+      "c": "娜",
+      "py": "nà",
+      "zy": "ㄋㄚˋ",
+      "tone": 4,
+      "en": "\"na\" (used for its sound)"
+     },
+     {
+      "c": "杯",
+      "py": "bēi",
+      "zy": "ㄅㄟ",
+      "tone": 1,
+      "en": "\"bei\" (sound; lit. cup)"
+     }
+    ]
+   },
+   {
+    "w": "紅茶",
+    "py": "hóngchá",
+    "zy": "ㄏㄨㄥˊ ㄔㄚˊ",
+    "en": "black tea (lit. \"red tea\")",
+    "chars": [
+     {
+      "c": "紅",
+      "py": "hóng",
+      "zy": "ㄏㄨㄥˊ",
+      "tone": 2,
+      "en": "red"
+     },
+     {
+      "c": "茶",
+      "py": "chá",
+      "zy": "ㄔㄚˊ",
+      "tone": 2,
+      "en": "tea"
+     }
+    ]
+   },
+   {
+    "w": "拿鐵",
+    "py": "nátiě",
+    "zy": "ㄋㄚˊ ㄊㄧㄝˇ",
+    "en": "latte (sound loan)",
+    "chars": [
+     {
+      "c": "拿",
+      "py": "ná",
+      "zy": "ㄋㄚˊ",
+      "tone": 2,
+      "en": "take (\"la\" sound)"
+     },
+     {
+      "c": "鐵",
+      "py": "tiě",
+      "zy": "ㄊㄧㄝˇ",
+      "tone": 3,
+      "en": "iron (\"tte\" sound)"
+     }
+    ]
+   },
+   {
+    "w": "大杯",
+    "py": "dàbēi",
+    "zy": "ㄉㄚˋ ㄅㄟ",
+    "en": "large cup (L)",
+    "chars": [
+     {
+      "c": "大",
+      "py": "dà",
+      "zy": "ㄉㄚˋ",
+      "tone": 4,
+      "en": "big"
+     },
+     {
+      "c": "杯",
+      "py": "bēi",
+      "zy": "ㄅㄟ",
+      "tone": 1,
+      "en": "cup (measure word)"
+     }
+    ]
+   },
+   {
+    "w": "半糖",
+    "py": "bàntáng",
+    "zy": "ㄅㄢˋ ㄊㄤˊ",
+    "en": "half sugar (50%)",
+    "chars": [
+     {
+      "c": "半",
+      "py": "bàn",
+      "zy": "ㄅㄢˋ",
+      "tone": 4,
+      "en": "half"
+     },
+     {
+      "c": "糖",
+      "py": "táng",
+      "zy": "ㄊㄤˊ",
+      "tone": 2,
+      "en": "sugar"
+     }
+    ]
+   },
+   {
+    "w": "少冰",
+    "py": "shǎobīng",
+    "zy": "ㄕㄠˇ ㄅㄧㄥ",
+    "en": "less ice",
+    "chars": [
+     {
+      "c": "少",
+      "py": "shǎo",
+      "zy": "ㄕㄠˇ",
+      "tone": 3,
+      "en": "less, few"
+     },
+     {
+      "c": "冰",
+      "py": "bīng",
+      "zy": "ㄅㄧㄥ",
+      "tone": 1,
+      "en": "ice"
+     }
+    ]
+   },
+   {
+    "w": "兩杯",
+    "py": "liǎngbēi",
+    "zy": "ㄌㄧㄤˇ ㄅㄟ",
+    "en": "2 cups",
+    "chars": [
+     {
+      "c": "兩",
+      "py": "liǎng",
+      "zy": "ㄌㄧㄤˇ",
+      "tone": 3,
+      "en": "two (of something)"
+     },
+     {
+      "c": "杯",
+      "py": "bēi",
+      "zy": "ㄅㄟ",
+      "tone": 1,
+      "en": "cup (measure word)"
+     }
+    ]
+   },
+   {
+    "w": "陳",
+    "py": "chén",
+    "zy": "ㄔㄣˊ",
+    "en": "Chen (surname)",
+    "chars": [
+     {
+      "c": "陳",
+      "py": "chén",
+      "zy": "ㄔㄣˊ",
+      "tone": 2,
+      "en": "Chen (surname)"
+     }
+    ]
+   },
+   {
+    "w": "先生",
+    "py": "xiānsheng",
+    "zy": "ㄒㄧㄢ ˙ㄕㄥ",
+    "en": "Mr.; sir",
+    "chars": [
+     {
+      "c": "先",
+      "py": "xiān",
+      "zy": "ㄒㄧㄢ",
+      "tone": 1,
+      "en": "first; before"
+     },
+     {
+      "c": "生",
+      "py": "sheng",
+      "zy": "˙ㄕㄥ",
+      "tone": 5,
+      "en": "born; life"
+     }
+    ]
+   }
+  ]
+ },
+ "surnames": {
+  "陳": [
+   {
+    "w": "陳",
+    "py": "chén",
+    "zy": "ㄔㄣˊ",
+    "en": "Chen (surname)",
+    "chars": [
+     {
+      "c": "陳",
+      "py": "chén",
+      "zy": "ㄔㄣˊ",
+      "tone": 2,
+      "en": "Chen (surname)"
+     }
+    ]
+   }
+  ],
+  "林": [
+   {
+    "w": "林",
+    "py": "lín",
+    "zy": "ㄌㄧㄣˊ",
+    "en": "Lin (surname)",
+    "chars": [
+     {
+      "c": "林",
+      "py": "lín",
+      "zy": "ㄌㄧㄣˊ",
+      "tone": 2,
+      "en": "Lin (surname); woods"
+     }
+    ]
+   }
+  ],
+  "王": [
+   {
+    "w": "王",
+    "py": "wáng",
+    "zy": "ㄨㄤˊ",
+    "en": "Wang (surname)",
+    "chars": [
+     {
+      "c": "王",
+      "py": "wáng",
+      "zy": "ㄨㄤˊ",
+      "tone": 2,
+      "en": "Wang (surname); king"
+     }
+    ]
+   }
+  ],
+  "張": [
+   {
+    "w": "張",
+    "py": "zhāng",
+    "zy": "ㄓㄤ",
+    "en": "Zhang (surname)",
+    "chars": [
+     {
+      "c": "張",
+      "py": "zhāng",
+      "zy": "ㄓㄤ",
+      "tone": 1,
+      "en": "Zhang (surname); sheet"
+     }
+    ]
+   }
+  ],
+  "李": [
+   {
+    "w": "李",
+    "py": "lǐ",
+    "zy": "ㄌㄧˇ",
+    "en": "Li (surname)",
+    "chars": [
+     {
+      "c": "李",
+      "py": "lǐ",
+      "zy": "ㄌㄧˇ",
+      "tone": 3,
+      "en": "Li (surname); plum"
+     }
+    ]
+   }
+  ],
+  "黃": [
+   {
+    "w": "黃",
+    "py": "huáng",
+    "zy": "ㄏㄨㄤˊ",
+    "en": "Huang (surname)",
+    "chars": [
+     {
+      "c": "黃",
+      "py": "huáng",
+      "zy": "ㄏㄨㄤˊ",
+      "tone": 2,
+      "en": "Huang (surname); yellow"
+     }
+    ]
+   }
+  ],
+  "吳": [
+   {
+    "w": "吳",
+    "py": "wú",
+    "zy": "ㄨˊ",
+    "en": "Wu (surname)",
+    "chars": [
+     {
+      "c": "吳",
+      "py": "wú",
+      "zy": "ㄨˊ",
+      "tone": 2,
+      "en": "Wu (surname)"
+     }
+    ]
+   }
+  ],
+  "劉": [
+   {
+    "w": "劉",
+    "py": "liú",
+    "zy": "ㄌㄧㄡˊ",
+    "en": "Liu (surname)",
+    "chars": [
+     {
+      "c": "劉",
+      "py": "liú",
+      "zy": "ㄌㄧㄡˊ",
+      "tone": 2,
+      "en": "Liu (surname)"
+     }
+    ]
+   }
+  ],
+  "蔡": [
+   {
+    "w": "蔡",
+    "py": "cài",
+    "zy": "ㄘㄞˋ",
+    "en": "Cai (surname)",
+    "chars": [
+     {
+      "c": "蔡",
+      "py": "cài",
+      "zy": "ㄘㄞˋ",
+      "tone": 4,
+      "en": "Cai (surname)"
+     }
+    ]
+   }
+  ],
+  "楊": [
+   {
+    "w": "楊",
+    "py": "yáng",
+    "zy": "ㄧㄤˊ",
+    "en": "Yang (surname)",
+    "chars": [
+     {
+      "c": "楊",
+      "py": "yáng",
+      "zy": "ㄧㄤˊ",
+      "tone": 2,
+      "en": "Yang (surname); poplar"
+     }
+    ]
+   }
+  ],
+  "許": [
+   {
+    "w": "許",
+    "py": "xǔ",
+    "zy": "ㄒㄩˇ",
+    "en": "Xu (surname)",
+    "chars": [
+     {
+      "c": "許",
+      "py": "xǔ",
+      "zy": "ㄒㄩˇ",
+      "tone": 3,
+      "en": "Xu (surname); allow"
+     }
+    ]
+   }
+  ],
+  "鄭": [
+   {
+    "w": "鄭",
+    "py": "zhèng",
+    "zy": "ㄓㄥˋ",
+    "en": "Zheng (surname)",
+    "chars": [
+     {
+      "c": "鄭",
+      "py": "zhèng",
+      "zy": "ㄓㄥˋ",
+      "tone": 4,
+      "en": "Zheng (surname)"
+     }
+    ]
+   }
+  ],
+  "郭": [
+   {
+    "w": "郭",
+    "py": "guō",
+    "zy": "ㄍㄨㄛ",
+    "en": "Guo (surname)",
+    "chars": [
+     {
+      "c": "郭",
+      "py": "guō",
+      "zy": "ㄍㄨㄛ",
+      "tone": 1,
+      "en": "Guo (surname)"
+     }
+    ]
+   }
+  ],
+  "周": [
+   {
+    "w": "周",
+    "py": "zhōu",
+    "zy": "ㄓㄡ",
+    "en": "Zhou (surname)",
+    "chars": [
+     {
+      "c": "周",
+      "py": "zhōu",
+      "zy": "ㄓㄡ",
+      "tone": 1,
+      "en": "Zhou (surname); week"
+     }
+    ]
+   }
+  ],
+  "謝": [
+   {
+    "w": "謝",
+    "py": "xiè",
+    "zy": "ㄒㄧㄝˋ",
+    "en": "Xie (surname)",
+    "chars": [
+     {
+      "c": "謝",
+      "py": "xiè",
+      "zy": "ㄒㄧㄝˋ",
+      "tone": 4,
+      "en": "thank"
+     }
+    ]
+   }
+  ]
+ },
+ "titles": {
+  "先生": [
+   {
+    "w": "先生",
+    "py": "xiānsheng",
+    "zy": "ㄒㄧㄢ ˙ㄕㄥ",
+    "en": "Mr.; sir",
+    "chars": [
+     {
+      "c": "先",
+      "py": "xiān",
+      "zy": "ㄒㄧㄢ",
+      "tone": 1,
+      "en": "first; before"
+     },
+     {
+      "c": "生",
+      "py": "sheng",
+      "zy": "˙ㄕㄥ",
+      "tone": 5,
+      "en": "born; life"
+     }
+    ]
+   }
+  ],
+  "小姐": [
+   {
+    "w": "小姐",
+    "py": "xiǎojiě",
+    "zy": "ㄒㄧㄠˇ ㄐㄧㄝˇ",
+    "en": "Miss; Ms.",
+    "chars": [
+     {
+      "c": "小",
+      "py": "xiǎo",
+      "zy": "ㄒㄧㄠˇ",
+      "tone": 3,
+      "en": "small"
+     },
+     {
+      "c": "姐",
+      "py": "jiě",
+      "zy": "ㄐㄧㄝˇ",
+      "tone": 3,
+      "en": "older sister; Miss"
+     }
+    ]
+   }
+  ]
+ },
+ "distractors": {
+  "count": [
+   3,
+   5
+  ],
+  "sameRestaurant": true,
+  "exactlyOneDifference": true,
+  "unique": true,
+  "mutations": {
+   "milkshack": {
+    "item": 3,
+    "size": 2,
+    "sugar": 3,
+    "ice": 3,
+    "qty": 2,
+    "orderNumber": 1,
+    "customer": 1
+   },
+   "ama": {
+    "item": 4,
+    "qty": 3,
+    "orderNumber": 1,
+    "customer": 1,
+    "dropLine": 1
+   },
+   "yansuji": {
+    "item": 4,
+    "spice": 3,
+    "addon": 2,
+    "qty": 2,
+    "orderNumber": 1,
+    "customer": 1,
+    "dropLine": 1
+   }
+  },
+  "rules": {
+   "item": "Swap one line's item for one of its 'confusable' ids (else any other item from the same restaurant). Milkshack: prefer items sharing a word (紅茶拿鐵 variants, 珍珠…, …鮮奶).",
+   "size": "Milkshack: switch 中杯<->大杯 (only if the item has both sizes).",
+   "sugar": "Milkshack: move one step on 正常糖 少糖 半糖 微糖 無糖 (e.g. 半糖->微糖).",
+   "ice": "Milkshack: move one step on 正常 少冰 微冰 去冰 (熱 <-> 去冰 for hot drinks).",
+   "qty": "Change one line quantity by ±1 (stay within 1-3): 一<->兩, 兩<->三.",
+   "spice": "Change 不辣/小辣/要辣 to a neighbour level.",
+   "addon": "Toggle one addon (加九層塔 / 加蒜).",
+   "dropLine": "Only if the real order has 2+ lines: remove one line.",
+   "orderNumber": "Change one digit or the letter of the order number (#A17 -> #A71 / #B17). Max one distractor of this type.",
+   "customer": "Change the surname (陳->林) keeping the title. Only when the real slip shows the customer. Max one."
+  }
+ }
+}

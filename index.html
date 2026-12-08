@@ -5,27 +5,31 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
   <meta name="theme-color" content="#0c1120">
   <link rel="icon" href="data:,">
-  <title>Milkshack 鮮奶小屋</title>
-  <link rel="stylesheet" href="css/game.css">
-  <link rel="stylesheet" href="css/menu.css">
+  <title>台北外送 Taipei Order</title>
+  <link rel="stylesheet" href="css/world.css">
+  <link rel="stylesheet" href="css/game-ui.css">
   <script type="importmap">
   {"imports":{"three":"./js/vendor/three.module.js","three/addons/":"./js/vendor/addons/"}}
   </script>
 </head>
 <body>
-  <div id="game"></div>
+  <!-- WORLD (3D) layer -->
+  <div id="world"></div>
+  <div id="world-crosshair"></div>
+  <div id="world-hint" class="world-pill"></div>
+  <div id="world-toast"></div>
+  <button id="world-prompt" type="button"><span class="key">E</span><span class="label"></span></button>
+  <div id="world-joystick" aria-hidden="true"><div class="knob"></div></div>
+  <button id="phone-btn" type="button" aria-label="手機 Phone (P)">
+    <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><line x1="10" y1="18.5" x2="14" y2="18.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <span class="kbd">P</span>
+  </button>
+  <div id="world-fade" class="on"></div>
 
-  <div id="hud-hint" class="hud-pill"></div>
-  <div id="crosshair"></div>
-  <button id="order-prompt" type="button">點餐 Order — press E / tap</button>
-  <div id="joystick" aria-hidden="true"><div class="knob"></div></div>
+  <!-- SYSTEMS / UI layer (phone, overlays, screens) -->
+  <div id="ui-root"></div>
 
-  <button id="credits-btn" type="button" aria-label="About / credits">i</button>
-  <div id="credits" role="note">Milkshack is a fictional shop inspired by Taipei's milk-tea stands. Three.js (MIT).</div>
-
-  <div id="menu-root"></div>
-
-  <script type="module" src="js/scene.js"></script>
-  <script type="module" src="js/menu-ui.js"></script>
+  <script type="module" src="js/world/world.js"></script>
+  <script type="module" src="js/game/main.js"></script>
 </body>
 </html>

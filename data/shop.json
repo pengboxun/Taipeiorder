@@ -1,0 +1,387 @@
+{
+ "vehicles": [
+  {
+   "id": "bike",
+   "name": [
+    {
+     "w": "腳踏車",
+     "py": "jiǎotàchē",
+     "zy": "ㄐㄧㄠˇ ㄊㄚˋ ㄔㄜ",
+     "en": "bicycle",
+     "chars": [
+      {
+       "c": "腳",
+       "py": "jiǎo",
+       "zy": "ㄐㄧㄠˇ",
+       "tone": 3,
+       "en": "foot"
+      },
+      {
+       "c": "踏",
+       "py": "tà",
+       "zy": "ㄊㄚˋ",
+       "tone": 4,
+       "en": "step on"
+      },
+      {
+       "c": "車",
+       "py": "chē",
+       "zy": "ㄔㄜ",
+       "tone": 1,
+       "en": "vehicle"
+      }
+     ]
+    }
+   ],
+   "nameEn": "Bicycle",
+   "price": 0,
+   "owned": true,
+   "speed": 1.0,
+   "rideSeconds": 4,
+   "costPerRide": 0,
+   "descEn": "Slow but free. Your legs are the engine."
+  },
+  {
+   "id": "used-scooter",
+   "name": [
+    {
+     "w": "二手",
+     "py": "èrshǒu",
+     "zy": "ㄦˋ ㄕㄡˇ",
+     "en": "second-hand, used",
+     "chars": [
+      {
+       "c": "二",
+       "py": "èr",
+       "zy": "ㄦˋ",
+       "tone": 4,
+       "en": "two"
+      },
+      {
+       "c": "手",
+       "py": "shǒu",
+       "zy": "ㄕㄡˇ",
+       "tone": 3,
+       "en": "hand"
+      }
+     ]
+    },
+    {
+     "w": "機車",
+     "py": "jīchē",
+     "zy": "ㄐㄧ ㄔㄜ",
+     "en": "scooter (motorbike)",
+     "chars": [
+      {
+       "c": "機",
+       "py": "jī",
+       "zy": "ㄐㄧ",
+       "tone": 1,
+       "en": "machine"
+      },
+      {
+       "c": "車",
+       "py": "chē",
+       "zy": "ㄔㄜ",
+       "tone": 1,
+       "en": "vehicle"
+      }
+     ]
+    }
+   ],
+   "nameEn": "Used scooter",
+   "price": 12000,
+   "speed": 2.0,
+   "rideSeconds": 2,
+   "costPerRide": 15,
+   "descEn": "Twice as fast. Gas costs NT$15 a ride."
+  },
+  {
+   "id": "e-scooter",
+   "name": [
+    {
+     "w": "電動",
+     "py": "diàndòng",
+     "zy": "ㄉㄧㄢˋ ㄉㄨㄥˋ",
+     "en": "electric",
+     "chars": [
+      {
+       "c": "電",
+       "py": "diàn",
+       "zy": "ㄉㄧㄢˋ",
+       "tone": 4,
+       "en": "electric"
+      },
+      {
+       "c": "動",
+       "py": "dòng",
+       "zy": "ㄉㄨㄥˋ",
+       "tone": 4,
+       "en": "move"
+      }
+     ]
+    },
+    {
+     "w": "機車",
+     "py": "jīchē",
+     "zy": "ㄐㄧ ㄔㄜ",
+     "en": "scooter (motorbike)",
+     "chars": [
+      {
+       "c": "機",
+       "py": "jī",
+       "zy": "ㄐㄧ",
+       "tone": 1,
+       "en": "machine"
+      },
+      {
+       "c": "車",
+       "py": "chē",
+       "zy": "ㄔㄜ",
+       "tone": 1,
+       "en": "vehicle"
+      }
+     ]
+    }
+   ],
+   "nameEn": "Electric scooter",
+   "price": 38000,
+   "speed": 2.5,
+   "rideSeconds": 1.6,
+   "costPerRide": 5,
+   "descEn": "Fastest, quiet, and battery swaps are cheap (NT$5 a ride)."
+  }
+ ],
+ "furniture": [
+  {
+   "id": "plant",
+   "name": [
+    {
+     "w": "盆栽",
+     "py": "pénzāi",
+     "zy": "ㄆㄣˊ ㄗㄞ",
+     "en": "potted plant",
+     "chars": [
+      {
+       "c": "盆",
+       "py": "pén",
+       "zy": "ㄆㄣˊ",
+       "tone": 2,
+       "en": "pot, basin"
+      },
+      {
+       "c": "栽",
+       "py": "zāi",
+       "zy": "ㄗㄞ",
+       "tone": 1,
+       "en": "plant, grow"
+      }
+     ]
+    }
+   ],
+   "nameEn": "Potted plant",
+   "price": 600
+  },
+  {
+   "id": "rug",
+   "name": [
+    {
+     "w": "地毯",
+     "py": "dìtǎn",
+     "zy": "ㄉㄧˋ ㄊㄢˇ",
+     "en": "rug, carpet",
+     "chars": [
+      {
+       "c": "地",
+       "py": "dì",
+       "zy": "ㄉㄧˋ",
+       "tone": 4,
+       "en": "ground, earth"
+      },
+      {
+       "c": "毯",
+       "py": "tǎn",
+       "zy": "ㄊㄢˇ",
+       "tone": 3,
+       "en": "blanket, rug"
+      }
+     ]
+    }
+   ],
+   "nameEn": "Rug",
+   "price": 1200
+  },
+  {
+   "id": "desk",
+   "name": [
+    {
+     "w": "書桌",
+     "py": "shūzhuō",
+     "zy": "ㄕㄨ ㄓㄨㄛ",
+     "en": "desk",
+     "chars": [
+      {
+       "c": "書",
+       "py": "shū",
+       "zy": "ㄕㄨ",
+       "tone": 1,
+       "en": "book"
+      },
+      {
+       "c": "桌",
+       "py": "zhuō",
+       "zy": "ㄓㄨㄛ",
+       "tone": 1,
+       "en": "table, desk"
+      }
+     ]
+    }
+   ],
+   "nameEn": "Desk",
+   "price": 2500
+  },
+  {
+   "id": "bed-frame",
+   "name": [
+    {
+     "w": "床架",
+     "py": "chuángjià",
+     "zy": "ㄔㄨㄤˊ ㄐㄧㄚˋ",
+     "en": "bed frame",
+     "chars": [
+      {
+       "c": "床",
+       "py": "chuáng",
+       "zy": "ㄔㄨㄤˊ",
+       "tone": 2,
+       "en": "bed"
+      },
+      {
+       "c": "架",
+       "py": "jià",
+       "zy": "ㄐㄧㄚˋ",
+       "tone": 4,
+       "en": "frame, rack"
+      }
+     ]
+    }
+   ],
+   "nameEn": "Bed frame",
+   "price": 3000
+  },
+  {
+   "id": "fridge",
+   "name": [
+    {
+     "w": "冰箱",
+     "py": "bīngxiāng",
+     "zy": "ㄅㄧㄥ ㄒㄧㄤ",
+     "en": "fridge",
+     "chars": [
+      {
+       "c": "冰",
+       "py": "bīng",
+       "zy": "ㄅㄧㄥ",
+       "tone": 1,
+       "en": "ice"
+      },
+      {
+       "c": "箱",
+       "py": "xiāng",
+       "zy": "ㄒㄧㄤ",
+       "tone": 1,
+       "en": "box"
+      }
+     ]
+    }
+   ],
+   "nameEn": "Fridge",
+   "price": 5000
+  },
+  {
+   "id": "tv",
+   "name": [
+    {
+     "w": "電視",
+     "py": "diànshì",
+     "zy": "ㄉㄧㄢˋ ㄕˋ",
+     "en": "TV",
+     "chars": [
+      {
+       "c": "電",
+       "py": "diàn",
+       "zy": "ㄉㄧㄢˋ",
+       "tone": 4,
+       "en": "electric"
+      },
+      {
+       "c": "視",
+       "py": "shì",
+       "zy": "ㄕˋ",
+       "tone": 4,
+       "en": "look at"
+      }
+     ]
+    }
+   ],
+   "nameEn": "TV",
+   "price": 6000
+  },
+  {
+   "id": "ac",
+   "name": [
+    {
+     "w": "冷氣",
+     "py": "lěngqì",
+     "zy": "ㄌㄥˇ ㄑㄧˋ",
+     "en": "air conditioner",
+     "chars": [
+      {
+       "c": "冷",
+       "py": "lěng",
+       "zy": "ㄌㄥˇ",
+       "tone": 3,
+       "en": "cold"
+      },
+      {
+       "c": "氣",
+       "py": "qì",
+       "zy": "ㄑㄧˋ",
+       "tone": 4,
+       "en": "air"
+      }
+     ]
+    }
+   ],
+   "nameEn": "Air conditioner",
+   "price": 15000
+  }
+ ],
+ "startingMoney": 300,
+ "dailyRent": 150,
+ "rentLabel": [
+  {
+   "w": "房租",
+   "py": "fángzū",
+   "zy": "ㄈㄤˊ ㄗㄨ",
+   "en": "rent",
+   "chars": [
+    {
+     "c": "房",
+     "py": "fáng",
+     "zy": "ㄈㄤˊ",
+     "tone": 2,
+     "en": "room, house"
+    },
+    {
+     "c": "租",
+     "py": "zū",
+     "zy": "ㄗㄨ",
+     "tone": 1,
+     "en": "rent"
+    }
+   ]
+  }
+ ],
+ "note": "Furniture ids are passed to World.setFurniture(ids); vehicle ids to World.setVehicle(id). Prices in NT$."
+}

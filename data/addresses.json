@@ -1,0 +1,10019 @@
+{
+ "note": "Real street names, fictional house numbers. Plates and official addresses use 臺 (formal form of 台); in everyday writing 台北 is just as common. Numbers on plates are Arabic digits; the Chinese parts are 巷 lane, 弄 alley (off a lane), 號 number, 樓 floor. Only 和平東路 has a 段 (section) here.",
+ "addresses": [
+  {
+   "id": "a01",
+   "segs": [
+    {
+     "w": "臺北市",
+     "py": "táiběishì",
+     "zy": "ㄊㄞˊ ㄅㄟˇ ㄕˋ",
+     "en": "Taipei City (臺 is the formal form of 台, used on address plates)",
+     "chars": [
+      {
+       "c": "臺",
+       "py": "tái",
+       "zy": "ㄊㄞˊ",
+       "tone": 2,
+       "en": "Tai (formal form of 台)"
+      },
+      {
+       "c": "北",
+       "py": "běi",
+       "zy": "ㄅㄟˇ",
+       "tone": 3,
+       "en": "north"
+      },
+      {
+       "c": "市",
+       "py": "shì",
+       "zy": "ㄕˋ",
+       "tone": 4,
+       "en": "city; market"
+      }
+     ]
+    },
+    {
+     "w": "大安區",
+     "py": "dà'ānqū",
+     "zy": "ㄉㄚˋ ㄢ ㄑㄩ",
+     "en": "Da'an District",
+     "chars": [
+      {
+       "c": "大",
+       "py": "dà",
+       "zy": "ㄉㄚˋ",
+       "tone": 4,
+       "en": "big"
+      },
+      {
+       "c": "安",
+       "py": "ān",
+       "zy": "ㄢ",
+       "tone": 1,
+       "en": "peace, safe"
+      },
+      {
+       "c": "區",
+       "py": "qū",
+       "zy": "ㄑㄩ",
+       "tone": 1,
+       "en": "district"
+      }
+     ]
+    },
+    {
+     "w": "師大路",
+     "py": "shīdàlù",
+     "zy": "ㄕ ㄉㄚˋ ㄌㄨˋ",
+     "en": "Shida Road",
+     "chars": [
+      {
+       "c": "師",
+       "py": "shī",
+       "zy": "ㄕ",
+       "tone": 1,
+       "en": "teacher"
+      },
+      {
+       "c": "大",
+       "py": "dà",
+       "zy": "ㄉㄚˋ",
+       "tone": 4,
+       "en": "big"
+      },
+      {
+       "c": "路",
+       "py": "lù",
+       "zy": "ㄌㄨˋ",
+       "tone": 4,
+       "en": "road"
+      }
+     ]
+    },
+    {
+     "w": "49"
+    },
+    {
+     "w": "巷",
+     "py": "xiàng",
+     "zy": "ㄒㄧㄤˋ",
+     "en": "lane (a side street off a road)",
+     "chars": [
+      {
+       "c": "巷",
+       "py": "xiàng",
+       "zy": "ㄒㄧㄤˋ",
+       "tone": 4,
+       "en": "lane"
+      }
+     ]
+    },
+    {
+     "w": "5"
+    },
+    {
+     "w": "號",
+     "py": "hào",
+     "zy": "ㄏㄠˋ",
+     "en": "No. (house number)",
+     "chars": [
+      {
+       "c": "號",
+       "py": "hào",
+       "zy": "ㄏㄠˋ",
+       "tone": 4,
+       "en": "number; house no."
+      }
+     ]
+    },
+    {
+     "w": "2"
+    },
+    {
+     "w": "樓",
+     "py": "lóu",
+     "zy": "ㄌㄡˊ",
+     "en": "floor (3樓 = 3rd floor)",
+     "chars": [
+      {
+       "c": "樓",
+       "py": "lóu",
+       "zy": "ㄌㄡˊ",
+       "tone": 2,
+       "en": "floor; building"
+      }
+     ]
+    }
+   ],
+   "short": [
+    {
+     "w": "師大路",
+     "py": "shīdàlù",
+     "zy": "ㄕ ㄉㄚˋ ㄌㄨˋ",
+     "en": "Shida Road",
+     "chars": [
+      {
+       "c": "師",
+       "py": "shī",
+       "zy": "ㄕ",
+       "tone": 1,
+       "en": "teacher"
+      },
+      {
+       "c": "大",
+       "py": "dà",
+       "zy": "ㄉㄚˋ",
+       "tone": 4,
+       "en": "big"
+      },
+      {
+       "c": "路",
+       "py": "lù",
+       "zy": "ㄌㄨˋ",
+       "tone": 4,
+       "en": "road"
+      }
+     ]
+    },
+    {
+     "w": "49"
+    },
+    {
+     "w": "巷",
+     "py": "xiàng",
+     "zy": "ㄒㄧㄤˋ",
+     "en": "lane (a side street off a road)",
+     "chars": [
+      {
+       "c": "巷",
+       "py": "xiàng",
+       "zy": "ㄒㄧㄤˋ",
+       "tone": 4,
+       "en": "lane"
+      }
+     ]
+    },
+    {
+     "w": "5"
+    },
+    {
+     "w": "號",
+     "py": "hào",
+     "zy": "ㄏㄠˋ",
+     "en": "No. (house number)",
+     "chars": [
+      {
+       "c": "號",
+       "py": "hào",
+       "zy": "ㄏㄠˋ",
+       "tone": 4,
+       "en": "number; house no."
+      }
+     ]
+    },
+    {
+     "w": "2"
+    },
+    {
+     "w": "樓",
+     "py": "lóu",
+     "zy": "ㄌㄡˊ",
+     "en": "floor (3樓 = 3rd floor)",
+     "chars": [
+      {
+       "c": "樓",
+       "py": "lóu",
+       "zy": "ㄌㄡˊ",
+       "tone": 2,
+       "en": "floor; building"
+      }
+     ]
+    }
+   ],
+   "en": "2F, No. 5, Lane 49, Shida Rd., Da'an Dist., Taipei City",
+   "street": "師大路",
+   "streetSegs": [
+    {
+     "w": "師大路",
+     "py": "shīdàlù",
+     "zy": "ㄕ ㄉㄚˋ ㄌㄨˋ",
+     "en": "Shida Road",
+     "chars": [
+      {
+       "c": "師",
+       "py": "shī",
+       "zy": "ㄕ",
+       "tone": 1,
+       "en": "teacher"
+      },
+      {
+       "c": "大",
+       "py": "dà",
+       "zy": "ㄉㄚˋ",
+       "tone": 4,
+       "en": "big"
+      },
+      {
+       "c": "路",
+       "py": "lù",
+       "zy": "ㄌㄨˋ",
+       "tone": 4,
+       "en": "road"
+      }
+     ]
+    }
+   ],
+   "lane": 49,
+   "alley": null,
+   "number": 5,
+   "floor": 2,
+   "floorSpoken": [
+    {
+     "w": "二樓",
+     "py": "èrlóu",
+     "zy": "ㄦˋ ㄌㄡˊ",
+     "en": "floor 2 (2F)",
+     "chars": [
+      {
+       "c": "二",
+       "py": "èr",
+       "zy": "ㄦˋ",
+       "tone": 4,
+       "en": "two"
+      },
+      {
+       "c": "樓",
+       "py": "lóu",
+       "zy": "ㄌㄡˊ",
+       "tone": 2,
+       "en": "floor; building"
+      }
+     ]
+    }
+   ],
+   "laneSign": [
+    {
+     "w": "師大路",
+     "py": "shīdàlù",
+     "zy": "ㄕ ㄉㄚˋ ㄌㄨˋ",
+     "en": "Shida Road",
+     "chars": [
+      {
+       "c": "師",
+       "py": "shī",
+       "zy": "ㄕ",
+       "tone": 1,
+       "en": "teacher"
+      },
+      {
+       "c": "大",
+       "py": "dà",
+       "zy": "ㄉㄚˋ",
+       "tone": 4,
+       "en": "big"
+      },
+      {
+       "c": "路",
+       "py": "lù",
+       "zy": "ㄌㄨˋ",
+       "tone": 4,
+       "en": "road"
+      }
+     ]
+    },
+    {
+     "w": "49"
+    },
+    {
+     "w": "巷",
+     "py": "xiàng",
+     "zy": "ㄒㄧㄤˋ",
+     "en": "lane (a side street off a road)",
+     "chars": [
+      {
+       "c": "巷",
+       "py": "xiàng",
+       "zy": "ㄒㄧㄤˋ",
+       "tone": 4,
+       "en": "lane"
+      }
+     ]
+    }
+   ],
+   "alleySign": null,
+   "doorsInAlley": [
+    1,
+    3,
+    5,
+    7,
+    9,
+    11,
+    13
+   ],
+   "customer": {
+    "surname": [
+     {
+      "w": "王",
+      "py": "wáng",
+      "zy": "ㄨㄤˊ",
+      "en": "Wang (surname)",
+      "chars": [
+       {
+        "c": "王",
+        "py": "wáng",
+        "zy": "ㄨㄤˊ",
+        "tone": 2,
+        "en": "Wang (surname); king"
+       }
+      ]
+     }
+    ],
+    "title": "小姐",
+    "titleSegs": [
+     {
+      "w": "小姐",
+      "py": "xiǎojiě",
+      "zy": "ㄒㄧㄠˇ ㄐㄧㄝˇ",
+      "en": "Miss; Ms.",
+      "chars": [
+       {
+        "c": "小",
+        "py": "xiǎo",
+        "zy": "ㄒㄧㄠˇ",
+        "tone": 3,
+        "en": "small"
+       },
+       {
+        "c": "姐",
+        "py": "jiě",
+        "zy": "ㄐㄧㄝˇ",
+        "tone": 3,
+        "en": "older sister; Miss"
+       }
+      ]
+     }
+    ],
+    "name": [
+     {
+      "w": "王",
+      "py": "wáng",
+      "zy": "ㄨㄤˊ",
+      "en": "Wang (surname)",
+      "chars": [
+       {
+        "c": "王",
+        "py": "wáng",
+        "zy": "ㄨㄤˊ",
+        "tone": 2,
+        "en": "Wang (surname); king"
+       }
+      ]
+     },
+     {
+      "w": "小姐",
+      "py": "xiǎojiě",
+      "zy": "ㄒㄧㄠˇ ㄐㄧㄝˇ",
+      "en": "Miss; Ms.",
+      "chars": [
+       {
+        "c": "小",
+        "py": "xiǎo",
+        "zy": "ㄒㄧㄠˇ",
+        "tone": 3,
+        "en": "small"
+       },
+       {
+        "c": "姐",
+        "py": "jiě",
+        "zy": "ㄐㄧㄝˇ",
+        "tone": 3,
+        "en": "older sister; Miss"
+       }
+      ]
+     }
+    ]
+   },
+   "mapNode": "sd-49",
+   "location": "alley:a01"
+  },
+  {
+   "id": "a02",
+   "segs": [
+    {
+     "w": "臺北市",
+     "py": "táiběishì",
+     "zy": "ㄊㄞˊ ㄅㄟˇ ㄕˋ",
+     "en": "Taipei City (臺 is the formal form of 台, used on address plates)",
+     "chars": [
+      {
+       "c": "臺",
+       "py": "tái",
+       "zy": "ㄊㄞˊ",
+       "tone": 2,
+       "en": "Tai (formal form of 台)"
+      },
+      {
+       "c": "北",
+       "py": "běi",
+       "zy": "ㄅㄟˇ",
+       "tone": 3,
+       "en": "north"
+      },
+      {
+       "c": "市",
+       "py": "shì",
+       "zy": "ㄕˋ",
+       "tone": 4,
+       "en": "city; market"
+      }
+     ]
+    },
+    {
+     "w": "大安區",
+     "py": "dà'ānqū",
+     "zy": "ㄉㄚˋ ㄢ ㄑㄩ",
+     "en": "Da'an District",
+     "chars": [
+      {
+       "c": "大",
+       "py": "dà",
+       "zy": "ㄉㄚˋ",
+       "tone": 4,
+       "en": "big"
+      },
+      {
+       "c": "安",
+       "py": "ān",
+       "zy": "ㄢ",
+       "tone": 1,
+       "en": "peace, safe"
+      },
+      {
+       "c": "區",
+       "py": "qū",
+       "zy": "ㄑㄩ",
+       "tone": 1,
+       "en": "district"
+      }
+     ]
+    },
+    {
+     "w": "師大路",
+     "py": "shīdàlù",
+     "zy": "ㄕ ㄉㄚˋ ㄌㄨˋ",
+     "en": "Shida Road",
+     "chars": [
+      {
+       "c": "師",
+       "py": "shī",
+       "zy": "ㄕ",
+       "tone": 1,
+       "en": "teacher"
+      },
+      {
+       "c": "大",
+       "py": "dà",
+       "zy": "ㄉㄚˋ",
+       "tone": 4,
+       "en": "big"
+      },
+      {
+       "c": "路",
+       "py": "lù",
+       "zy": "ㄌㄨˋ",
+       "tone": 4,
+       "en": "road"
+      }
+     ]
+    },
+    {
+     "w": "59"
+    },
+    {
+     "w": "巷",
+     "py": "xiàng",
+     "zy": "ㄒㄧㄤˋ",
+     "en": "lane (a side street off a road)",
+     "chars": [
+      {
+       "c": "巷",
+       "py": "xiàng",
+       "zy": "ㄒㄧㄤˋ",
+       "tone": 4,
+       "en": "lane"
+      }
+     ]
+    },
+    {
+     "w": "14"
+    },
+    {
+     "w": "號",
+     "py": "hào",
+     "zy": "ㄏㄠˋ",
+     "en": "No. (house number)",
+     "chars": [
+      {
+       "c": "號",
+       "py": "hào",
+       "zy": "ㄏㄠˋ",
+       "tone": 4,
+       "en": "number; house no."
+      }
+     ]
+    },
+    {
+     "w": "4"
+    },
+    {
+     "w": "樓",
+     "py": "lóu",
+     "zy": "ㄌㄡˊ",
+     "en": "floor (3樓 = 3rd floor)",
+     "chars": [
+      {
+       "c": "樓",
+       "py": "lóu",
+       "zy": "ㄌㄡˊ",
+       "tone": 2,
+       "en": "floor; building"
+      }
+     ]
+    }
+   ],
+   "short": [
+    {
+     "w": "師大路",
+     "py": "shīdàlù",
+     "zy": "ㄕ ㄉㄚˋ ㄌㄨˋ",
+     "en": "Shida Road",
+     "chars": [
+      {
+       "c": "師",
+       "py": "shī",
+       "zy": "ㄕ",
+       "tone": 1,
+       "en": "teacher"
+      },
+      {
+       "c": "大",
+       "py": "dà",
+       "zy": "ㄉㄚˋ",
+       "tone": 4,
+       "en": "big"
+      },
+      {
+       "c": "路",
+       "py": "lù",
+       "zy": "ㄌㄨˋ",
+       "tone": 4,
+       "en": "road"
+      }
+     ]
+    },
+    {
+     "w": "59"
+    },
+    {
+     "w": "巷",
+     "py": "xiàng",
+     "zy": "ㄒㄧㄤˋ",
+     "en": "lane (a side street off a road)",
+     "chars": [
+      {
+       "c": "巷",
+       "py": "xiàng",
+       "zy": "ㄒㄧㄤˋ",
+       "tone": 4,
+       "en": "lane"
+      }
+     ]
+    },
+    {
+     "w": "14"
+    },
+    {
+     "w": "號",
+     "py": "hào",
+     "zy": "ㄏㄠˋ",
+     "en": "No. (house number)",
+     "chars": [
+      {
+       "c": "號",
+       "py": "hào",
+       "zy": "ㄏㄠˋ",
+       "tone": 4,
+       "en": "number; house no."
+      }
+     ]
+    },
+    {
+     "w": "4"
+    },
+    {
+     "w": "樓",
+     "py": "lóu",
+     "zy": "ㄌㄡˊ",
+     "en": "floor (3樓 = 3rd floor)",
+     "chars": [
+      {
+       "c": "樓",
+       "py": "lóu",
+       "zy": "ㄌㄡˊ",
+       "tone": 2,
+       "en": "floor; building"
+      }
+     ]
+    }
+   ],
+   "en": "4F, No. 14, Lane 59, Shida Rd., Da'an Dist., Taipei City",
+   "street": "師大路",
+   "streetSegs": [
+    {
+     "w": "師大路",
+     "py": "shīdàlù",
+     "zy": "ㄕ ㄉㄚˋ ㄌㄨˋ",
+     "en": "Shida Road",
+     "chars": [
+      {
+       "c": "師",
+       "py": "shī",
+       "zy": "ㄕ",
+       "tone": 1,
+       "en": "teacher"
+      },
+      {
+       "c": "大",
+       "py": "dà",
+       "zy": "ㄉㄚˋ",
+       "tone": 4,
+       "en": "big"
+      },
+      {
+       "c": "路",
+       "py": "lù",
+       "zy": "ㄌㄨˋ",
+       "tone": 4,
+       "en": "road"
+      }
+     ]
+    }
+   ],
+   "lane": 59,
+   "alley": null,
+   "number": 14,
+   "floor": 4,
+   "floorSpoken": [
+    {
+     "w": "四樓",
+     "py": "sìlóu",
+     "zy": "ㄙˋ ㄌㄡˊ",
+     "en": "floor 4 (4F)",
+     "chars": [
+      {
+       "c": "四",
+       "py": "sì",
+       "zy": "ㄙˋ",
+       "tone": 4,
+       "en": "four"
+      },
+      {
+       "c": "樓",
+       "py": "lóu",
+       "zy": "ㄌㄡˊ",
+       "tone": 2,
+       "en": "floor; building"
+      }
+     ]
+    }
+   ],
+   "laneSign": [
+    {
+     "w": "師大路",
+     "py": "shīdàlù",
+     "zy": "ㄕ ㄉㄚˋ ㄌㄨˋ",
+     "en": "Shida Road",
+     "chars": [
+      {
+       "c": "師",
+       "py": "shī",
+       "zy": "ㄕ",
+       "tone": 1,
+       "en": "teacher"
+      },
+      {
+       "c": "大",
+       "py": "dà",
+       "zy": "ㄉㄚˋ",
+       "tone": 4,
+       "en": "big"
+      },
+      {
+       "c": "路",
+       "py": "lù",
+       "zy": "ㄌㄨˋ",
+       "tone": 4,
+       "en": "road"
+      }
+     ]
+    },
+    {
+     "w": "59"
+    },
+    {
+     "w": "巷",
+     "py": "xiàng",
+     "zy": "ㄒㄧㄤˋ",
+     "en": "lane (a side street off a road)",
+     "chars": [
+      {
+       "c": "巷",
+       "py": "xiàng",
+       "zy": "ㄒㄧㄤˋ",
+       "tone": 4,
+       "en": "lane"
+      }
+     ]
+    }
+   ],
+   "alleySign": null,
+   "doorsInAlley": [
+    8,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20
+   ],
+   "customer": {
+    "surname": [
+     {
+      "w": "陳",
+      "py": "chén",
+      "zy": "ㄔㄣˊ",
+      "en": "Chen (surname)",
+      "chars": [
+       {
+        "c": "陳",
+        "py": "chén",
+        "zy": "ㄔㄣˊ",
+        "tone": 2,
+        "en": "Chen (surname)"
+       }
+      ]
+     }
+    ],
+    "title": "先生",
+    "titleSegs": [
+     {
+      "w": "先生",
+      "py": "xiānsheng",
+      "zy": "ㄒㄧㄢ ˙ㄕㄥ",
+      "en": "Mr.; sir",
+      "chars": [
+       {
+        "c": "先",
+        "py": "xiān",
+        "zy": "ㄒㄧㄢ",
+        "tone": 1,
+        "en": "first; before"
+       },
+       {
+        "c": "生",
+        "py": "sheng",
+        "zy": "˙ㄕㄥ",
+        "tone": 5,
+        "en": "born; life"
+       }
+      ]
+     }
+    ],
+    "name": [
+     {
+      "w": "陳",
+      "py": "chén",
+      "zy": "ㄔㄣˊ",
+      "en": "Chen (surname)",
+      "chars": [
+       {
+        "c": "陳",
+        "py": "chén",
+        "zy": "ㄔㄣˊ",
+        "tone": 2,
+        "en": "Chen (surname)"
+       }
+      ]
+     },
+     {
+      "w": "先生",
+      "py": "xiānsheng",
+      "zy": "ㄒㄧㄢ ˙ㄕㄥ",
+      "en": "Mr.; sir",
+      "chars": [
+       {
+        "c": "先",
+        "py": "xiān",
+        "zy": "ㄒㄧㄢ",
+        "tone": 1,
+        "en": "first; before"
+       },
+       {
+        "c": "生",
+        "py": "sheng",
+        "zy": "˙ㄕㄥ",
+        "tone": 5,
+        "en": "born; life"
+       }
+      ]
+     }
+    ]
+   },
+   "mapNode": "sd-59",
+   "location": "alley:a02"
+  },
+  {
+   "id": "a03",
+   "segs": [
+    {
+     "w": "臺北市",
+     "py": "táiběishì",
+     "zy": "ㄊㄞˊ ㄅㄟˇ ㄕˋ",
+     "en": "Taipei City (臺 is the formal form of 台, used on address plates)",
+     "chars": [
+      {
+       "c": "臺",
+       "py": "tái",
+       "zy": "ㄊㄞˊ",
+       "tone": 2,
+       "en": "Tai (formal form of 台)"
+      },
+      {
+       "c": "北",
+       "py": "běi",
+       "zy": "ㄅㄟˇ",
+       "tone": 3,
+       "en": "north"
+      },
+      {
+       "c": "市",
+       "py": "shì",
+       "zy": "ㄕˋ",
+       "tone": 4,
+       "en": "city; market"
+      }
+     ]
+    },
+    {
+     "w": "大安區",
+     "py": "dà'ānqū",
+     "zy": "ㄉㄚˋ ㄢ ㄑㄩ",
+     "en": "Da'an District",
+     "chars": [
+      {
+       "c": "大",
+       "py": "dà",
+       "zy": "ㄉㄚˋ",
+       "tone": 4,
+       "en": "big"
+      },
+      {
+       "c": "安",
+       "py": "ān",
+       "zy": "ㄢ",
+       "tone": 1,
+       "en": "peace, safe"
+      },
+      {
+       "c": "區",
+       "py": "qū",
+       "zy": "ㄑㄩ",
+       "tone": 1,
+       "en": "district"
+      }
+     ]
+    },
+    {
+     "w": "師大路",
+     "py": "shīdàlù",
+     "zy": "ㄕ ㄉㄚˋ ㄌㄨˋ",
+     "en": "Shida Road",
+     "chars": [
+      {
+       "c": "師",
+       "py": "shī",
+       "zy": "ㄕ",
+       "tone": 1,
+       "en": "teacher"
+      },
+      {
+       "c": "大",
+       "py": "dà",
+       "zy": "ㄉㄚˋ",
+       "tone": 4,
+       "en": "big"
+      },
+      {
+       "c": "路",
+       "py": "lù",
+       "zy": "ㄌㄨˋ",
+       "tone": 4,
+       "en": "road"
+      }
+     ]
+    },
+    {
+     "w": "93"
+    },
+    {
+     "w": "巷",
+     "py": "xiàng",
+     "zy": "ㄒㄧㄤˋ",
+     "en": "lane (a side street off a road)",
+     "chars": [
+      {
+       "c": "巷",
+       "py": "xiàng",
+       "zy": "ㄒㄧㄤˋ",
+       "tone": 4,
+       "en": "lane"
+      }
+     ]
+    },
+    {
+     "w": "2"
+    },
+    {
+     "w": "弄",
+     "py": "lòng",
+     "zy": "ㄌㄨㄥˋ",
+     "en": "alley (a smaller lane off a 巷)",
+     "chars": [
+      {
+       "c": "弄",
+       "py": "lòng",
+       "zy": "ㄌㄨㄥˋ",
+       "tone": 4,
+       "en": "alley (smaller than a lane)"
+      }
+     ]
+    },
+    {
+     "w": "6"
+    },
+    {
+     "w": "號",
+     "py": "hào",
+     "zy": "ㄏㄠˋ",
+     "en": "No. (house number)",
+     "chars": [
+      {
+       "c": "號",
+       "py": "hào",
+       "zy": "ㄏㄠˋ",
+       "tone": 4,
+       "en": "number; house no."
+      }
+     ]
+    },
+    {
+     "w": "3"
+    },
+    {
+     "w": "樓",
+     "py": "lóu",
+     "zy": "ㄌㄡˊ",
+     "en": "floor (3樓 = 3rd floor)",
+     "chars": [
+      {
+       "c": "樓",
+       "py": "lóu",
+       "zy": "ㄌㄡˊ",
+       "tone": 2,
+       "en": "floor; building"
+      }
+     ]
+    }
+   ],
+   "short": [
+    {
+     "w": "師大路",
+     "py": "shīdàlù",
+     "zy": "ㄕ ㄉㄚˋ ㄌㄨˋ",
+     "en": "Shida Road",
+     "chars": [
+      {
+       "c": "師",
+       "py": "shī",
+       "zy": "ㄕ",
+       "tone": 1,
+       "en": "teacher"
+      },
+      {
+       "c": "大",
+       "py": "dà",
+       "zy": "ㄉㄚˋ",
+       "tone": 4,
+       "en": "big"
+      },
+      {
+       "c": "路",
+       "py": "lù",
+       "zy": "ㄌㄨˋ",
+       "tone": 4,
+       "en": "road"
+      }
+     ]
+    },
+    {
+     "w": "93"
+    },
+    {
+     "w": "巷",
+     "py": "xiàng",
+     "zy": "ㄒㄧㄤˋ",
+     "en": "lane (a side street off a road)",
+     "chars": [
+      {
+       "c": "巷",
+       "py": "xiàng",
+       "zy": "ㄒㄧㄤˋ",
+       "tone": 4,
+       "en": "lane"
+      }
+     ]
+    },
+    {
+     "w": "2"
+    },
+    {
+     "w": "弄",
+     "py": "lòng",
+     "zy": "ㄌㄨㄥˋ",
+     "en": "alley (a smaller lane off a 巷)",
+     "chars": [
+      {
+       "c": "弄",
+       "py": "lòng",
+       "zy": "ㄌㄨㄥˋ",
+       "tone": 4,
+       "en": "alley (smaller than a lane)"
+      }
+     ]
+    },
+    {
+     "w": "6"
+    },
+    {
+     "w": "號",
+     "py": "hào",
+     "zy": "ㄏㄠˋ",
+     "en": "No. (house number)",
+     "chars": [
+      {
+       "c": "號",
+       "py": "hào",
+       "zy": "ㄏㄠˋ",
+       "tone": 4,
+       "en": "number; house no."
+      }
+     ]
+    },
+    {
+     "w": "3"
+    },
+    {
+     "w": "樓",
+     "py": "lóu",
+     "zy": "ㄌㄡˊ",
+     "en": "floor (3樓 = 3rd floor)",
+     "chars": [
+      {
+       "c": "樓",
+       "py": "lóu",
+       "zy": "ㄌㄡˊ",
+       "tone": 2,
+       "en": "floor; building"
+      }
+     ]
+    }
+   ],
+   "en": "3F, No. 6, Alley 2, Lane 93, Shida Rd., Da'an Dist., Taipei City",
+   "street": "師大路",
+   "streetSegs": [
+    {
+     "w": "師大路",
+     "py": "shīdàlù",
+     "zy": "ㄕ ㄉㄚˋ ㄌㄨˋ",
+     "en": "Shida Road",
+     "chars": [
+      {
+       "c": "師",
+       "py": "shī",
+       "zy": "ㄕ",
+       "tone": 1,
+       "en": "teacher"
+      },
+      {
+       "c": "大",
+       "py": "dà",
+       "zy": "ㄉㄚˋ",
+       "tone": 4,
+       "en": "big"
+      },
+      {
+       "c": "路",
+       "py": "lù",
+       "zy": "ㄌㄨˋ",
+       "tone": 4,
+       "en": "road"
+      }
+     ]
+    }
+   ],
+   "lane": 93,
+   "alley": 2,
+   "number": 6,
+   "floor": 3,
+   "floorSpoken": [
+    {
+     "w": "三樓",
+     "py": "sānlóu",
+     "zy": "ㄙㄢ ㄌㄡˊ",
+     "en": "floor 3 (3F)",
+     "chars": [
+      {
+       "c": "三",
+       "py": "sān",
+       "zy": "ㄙㄢ",
+       "tone": 1,
+       "en": "three"
+      },
+      {
+       "c": "樓",
+       "py": "lóu",
+       "zy": "ㄌㄡˊ",
+       "tone": 2,
+       "en": "floor; building"
+      }
+     ]
+    }
+   ],
+   "laneSign": [
+    {
+     "w": "師大路",
+     "py": "shīdàlù",
+     "zy": "ㄕ ㄉㄚˋ ㄌㄨˋ",
+     "en": "Shida Road",
+     "chars": [
+      {
+       "c": "師",
+       "py": "shī",
+       "zy": "ㄕ",
+       "tone": 1,
+       "en": "teacher"
+      },
+      {
+       "c": "大",
+       "py": "dà",
+       "zy": "ㄉㄚˋ",
+       "tone": 4,
+       "en": "big"
+      },
+      {
+       "c": "路",
+       "py": "lù",
+       "zy": "ㄌㄨˋ",
+       "tone": 4,
+       "en": "road"
+      }
+     ]
+    },
+    {
+     "w": "93"
+    },
+    {
+     "w": "巷",
+     "py": "xiàng",
+     "zy": "ㄒㄧㄤˋ",
+     "en": "lane (a side street off a road)",
+     "chars": [
+      {
+       "c": "巷",
+       "py": "xiàng",
+       "zy": "ㄒㄧㄤˋ",
+       "tone": 4,
+       "en": "lane"
+      }
+     ]
+    }
+   ],
+   "alleySign": [
+    {
+     "w": "2"
+    },
+    {
+     "w": "弄",
+     "py": "lòng",
+     "zy": "ㄌㄨㄥˋ",
+     "en": "alley (a smaller lane off a 巷)",
+     "chars": [
+      {
+       "c": "弄",
+       "py": "lòng",
+       "zy": "ㄌㄨㄥˋ",
+       "tone": 4,
+       "en": "alley (smaller than a lane)"
+      }
+     ]
+    }
+   ],
+   "doorsInAlley": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "customer": {
+    "surname": [
+     {
+      "w": "林",
+      "py": "lín",
+      "zy": "ㄌㄧㄣˊ",
+      "en": "Lin (surname)",
+      "chars": [
+       {
+        "c": "林",
+        "py": "lín",
+        "zy": "ㄌㄧㄣˊ",
+        "tone": 2,
+        "en": "Lin (surname); woods"
+       }
+      ]
+     }
+    ],
+    "title": "小姐",
+    "titleSegs": [
+     {
+      "w": "小姐",
+      "py": "xiǎojiě",
+      "zy": "ㄒㄧㄠˇ ㄐㄧㄝˇ",
+      "en": "Miss; Ms.",
+      "chars": [
+       {
+        "c": "小",
+        "py": "xiǎo",
+        "zy": "ㄒㄧㄠˇ",
+        "tone": 3,
+        "en": "small"
+       },
+       {
+        "c": "姐",
+        "py": "jiě",
+        "zy": "ㄐㄧㄝˇ",
+        "tone": 3,
+        "en": "older sister; Miss"
+       }
+      ]
+     }
+    ],
+    "name": [
+     {
+      "w": "林",
+      "py": "lín",
+      "zy": "ㄌㄧㄣˊ",
+      "en": "Lin (surname)",
+      "chars": [
+       {
+        "c": "林",
+        "py": "lín",
+        "zy": "ㄌㄧㄣˊ",
+        "tone": 2,
+        "en": "Lin (surname); woods"
+       }
+      ]
+     },
+     {
+      "w": "小姐",
+      "py": "xiǎojiě",
+      "zy": "ㄒㄧㄠˇ ㄐㄧㄝˇ",
+      "en": "Miss; Ms.",
+      "chars": [
+       {
+        "c": "小",
+        "py": "xiǎo",
+        "zy": "ㄒㄧㄠˇ",
+        "tone": 3,
+        "en": "small"
+       },
+       {
+        "c": "姐",
+        "py": "jiě",
+        "zy": "ㄐㄧㄝˇ",
+        "tone": 3,
+        "en": "older sister; Miss"
+       }
+      ]
+     }
+    ]
+   },
+   "mapNode": "sd-93",
+   "location": "alley:a03"
+  },
+  {
+   "id": "a04",
+   "segs": [
+    {
+     "w": "臺北市",
+     "py": "táiběishì",
+     "zy": "ㄊㄞˊ ㄅㄟˇ ㄕˋ",
+     "en": "Taipei City (臺 is the formal form of 台, used on address plates)",
+     "chars": [
+      {
+       "c": "臺",
+       "py": "tái",
+       "zy": "ㄊㄞˊ",
+       "tone": 2,
+       "en": "Tai (formal form of 台)"
+      },
+      {
+       "c": "北",
+       "py": "běi",
+       "zy": "ㄅㄟˇ",
+       "tone": 3,
+       "en": "north"
+      },
+      {
+       "c": "市",
+       "py": "shì",
+       "zy": "ㄕˋ",
+       "tone": 4,
+       "en": "city; market"
+      }
+     ]
+    },
+    {
+     "w": "大安區",
+     "py": "dà'ānqū",
+     "zy": "ㄉㄚˋ ㄢ ㄑㄩ",
+     "en": "Da'an District",
+     "chars": [
+      {
+       "c": "大",
+       "py": "dà",
+       "zy": "ㄉㄚˋ",
+       "tone": 4,
+       "en": "big"
+      },
+      {
+       "c": "安",
+       "py": "ān",
+       "zy": "ㄢ",
+       "tone": 1,
+       "en": "peace, safe"
+      },
+      {
+       "c": "區",
+       "py": "qū",
+       "zy": "ㄑㄩ",
+       "tone": 1,
+       "en": "district"
+      }
+     ]
+    },
+    {
+     "w": "師大路",
+     "py": "shīdàlù",
+     "zy": "ㄕ ㄉㄚˋ ㄌㄨˋ",
+     "en": "Shida Road",
+     "chars": [
+      {
+       "c": "師",
+       "py": "shī",
+       "zy": "ㄕ",
+       "tone": 1,
+       "en": "teacher"
+      },
+      {
+       "c": "大",
+       "py": "dà",
+       "zy": "ㄉㄚˋ",
+       "tone": 4,
+       "en": "big"
+      },
+      {
+       "c": "路",
+       "py": "lù",
+       "zy": "ㄌㄨˋ",
+       "tone": 4,
+       "en": "road"
+      }
+     ]
+    },
+    {
+     "w": "117"
+    },
+    {
+     "w": "巷",
+     "py": "xiàng",
+     "zy": "ㄒㄧㄤˋ",
+     "en": "lane (a side street off a road)",
+     "chars": [
+      {
+       "c": "巷",
+       "py": "xiàng",
+       "zy": "ㄒㄧㄤˋ",
+       "tone": 4,
+       "en": "lane"
+      }
+     ]
+    },
+    {
+     "w": "9"
+    },
+    {
+     "w": "號",
+     "py": "hào",
+     "zy": "ㄏㄠˋ",
+     "en": "No. (house number)",
+     "chars": [
+      {
+       "c": "號",
+       "py": "hào",
+       "zy": "ㄏㄠˋ",
+       "tone": 4,
+       "en": "number; house no."
+      }
+     ]
+    },
+    {
+     "w": "5"
+    },
+    {
+     "w": "樓",
+     "py": "lóu",
+     "zy": "ㄌㄡˊ",
+     "en": "floor (3樓 = 3rd floor)",
+     "chars": [
+      {
+       "c": "樓",
+       "py": "lóu",
+       "zy": "ㄌㄡˊ",
+       "tone": 2,
+       "en": "floor; building"
+      }
+     ]
+    }
+   ],
+   "short": [
+    {
+     "w": "師大路",
+     "py": "shīdàlù",
+     "zy": "ㄕ ㄉㄚˋ ㄌㄨˋ",
+     "en": "Shida Road",
+     "chars": [
+      {
+       "c": "師",
+       "py": "shī",
+       "zy": "ㄕ",
+       "tone": 1,
+       "en": "teacher"
+      },
+      {
+       "c": "大",
+       "py": "dà",
+       "zy": "ㄉㄚˋ",
+       "tone": 4,
+       "en": "big"
+      },
+      {
+       "c": "路",
+       "py": "lù",
+       "zy": "ㄌㄨˋ",
+       "tone": 4,
+       "en": "road"
+      }
+     ]
+    },
+    {
+     "w": "117"
+    },
+    {
+     "w": "巷",
+     "py": "xiàng",
+     "zy": "ㄒㄧㄤˋ",
+     "en": "lane (a side street off a road)",
+     "chars": [
+      {
+       "c": "巷",
+       "py": "xiàng",
+       "zy": "ㄒㄧㄤˋ",
+       "tone": 4,
+       "en": "lane"
+      }
+     ]
+    },
+    {
+     "w": "9"
+    },
+    {
+     "w": "號",
+     "py": "hào",
+     "zy": "ㄏㄠˋ",
+     "en": "No. (house number)",
+     "chars": [
+      {
+       "c": "號",
+       "py": "hào",
+       "zy": "ㄏㄠˋ",
+       "tone": 4,
+       "en": "number; house no."
+      }
+     ]
+    },
+    {
+     "w": "5"
+    },
+    {
+     "w": "樓",
+     "py": "lóu",
+     "zy": "ㄌㄡˊ",
+     "en": "floor (3樓 = 3rd floor)",
+     "chars": [
+      {
+       "c": "樓",
+       "py": "lóu",
+       "zy": "ㄌㄡˊ",
+       "tone": 2,
+       "en": "floor; building"
+      }
+     ]
+    }
+   ],
+   "en": "5F, No. 9, Lane 117, Shida Rd., Da'an Dist., Taipei City",
+   "street": "師大路",
+   "streetSegs": [
+    {
+     "w": "師大路",
+     "py": "shīdàlù",
+     "zy": "ㄕ ㄉㄚˋ ㄌㄨˋ",
+     "en": "Shida Road",
+     "chars": [
+      {
+       "c": "師",
+       "py": "shī",
+       "zy": "ㄕ",
+       "tone": 1,
+       "en": "teacher"
+      },
+      {
+       "c": "大",
+       "py": "dà",
+       "zy": "ㄉㄚˋ",
+       "tone": 4,
+       "en": "big"
+      },
+      {
+       "c": "路",
+       "py": "lù",
+       "zy": "ㄌㄨˋ",
+       "tone": 4,
+       "en": "road"
+      }
+     ]
+    }
+   ],
+   "lane": 117,
+   "alley": null,
+   "number": 9,
+   "floor": 5,
+   "floorSpoken": [
+    {
+     "w": "五樓",
+     "py": "wǔlóu",
+     "zy": "ㄨˇ ㄌㄡˊ",
+     "en": "floor 5 (5F)",
+     "chars": [
+      {
+       "c": "五",
+       "py": "wǔ",
+       "zy": "ㄨˇ",
+       "tone": 3,
+       "en": "five"
+      },
+      {
+       "c": "樓",
+       "py": "lóu",
+       "zy": "ㄌㄡˊ",
+       "tone": 2,
+       "en": "floor; building"
+      }
+     ]
+    }
+   ],
+   "laneSign": [
+    {
+     "w": "師大路",
+     "py": "shīdàlù",
+     "zy": "ㄕ ㄉㄚˋ ㄌㄨˋ",
+     "en": "Shida Road",
+     "chars": [
+      {
+       "c": "師",
+       "py": "shī",
+       "zy": "ㄕ",
+       "tone": 1,
+       "en": "teacher"
+      },
+      {
+       "c": "大",
+       "py": "dà",
+       "zy": "ㄉㄚˋ",
+       "tone": 4,
+       "en": "big"
+      },
+      {
+       "c": "路",
+       "py": "lù",
+       "zy": "ㄌㄨˋ",
+       "tone": 4,
+       "en": "road"
+      }
+     ]
+    },
+    {
+     "w": "117"
+    },
+    {
+     "w": "巷",
+     "py": "xiàng",
+     "zy": "ㄒㄧㄤˋ",
+     "en": "lane (a side street off a road)",
+     "chars": [
+      {
+       "c": "巷",
+       "py": "xiàng",
+       "zy": "ㄒㄧㄤˋ",
+       "tone": 4,
+       "en": "lane"
+      }
+     ]
+    }
+   ],
+   "alleySign": null,
+   "doorsInAlley": [
+    3,
+    5,
+    7,
+    9,
+    11,
+    13
+   ],
+   "customer": {
+    "surname": [
+     {
+      "w": "張",
+      "py": "zhāng",
+      "zy": "ㄓㄤ",
+      "en": "Zhang (surname)",
+      "chars": [
+       {
+        "c": "張",
+        "py": "zhāng",
+        "zy": "ㄓㄤ",
+        "tone": 1,
+        "en": "Zhang (surname); sheet"
+       }
+      ]
+     }
+    ],
+    "title": "先生",
+    "titleSegs": [
+     {
+      "w": "先生",
+      "py": "xiānsheng",
+      "zy": "ㄒㄧㄢ ˙ㄕㄥ",
+      "en": "Mr.; sir",
+      "chars": [
+       {
+        "c": "先",
+        "py": "xiān",
+        "zy": "ㄒㄧㄢ",
+        "tone": 1,
+        "en": "first; before"
+       },
+       {
+        "c": "生",
+        "py": "sheng",
+        "zy": "˙ㄕㄥ",
+        "tone": 5,
+        "en": "born; life"
+       }
+      ]
+     }
+    ],
+    "name": [
+     {
+      "w": "張",
+      "py": "zhāng",
+      "zy": "ㄓㄤ",
+      "en": "Zhang (surname)",
+      "chars": [
+       {
+        "c": "張",
+        "py": "zhāng",
+        "zy": "ㄓㄤ",
+        "tone": 1,
+        "en": "Zhang (surname); sheet"
+       }
+      ]
+     },
+     {
+      "w": "先生",
+      "py": "xiānsheng",
+      "zy": "ㄒㄧㄢ ˙ㄕㄥ",
+      "en": "Mr.; sir",
+      "chars": [
+       {
+        "c": "先",
+        "py": "xiān",
+        "zy": "ㄒㄧㄢ",
+        "tone": 1,
+        "en": "first; before"
+       },
+       {
+        "c": "生",
+        "py": "sheng",
+        "zy": "˙ㄕㄥ",
+        "tone": 5,
+        "en": "born; life"
+       }
+      ]
+     }
+    ]
+   },
+   "mapNode": "sd-117",
+   "location": "alley:a04"
+  },
+  {
+   "id": "a05",
+   "segs": [
+    {
+     "w": "臺北市",
+     "py": "táiběishì",
+     "zy": "ㄊㄞˊ ㄅㄟˇ ㄕˋ",
+     "en": "Taipei City (臺 is the formal form of 台, used on address plates)",
+     "chars": [
+      {
+       "c": "臺",
+       "py": "tái",
+       "zy": "ㄊㄞˊ",
+       "tone": 2,
+       "en": "Tai (formal form of 台)"
+      },
+      {
+       "c": "北",
+       "py": "běi",
+       "zy": "ㄅㄟˇ",
+       "tone": 3,
+       "en": "north"
+      },
+      {
+       "c": "市",
+       "py": "shì",
+       "zy": "ㄕˋ",
+       "tone": 4,
+       "en": "city; market"
+      }
+     ]
+    },
+    {
+     "w": "大安區",
+     "py": "dà'ānqū",
+     "zy": "ㄉㄚˋ ㄢ ㄑㄩ",
+     "en": "Da'an District",
+     "chars": [
+      {
+       "c": "大",
+       "py": "dà",
+       "zy": "ㄉㄚˋ",
+       "tone": 4,
+       "en": "big"
+      },
+      {
+       "c": "安",
+       "py": "ān",
+       "zy": "ㄢ",
+       "tone": 1,
+       "en": "peace, safe"
+      },
+      {
+       "c": "區",
+       "py": "qū",
+       "zy": "ㄑㄩ",
+       "tone": 1,
+       "en": "district"
+      }
+     ]
+    },
+    {
+     "w": "龍泉街",
+     "py": "lóngquánjiē",
+     "zy": "ㄌㄨㄥˊ ㄑㄩㄢˊ ㄐㄧㄝ",
+     "en": "Longquan Street",
+     "chars": [
+      {
+       "c": "龍",
+       "py": "lóng",
+       "zy": "ㄌㄨㄥˊ",
+       "tone": 2,
+       "en": "dragon"
+      },
+      {
+       "c": "泉",
+       "py": "quán",
+       "zy": "ㄑㄩㄢˊ",
+       "tone": 2,
+       "en": "spring (water)"
+      },
+      {
+       "c": "街",
+       "py": "jiē",
+       "zy": "ㄐㄧㄝ",
+       "tone": 1,
+       "en": "street"
+      }
+     ]
+    },
+    {
+     "w": "34"
+    },
+    {
+     "w": "巷",
+     "py": "xiàng",
+     "zy": "ㄒㄧㄤˋ",
+     "en": "lane (a side street off a road)",
+     "chars": [
+      {
+       "c": "巷",
+       "py": "xiàng",
+       "zy": "ㄒㄧㄤˋ",
+       "tone": 4,
+       "en": "lane"
+      }
+     ]
+    },
+    {
+     "w": "11"
+    },
+    {
+     "w": "號",
+     "py": "hào",
+     "zy": "ㄏㄠˋ",
+     "en": "No. (house number)",
+     "chars": [
+      {
+       "c": "號",
+       "py": "hào",
+       "zy": "ㄏㄠˋ",
+       "tone": 4,
+       "en": "number; house no."
+      }
+     ]
+    },
+    {
+     "w": "1"
+    },
+    {
+     "w": "樓",
+     "py": "lóu",
+     "zy": "ㄌㄡˊ",
+     "en": "floor (3樓 = 3rd floor)",
+     "chars": [
+      {
+       "c": "樓",
+       "py": "lóu",
+       "zy": "ㄌㄡˊ",
+       "tone": 2,
+       "en": "floor; building"
+      }
+     ]
+    }
+   ],
+   "short": [
+    {
+     "w": "龍泉街",
+     "py": "lóngquánjiē",
+     "zy": "ㄌㄨㄥˊ ㄑㄩㄢˊ ㄐㄧㄝ",
+     "en": "Longquan Street",
+     "chars": [
+      {
+       "c": "龍",
+       "py": "lóng",
+       "zy": "ㄌㄨㄥˊ",
+       "tone": 2,
+       "en": "dragon"
+      },
+      {
+       "c": "泉",
+       "py": "quán",
+       "zy": "ㄑㄩㄢˊ",
+       "tone": 2,
+       "en": "spring (water)"
+      },
+      {
+       "c": "街",
+       "py": "jiē",
+       "zy": "ㄐㄧㄝ",
+       "tone": 1,
+       "en": "street"
+      }
+     ]
+    },
+    {
+     "w": "34"
+    },
+    {
+     "w": "巷",
+     "py": "xiàng",
+     "zy": "ㄒㄧㄤˋ",
+     "en": "lane (a side street off a road)",
+     "chars": [
+      {
+       "c": "巷",
+       "py": "xiàng",
+       "zy": "ㄒㄧㄤˋ",
+       "tone": 4,
+       "en": "lane"
+      }
+     ]
+    },
+    {
+     "w": "11"
+    },
+    {
+     "w": "號",
+     "py": "hào",
+     "zy": "ㄏㄠˋ",
+     "en": "No. (house number)",
+     "chars": [
+      {
+       "c": "號",
+       "py": "hào",
+       "zy": "ㄏㄠˋ",
+       "tone": 4,
+       "en": "number; house no."
+      }
+     ]
+    },
+    {
+     "w": "1"
+    },
+    {
+     "w": "樓",
+     "py": "lóu",
+     "zy": "ㄌㄡˊ",
+     "en": "floor (3樓 = 3rd floor)",
+     "chars": [
+      {
+       "c": "樓",
+       "py": "lóu",
+       "zy": "ㄌㄡˊ",
+       "tone": 2,
+       "en": "floor; building"
+      }
+     ]
+    }
+   ],
+   "en": "1F, No. 11, Lane 34, Longquan St., Da'an Dist., Taipei City",
+   "street": "龍泉街",
+   "streetSegs": [
+    {
+     "w": "龍泉街",
+     "py": "lóngquánjiē",
+     "zy": "ㄌㄨㄥˊ ㄑㄩㄢˊ ㄐㄧㄝ",
+     "en": "Longquan Street",
+     "chars": [
+      {
+       "c": "龍",
+       "py": "lóng",
+       "zy": "ㄌㄨㄥˊ",
+       "tone": 2,
+       "en": "dragon"
+      },
+      {
+       "c": "泉",
+       "py": "quán",
+       "zy": "ㄑㄩㄢˊ",
+       "tone": 2,
+       "en": "spring (water)"
+      },
+      {
+       "c": "街",
+       "py": "jiē",
+       "zy": "ㄐㄧㄝ",
+       "tone": 1,
+       "en": "street"
+      }
+     ]
+    }
+   ],
+   "lane": 34,
+   "alley": null,
+   "number": 11,
+   "floor": 1,
+   "floorSpoken": [
+    {
+     "w": "一樓",
+     "py": "yīlóu",
+     "zy": "ㄧ ㄌㄡˊ",
+     "en": "floor 1 (1F)",
+     "chars": [
+      {
+       "c": "一",
+       "py": "yī",
+       "zy": "ㄧ",
+       "tone": 1,
+       "en": "one"
+      },
+      {
+       "c": "樓",
+       "py": "lóu",
+       "zy": "ㄌㄡˊ",
+       "tone": 2,
+       "en": "floor; building"
+      }
+     ]
+    }
+   ],
+   "laneSign": [
+    {
+     "w": "龍泉街",
+     "py": "lóngquánjiē",
+     "zy": "ㄌㄨㄥˊ ㄑㄩㄢˊ ㄐㄧㄝ",
+     "en": "Longquan Street",
+     "chars": [
+      {
+       "c": "龍",
+       "py": "lóng",
+       "zy": "ㄌㄨㄥˊ",
+       "tone": 2,
+       "en": "dragon"
+      },
+      {
+       "c": "泉",
+       "py": "quán",
+       "zy": "ㄑㄩㄢˊ",
+       "tone": 2,
+       "en": "spring (water)"
+      },
+      {
+       "c": "街",
+       "py": "jiē",
+       "zy": "ㄐㄧㄝ",
+       "tone": 1,
+       "en": "street"
+      }
+     ]
+    },
+    {
+     "w": "34"
+    },
+    {
+     "w": "巷",
+     "py": "xiàng",
+     "zy": "ㄒㄧㄤˋ",
+     "en": "lane (a side street off a road)",
+     "chars": [
+      {
+       "c": "巷",
+       "py": "xiàng",
+       "zy": "ㄒㄧㄤˋ",
+       "tone": 4,
+       "en": "lane"
+      }
+     ]
+    }
+   ],
+   "alleySign": null,
+   "doorsInAlley": [
+    5,
+    7,
+    9,
+    11,
+    13,
+    15,
+    17
+   ],
+   "customer": {
+    "surname": [
+     {
+      "w": "李",
+      "py": "lǐ",
+      "zy": "ㄌㄧˇ",
+      "en": "Li (surname)",
+      "chars": [
+       {
+        "c": "李",
+        "py": "lǐ",
+        "zy": "ㄌㄧˇ",
+        "tone": 3,
+        "en": "Li (surname); plum"
+       }
+      ]
+     }
+    ],
+    "title": "小姐",
+    "titleSegs": [
+     {
+      "w": "小姐",
+      "py": "xiǎojiě",
+      "zy": "ㄒㄧㄠˇ ㄐㄧㄝˇ",
+      "en": "Miss; Ms.",
+      "chars": [
+       {
+        "c": "小",
+        "py": "xiǎo",
+        "zy": "ㄒㄧㄠˇ",
+        "tone": 3,
+        "en": "small"
+       },
+       {
+        "c": "姐",
+        "py": "jiě",
+        "zy": "ㄐㄧㄝˇ",
+        "tone": 3,
+        "en": "older sister; Miss"
+       }
+      ]
+     }
+    ],
+    "name": [
+     {
+      "w": "李",
+      "py": "lǐ",
+      "zy": "ㄌㄧˇ",
+      "en": "Li (surname)",
+      "chars": [
+       {
+        "c": "李",
+        "py": "lǐ",
+        "zy": "ㄌㄧˇ",
+        "tone": 3,
+        "en": "Li (surname); plum"
+       }
+      ]
+     },
+     {
+      "w": "小姐",
+      "py": "xiǎojiě",
+      "zy": "ㄒㄧㄠˇ ㄐㄧㄝˇ",
+      "en": "Miss; Ms.",
+      "chars": [
+       {
+        "c": "小",
+        "py": "xiǎo",
+        "zy": "ㄒㄧㄠˇ",
+        "tone": 3,
+        "en": "small"
+       },
+       {
+        "c": "姐",
+        "py": "jiě",
+        "zy": "ㄐㄧㄝˇ",
+        "tone": 3,
+        "en": "older sister; Miss"
+       }
+      ]
+     }
+    ]
+   },
+   "mapNode": "lq-34",
+   "location": "alley:a05"
+  },
+  {
+   "id": "a06",
+   "segs": [
+    {
+     "w": "臺北市",
+     "py": "táiběishì",
+     "zy": "ㄊㄞˊ ㄅㄟˇ ㄕˋ",
+     "en": "Taipei City (臺 is the formal form of 台, used on address plates)",
+     "chars": [
+      {
+       "c": "臺",
+       "py": "tái",
+       "zy": "ㄊㄞˊ",
+       "tone": 2,
+       "en": "Tai (formal form of 台)"
+      },
+      {
+       "c": "北",
+       "py": "běi",
+       "zy": "ㄅㄟˇ",
+       "tone": 3,
+       "en": "north"
+      },
+      {
+       "c": "市",
+       "py": "shì",
+       "zy": "ㄕˋ",
+       "tone": 4,
+       "en": "city; market"
+      }
+     ]
+    },
+    {
+     "w": "大安區",
+     "py": "dà'ānqū",
+     "zy": "ㄉㄚˋ ㄢ ㄑㄩ",
+     "en": "Da'an District",
+     "chars": [
+      {
+       "c": "大",
+       "py": "dà",
+       "zy": "ㄉㄚˋ",
+       "tone": 4,
+       "en": "big"
+      },
+      {
+       "c": "安",
+       "py": "ān",
+       "zy": "ㄢ",
+       "tone": 1,
+       "en": "peace, safe"
+      },
+      {
+       "c": "區",
+       "py": "qū",
+       "zy": "ㄑㄩ",
+       "tone": 1,
+       "en": "district"
+      }
+     ]
+    },
+    {
+     "w": "龍泉街",
+     "py": "lóngquánjiē",
+     "zy": "ㄌㄨㄥˊ ㄑㄩㄢˊ ㄐㄧㄝ",
+     "en": "Longquan Street",
+     "chars": [
+      {
+       "c": "龍",
+       "py": "lóng",
+       "zy": "ㄌㄨㄥˊ",
+       "tone": 2,
+       "en": "dragon"
+      },
+      {
+       "c": "泉",
+       "py": "quán",
+       "zy": "ㄑㄩㄢˊ",
+       "tone": 2,
+       "en": "spring (water)"
+      },
+      {
+       "c": "街",
+       "py": "jiē",
+       "zy": "ㄐㄧㄝ",
+       "tone": 1,
+       "en": "street"
+      }
+     ]
+    },
+    {
+     "w": "52"
+    },
+    {
+     "w": "巷",
+     "py": "xiàng",
+     "zy": "ㄒㄧㄤˋ",
+     "en": "lane (a side street off a road)",
+     "chars": [
+      {
+       "c": "巷",
+       "py": "xiàng",
+       "zy": "ㄒㄧㄤˋ",
+       "tone": 4,
+       "en": "lane"
+      }
+     ]
+    },
+    {
+     "w": "7"
+    },
+    {
+     "w": "號",
+     "py": "hào",
+     "zy": "ㄏㄠˋ",
+     "en": "No. (house number)",
+     "chars": [
+      {
+       "c": "號",
+       "py": "hào",
+       "zy": "ㄏㄠˋ",
+       "tone": 4,
+       "en": "number; house no."
+      }
+     ]
+    },
+    {
+     "w": "3"
+    },
+    {
+     "w": "樓",
+     "py": "lóu",
+     "zy": "ㄌㄡˊ",
+     "en": "floor (3樓 = 3rd floor)",
+     "chars": [
+      {
+       "c": "樓",
+       "py": "lóu",
+       "zy": "ㄌㄡˊ",
+       "tone": 2,
+       "en": "floor; building"
+      }
+     ]
+    }
+   ],
+   "short": [
+    {
+     "w": "龍泉街",
+     "py": "lóngquánjiē",
+     "zy": "ㄌㄨㄥˊ ㄑㄩㄢˊ ㄐㄧㄝ",
+     "en": "Longquan Street",
+     "chars": [
+      {
+       "c": "龍",
+       "py": "lóng",
+       "zy": "ㄌㄨㄥˊ",
+       "tone": 2,
+       "en": "dragon"
+      },
+      {
+       "c": "泉",
+       "py": "quán",
+       "zy": "ㄑㄩㄢˊ",
+       "tone": 2,
+       "en": "spring (water)"
+      },
+      {
+       "c": "街",
+       "py": "jiē",
+       "zy": "ㄐㄧㄝ",
+       "tone": 1,
+       "en": "street"
+      }
+     ]
+    },
+    {
+     "w": "52"
+    },
+    {
+     "w": "巷",
+     "py": "xiàng",
+     "zy": "ㄒㄧㄤˋ",
+     "en": "lane (a side street off a road)",
+     "chars": [
+      {
+       "c": "巷",
+       "py": "xiàng",
+       "zy": "ㄒㄧㄤˋ",
+       "tone": 4,
+       "en": "lane"
+      }
+     ]
+    },
+    {
+     "w": "7"
+    },
+    {
+     "w": "號",
+     "py": "hào",
+     "zy": "ㄏㄠˋ",
+     "en": "No. (house number)",
+     "chars": [
+      {
+       "c": "號",
+       "py": "hào",
+       "zy": "ㄏㄠˋ",
+       "tone": 4,
+       "en": "number; house no."
+      }
+     ]
+    },
+    {
+     "w": "3"
+    },
+    {
+     "w": "樓",
+     "py": "lóu",
+     "zy": "ㄌㄡˊ",
+     "en": "floor (3樓 = 3rd floor)",
+     "chars": [
+      {
+       "c": "樓",
+       "py": "lóu",
+       "zy": "ㄌㄡˊ",
+       "tone": 2,
+       "en": "floor; building"
+      }
+     ]
+    }
+   ],
+   "en": "3F, No. 7, Lane 52, Longquan St., Da'an Dist., Taipei City",
+   "street": "龍泉街",
+   "streetSegs": [
+    {
+     "w": "龍泉街",
+     "py": "lóngquánjiē",
+     "zy": "ㄌㄨㄥˊ ㄑㄩㄢˊ ㄐㄧㄝ",
+     "en": "Longquan Street",
+     "chars": [
+      {
+       "c": "龍",
+       "py": "lóng",
+       "zy": "ㄌㄨㄥˊ",
+       "tone": 2,
+       "en": "dragon"
+      },
+      {
+       "c": "泉",
+       "py": "quán",
+       "zy": "ㄑㄩㄢˊ",
+       "tone": 2,
+       "en": "spring (water)"
+      },
+      {
+       "c": "街",
+       "py": "jiē",
+       "zy": "ㄐㄧㄝ",
+       "tone": 1,
+       "en": "street"
+      }
+     ]
+    }
+   ],
+   "lane": 52,
+   "alley": null,
+   "number": 7,
+   "floor": 3,
+   "floorSpoken": [
+    {
+     "w": "三樓",
+     "py": "sānlóu",
+     "zy": "ㄙㄢ ㄌㄡˊ",
+     "en": "floor 3 (3F)",
+     "chars": [
+      {
+       "c": "三",
+       "py": "sān",
+       "zy": "ㄙㄢ",
+       "tone": 1,
+       "en": "three"
+      },
+      {
+       "c": "樓",
+       "py": "lóu",
+       "zy": "ㄌㄡˊ",
+       "tone": 2,
+       "en": "floor; building"
+      }
+     ]
+    }
+   ],
+   "laneSign": [
+    {
+     "w": "龍泉街",
+     "py": "lóngquánjiē",
+     "zy": "ㄌㄨㄥˊ ㄑㄩㄢˊ ㄐㄧㄝ",
+     "en": "Longquan Street",
+     "chars": [
+      {
+       "c": "龍",
+       "py": "lóng",
+       "zy": "ㄌㄨㄥˊ",
+       "tone": 2,
+       "en": "dragon"
+      },
+      {
+       "c": "泉",
+       "py": "quán",
+       "zy": "ㄑㄩㄢˊ",
+       "tone": 2,
+       "en": "spring (water)"
+      },
+      {
+       "c": "街",
+       "py": "jiē",
+       "zy": "ㄐㄧㄝ",
+       "tone": 1,
+       "en": "street"
+      }
+     ]
+    },
+    {
+     "w": "52"
+    },
+    {
+     "w": "巷",
+     "py": "xiàng",
+     "zy": "ㄒㄧㄤˋ",
+     "en": "lane (a side street off a road)",
+     "chars": [
+      {
+       "c": "巷",
+       "py": "xiàng",
+       "zy": "ㄒㄧㄤˋ",
+       "tone": 4,
+       "en": "lane"
+      }
+     ]
+    }
+   ],
+   "alleySign": null,
+   "doorsInAlley": [
+    1,
+    3,
+    5,
+    7,
+    9,
+    11,
+    13,
+    15
+   ],
+   "customer": {
+    "surname": [
+     {
+      "w": "黃",
+      "py": "huáng",
+      "zy": "ㄏㄨㄤˊ",
+      "en": "Huang (surname)",
+      "chars": [
+       {
+        "c": "黃",
+        "py": "huáng",
+        "zy": "ㄏㄨㄤˊ",
+        "tone": 2,
+        "en": "Huang (surname); yellow"
+       }
+      ]
+     }
+    ],
+    "title": "先生",
+    "titleSegs": [
+     {
+      "w": "先生",
+      "py": "xiānsheng",
+      "zy": "ㄒㄧㄢ ˙ㄕㄥ",
+      "en": "Mr.; sir",
+      "chars": [
+       {
+        "c": "先",
+        "py": "xiān",
+        "zy": "ㄒㄧㄢ",
+        "tone": 1,
+        "en": "first; before"
+       },
+       {
+        "c": "生",
+        "py": "sheng",
+        "zy": "˙ㄕㄥ",
+        "tone": 5,
+        "en": "born; life"
+       }
+      ]
+     }
+    ],
+    "name": [
+     {
+      "w": "黃",
+      "py": "huáng",
+      "zy": "ㄏㄨㄤˊ",
+      "en": "Huang (surname)",
+      "chars": [
+       {
+        "c": "黃",
+        "py": "huáng",
+        "zy": "ㄏㄨㄤˊ",
+        "tone": 2,
+        "en": "Huang (surname); yellow"
+       }
+      ]
+     },
+     {
+      "w": "先生",
+      "py": "xiānsheng",
+      "zy": "ㄒㄧㄢ ˙ㄕㄥ",
+      "en": "Mr.; sir",
+      "chars": [
+       {
+        "c": "先",
+        "py": "xiān",
+        "zy": "ㄒㄧㄢ",
+        "tone": 1,
+        "en": "first; before"
+       },
+       {
+        "c": "生",
+        "py": "sheng",
+        "zy": "˙ㄕㄥ",
+        "tone": 5,
+        "en": "born; life"
+       }
+      ]
+     }
+    ]
+   },
+   "mapNode": "lq-52",
+   "location": "alley:a06"
+  },
+  {
+   "id": "a07",
+   "segs": [
+    {
+     "w": "臺北市",
+     "py": "táiběishì",
+     "zy": "ㄊㄞˊ ㄅㄟˇ ㄕˋ",
+     "en": "Taipei City (臺 is the formal form of 台, used on address plates)",
+     "chars": [
+      {
+       "c": "臺",
+       "py": "tái",
+       "zy": "ㄊㄞˊ",
+       "tone": 2,
+       "en": "Tai (formal form of 台)"
+      },
+      {
+       "c": "北",
+       "py": "běi",
+       "zy": "ㄅㄟˇ",
+       "tone": 3,
+       "en": "north"
+      },
+      {
+       "c": "市",
+       "py": "shì",
+       "zy": "ㄕˋ",
+       "tone": 4,
+       "en": "city; market"
+      }
+     ]
+    },
+    {
+     "w": "大安區",
+     "py": "dà'ānqū",
+     "zy": "ㄉㄚˋ ㄢ ㄑㄩ",
+     "en": "Da'an District",
+     "chars": [
+      {
+       "c": "大",
+       "py": "dà",
+       "zy": "ㄉㄚˋ",
+       "tone": 4,
+       "en": "big"
+      },
+      {
+       "c": "安",
+       "py": "ān",
+       "zy": "ㄢ",
+       "tone": 1,
+       "en": "peace, safe"
+      },
+      {
+       "c": "區",
+       "py": "qū",
+       "zy": "ㄑㄩ",
+       "tone": 1,
+       "en": "district"
+      }
+     ]
+    },
+    {
+     "w": "龍泉街",
+     "py": "lóngquánjiē",
+     "zy": "ㄌㄨㄥˊ ㄑㄩㄢˊ ㄐㄧㄝ",
+     "en": "Longquan Street",
+     "chars": [
+      {
+       "c": "龍",
+       "py": "lóng",
+       "zy": "ㄌㄨㄥˊ",
+       "tone": 2,
+       "en": "dragon"
+      },
+      {
+       "c": "泉",
+       "py": "quán",
+       "zy": "ㄑㄩㄢˊ",
+       "tone": 2,
+       "en": "spring (water)"
+      },
+      {
+       "c": "街",
+       "py": "jiē",
+       "zy": "ㄐㄧㄝ",
+       "tone": 1,
+       "en": "street"
+      }
+     ]
+    },
+    {
+     "w": "76"
+    },
+    {
+     "w": "巷",
+     "py": "xiàng",
+     "zy": "ㄒㄧㄤˋ",
+     "en": "lane (a side street off a road)",
+     "chars": [
+      {
+       "c": "巷",
+       "py": "xiàng",
+       "zy": "ㄒㄧㄤˋ",
+       "tone": 4,
+       "en": "lane"
+      }
+     ]
+    },
+    {
+     "w": "3"
+    },
+    {
+     "w": "弄",
+     "py": "lòng",
+     "zy": "ㄌㄨㄥˋ",
+     "en": "alley (a smaller lane off a 巷)",
+     "chars": [
+      {
+       "c": "弄",
+       "py": "lòng",
+       "zy": "ㄌㄨㄥˋ",
+       "tone": 4,
+       "en": "alley (smaller than a lane)"
+      }
+     ]
+    },
+    {
+     "w": "8"
+    },
+    {
+     "w": "號",
+     "py": "hào",
+     "zy": "ㄏㄠˋ",
+     "en": "No. (house number)",
+     "chars": [
+      {
+       "c": "號",
+       "py": "hào",
+       "zy": "ㄏㄠˋ",
+       "tone": 4,
+       "en": "number; house no."
+      }
+     ]
+    },
+    {
+     "w": "2"
+    },
+    {
+     "w": "樓",
+     "py": "lóu",
+     "zy": "ㄌㄡˊ",
+     "en": "floor (3樓 = 3rd floor)",
+     "chars": [
+      {
+       "c": "樓",
+       "py": "lóu",
+       "zy": "ㄌㄡˊ",
+       "tone": 2,
+       "en": "floor; building"
+      }
+     ]
+    }
+   ],
+   "short": [
+    {
+     "w": "龍泉街",
+     "py": "lóngquánjiē",
+     "zy": "ㄌㄨㄥˊ ㄑㄩㄢˊ ㄐㄧㄝ",
+     "en": "Longquan Street",
+     "chars": [
+      {
+       "c": "龍",
+       "py": "lóng",
+       "zy": "ㄌㄨㄥˊ",
+       "tone": 2,
+       "en": "dragon"
+      },
+      {
+       "c": "泉",
+       "py": "quán",
+       "zy": "ㄑㄩㄢˊ",
+       "tone": 2,
+       "en": "spring (water)"
+      },
+      {
+       "c": "街",
+       "py": "jiē",
+       "zy": "ㄐㄧㄝ",
+       "tone": 1,
+       "en": "street"
+      }
+     ]
+    },
+    {
+     "w": "76"
+    },
+    {
+     "w": "巷",
+     "py": "xiàng",
+     "zy": "ㄒㄧㄤˋ",
+     "en": "lane (a side street off a road)",
+     "chars": [
+      {
+       "c": "巷",
+       "py": "xiàng",
+       "zy": "ㄒㄧㄤˋ",
+       "tone": 4,
+       "en": "lane"
+      }
+     ]
+    },
+    {
+     "w": "3"
+    },
+    {
+     "w": "弄",
+     "py": "lòng",
+     "zy": "ㄌㄨㄥˋ",
+     "en": "alley (a smaller lane off a 巷)",
+     "chars": [
+      {
+       "c": "弄",
+       "py": "lòng",
+       "zy": "ㄌㄨㄥˋ",
+       "tone": 4,
+       "en": "alley (smaller than a lane)"
+      }
+     ]
+    },
+    {
+     "w": "8"
+    },
+    {
+     "w": "號",
+     "py": "hào",
+     "zy": "ㄏㄠˋ",
+     "en": "No. (house number)",
+     "chars": [
+      {
+       "c": "號",
+       "py": "hào",
+       "zy": "ㄏㄠˋ",
+       "tone": 4,
+       "en": "number; house no."
+      }
+     ]
+    },
+    {
+     "w": "2"
+    },
+    {
+     "w": "樓",
+     "py": "lóu",
+     "zy": "ㄌㄡˊ",
+     "en": "floor (3樓 = 3rd floor)",
+     "chars": [
+      {
+       "c": "樓",
+       "py": "lóu",
+       "zy": "ㄌㄡˊ",
+       "tone": 2,
+       "en": "floor; building"
+      }
+     ]
+    }
+   ],
+   "en": "2F, No. 8, Alley 3, Lane 76, Longquan St., Da'an Dist., Taipei City",
+   "street": "龍泉街",
+   "streetSegs": [
+    {
+     "w": "龍泉街",
+     "py": "lóngquánjiē",
+     "zy": "ㄌㄨㄥˊ ㄑㄩㄢˊ ㄐㄧㄝ",
+     "en": "Longquan Street",
+     "chars": [
+      {
+       "c": "龍",
+       "py": "lóng",
+       "zy": "ㄌㄨㄥˊ",
+       "tone": 2,
+       "en": "dragon"
+      },
+      {
+       "c": "泉",
+       "py": "quán",
+       "zy": "ㄑㄩㄢˊ",
+       "tone": 2,
+       "en": "spring (water)"
+      },
+      {
+       "c": "街",
+       "py": "jiē",
+       "zy": "ㄐㄧㄝ",
+       "tone": 1,
+       "en": "street"
+      }
+     ]
+    }
+   ],
+   "lane": 76,
+   "alley": 3,
+   "number": 8,
+   "floor": 2,
+   "floorSpoken": [
+    {
+     "w": "二樓",
+     "py": "èrlóu",
+     "zy": "ㄦˋ ㄌㄡˊ",
+     "en": "floor 2 (2F)",
+     "chars": [
+      {
+       "c": "二",
+       "py": "èr",
+       "zy": "ㄦˋ",
+       "tone": 4,
+       "en": "two"
+      },
+      {
+       "c": "樓",
+       "py": "lóu",
+       "zy": "ㄌㄡˊ",
+       "tone": 2,
+       "en": "floor; building"
+      }
+     ]
+    }
+   ],
+   "laneSign": [
+    {
+     "w": "龍泉街",
+     "py": "lóngquánjiē",
+     "zy": "ㄌㄨㄥˊ ㄑㄩㄢˊ ㄐㄧㄝ",
+     "en": "Longquan Street",
+     "chars": [
+      {
+       "c": "龍",
+       "py": "lóng",
+       "zy": "ㄌㄨㄥˊ",
+       "tone": 2,
+       "en": "dragon"
+      },
+      {
+       "c": "泉",
+       "py": "quán",
+       "zy": "ㄑㄩㄢˊ",
+       "tone": 2,
+       "en": "spring (water)"
+      },
+      {
+       "c": "街",
+       "py": "jiē",
+       "zy": "ㄐㄧㄝ",
+       "tone": 1,
+       "en": "street"
+      }
+     ]
+    },
+    {
+     "w": "76"
+    },
+    {
+     "w": "巷",
+     "py": "xiàng",
+     "zy": "ㄒㄧㄤˋ",
+     "en": "lane (a side street off a road)",
+     "chars": [
+      {
+       "c": "巷",
+       "py": "xiàng",
+       "zy": "ㄒㄧㄤˋ",
+       "tone": 4,
+       "en": "lane"
+      }
+     ]
+    }
+   ],
+   "alleySign": [
+    {
+     "w": "3"
+    },
+    {
+     "w": "弄",
+     "py": "lòng",
+     "zy": "ㄌㄨㄥˋ",
+     "en": "alley (a smaller lane off a 巷)",
+     "chars": [
+      {
+       "c": "弄",
+       "py": "lòng",
+       "zy": "ㄌㄨㄥˋ",
+       "tone": 4,
+       "en": "alley (smaller than a lane)"
+      }
+     ]
+    }
+   ],
+   "doorsInAlley": [
+    2,
+    4,
+    6,
+    8,
+    10,
+    12
+   ],
+   "customer": {
+    "surname": [
+     {
+      "w": "吳",
+      "py": "wú",
+      "zy": "ㄨˊ",
+      "en": "Wu (surname)",
+      "chars": [
+       {
+        "c": "吳",
+        "py": "wú",
+        "zy": "ㄨˊ",
+        "tone": 2,
+        "en": "Wu (surname)"
+       }
+      ]
+     }
+    ],
+    "title": "小姐",
+    "titleSegs": [
+     {
+      "w": "小姐",
+      "py": "xiǎojiě",
+      "zy": "ㄒㄧㄠˇ ㄐㄧㄝˇ",
+      "en": "Miss; Ms.",
+      "chars": [
+       {
+        "c": "小",
+        "py": "xiǎo",
+        "zy": "ㄒㄧㄠˇ",
+        "tone": 3,
+        "en": "small"
+       },
+       {
+        "c": "姐",
+        "py": "jiě",
+        "zy": "ㄐㄧㄝˇ",
+        "tone": 3,
+        "en": "older sister; Miss"
+       }
+      ]
+     }
+    ],
+    "name": [
+     {
+      "w": "吳",
+      "py": "wú",
+      "zy": "ㄨˊ",
+      "en": "Wu (surname)",
+      "chars": [
+       {
+        "c": "吳",
+        "py": "wú",
+        "zy": "ㄨˊ",
+        "tone": 2,
+        "en": "Wu (surname)"
+       }
+      ]
+     },
+     {
+      "w": "小姐",
+      "py": "xiǎojiě",
+      "zy": "ㄒㄧㄠˇ ㄐㄧㄝˇ",
+      "en": "Miss; Ms.",
+      "chars": [
+       {
+        "c": "小",
+        "py": "xiǎo",
+        "zy": "ㄒㄧㄠˇ",
+        "tone": 3,
+        "en": "small"
+       },
+       {
+        "c": "姐",
+        "py": "jiě",
+        "zy": "ㄐㄧㄝˇ",
+        "tone": 3,
+        "en": "older sister; Miss"
+       }
+      ]
+     }
+    ]
+   },
+   "mapNode": "lq-76",
+   "location": "alley:a07"
+  },
+  {
+   "id": "a08",
+   "segs": [
+    {
+     "w": "臺北市",
+     "py": "táiběishì",
+     "zy": "ㄊㄞˊ ㄅㄟˇ ㄕˋ",
+     "en": "Taipei City (臺 is the formal form of 台, used on address plates)",
+     "chars": [
+      {
+       "c": "臺",
+       "py": "tái",
+       "zy": "ㄊㄞˊ",
+       "tone": 2,
+       "en": "Tai (formal form of 台)"
+      },
+      {
+       "c": "北",
+       "py": "běi",
+       "zy": "ㄅㄟˇ",
+       "tone": 3,
+       "en": "north"
+      },
+      {
+       "c": "市",
+       "py": "shì",
+       "zy": "ㄕˋ",
+       "tone": 4,
+       "en": "city; market"
+      }
+     ]
+    },
+    {
+     "w": "大安區",
+     "py": "dà'ānqū",
+     "zy": "ㄉㄚˋ ㄢ ㄑㄩ",
+     "en": "Da'an District",
+     "chars": [
+      {
+       "c": "大",
+       "py": "dà",
+       "zy": "ㄉㄚˋ",
+       "tone": 4,
+       "en": "big"
+      },
+      {
+       "c": "安",
+       "py": "ān",
+       "zy": "ㄢ",
+       "tone": 1,
+       "en": "peace, safe"
+      },
+      {
+       "c": "區",
+       "py": "qū",
+       "zy": "ㄑㄩ",
+       "tone": 1,
+       "en": "district"
+      }
+     ]
+    },
+    {
+     "w": "泰順街",
+     "py": "tàishùnjiē",
+     "zy": "ㄊㄞˋ ㄕㄨㄣˋ ㄐㄧㄝ",
+     "en": "Taishun Street",
+     "chars": [
+      {
+       "c": "泰",
+       "py": "tài",
+       "zy": "ㄊㄞˋ",
+       "tone": 4,
+       "en": "peaceful; grand"
+      },
+      {
+       "c": "順",
+       "py": "shùn",
+       "zy": "ㄕㄨㄣˋ",
+       "tone": 4,
+       "en": "smooth"
+      },
+      {
+       "c": "街",
+       "py": "jiē",
+       "zy": "ㄐㄧㄝ",
+       "tone": 1,
+       "en": "street"
+      }
+     ]
+    },
+    {
+     "w": "16"
+    },
+    {
+     "w": "巷",
+     "py": "xiàng",
+     "zy": "ㄒㄧㄤˋ",
+     "en": "lane (a side street off a road)",
+     "chars": [
+      {
+       "c": "巷",
+       "py": "xiàng",
+       "zy": "ㄒㄧㄤˋ",
+       "tone": 4,
+       "en": "lane"
+      }
+     ]
+    },
+    {
+     "w": "21"
+    },
+    {
+     "w": "號",
+     "py": "hào",
+     "zy": "ㄏㄠˋ",
+     "en": "No. (house number)",
+     "chars": [
+      {
+       "c": "號",
+       "py": "hào",
+       "zy": "ㄏㄠˋ",
+       "tone": 4,
+       "en": "number; house no."
+      }
+     ]
+    },
+    {
+     "w": "6"
+    },
+    {
+     "w": "樓",
+     "py": "lóu",
+     "zy": "ㄌㄡˊ",
+     "en": "floor (3樓 = 3rd floor)",
+     "chars": [
+      {
+       "c": "樓",
+       "py": "lóu",
+       "zy": "ㄌㄡˊ",
+       "tone": 2,
+       "en": "floor; building"
+      }
+     ]
+    }
+   ],
+   "short": [
+    {
+     "w": "泰順街",
+     "py": "tàishùnjiē",
+     "zy": "ㄊㄞˋ ㄕㄨㄣˋ ㄐㄧㄝ",
+     "en": "Taishun Street",
+     "chars": [
+      {
+       "c": "泰",
+       "py": "tài",
+       "zy": "ㄊㄞˋ",
+       "tone": 4,
+       "en": "peaceful; grand"
+      },
+      {
+       "c": "順",
+       "py": "shùn",
+       "zy": "ㄕㄨㄣˋ",
+       "tone": 4,
+       "en": "smooth"
+      },
+      {
+       "c": "街",
+       "py": "jiē",
+       "zy": "ㄐㄧㄝ",
+       "tone": 1,
+       "en": "street"
+      }
+     ]
+    },
+    {
+     "w": "16"
+    },
+    {
+     "w": "巷",
+     "py": "xiàng",
+     "zy": "ㄒㄧㄤˋ",
+     "en": "lane (a side street off a road)",
+     "chars": [
+      {
+       "c": "巷",
+       "py": "xiàng",
+       "zy": "ㄒㄧㄤˋ",
+       "tone": 4,
+       "en": "lane"
+      }
+     ]
+    },
+    {
+     "w": "21"
+    },
+    {
+     "w": "號",
+     "py": "hào",
+     "zy": "ㄏㄠˋ",
+     "en": "No. (house number)",
+     "chars": [
+      {
+       "c": "號",
+       "py": "hào",
+       "zy": "ㄏㄠˋ",
+       "tone": 4,
+       "en": "number; house no."
+      }
+     ]
+    },
+    {
+     "w": "6"
+    },
+    {
+     "w": "樓",
+     "py": "lóu",
+     "zy": "ㄌㄡˊ",
+     "en": "floor (3樓 = 3rd floor)",
+     "chars": [
+      {
+       "c": "樓",
+       "py": "lóu",
+       "zy": "ㄌㄡˊ",
+       "tone": 2,
+       "en": "floor; building"
+      }
+     ]
+    }
+   ],
+   "en": "6F, No. 21, Lane 16, Taishun St., Da'an Dist., Taipei City",
+   "street": "泰順街",
+   "streetSegs": [
+    {
+     "w": "泰順街",
+     "py": "tàishùnjiē",
+     "zy": "ㄊㄞˋ ㄕㄨㄣˋ ㄐㄧㄝ",
+     "en": "Taishun Street",
+     "chars": [
+      {
+       "c": "泰",
+       "py": "tài",
+       "zy": "ㄊㄞˋ",
+       "tone": 4,
+       "en": "peaceful; grand"
+      },
+      {
+       "c": "順",
+       "py": "shùn",
+       "zy": "ㄕㄨㄣˋ",
+       "tone": 4,
+       "en": "smooth"
+      },
+      {
+       "c": "街",
+       "py": "jiē",
+       "zy": "ㄐㄧㄝ",
+       "tone": 1,
+       "en": "street"
+      }
+     ]
+    }
+   ],
+   "lane": 16,
+   "alley": null,
+   "number": 21,
+   "floor": 6,
+   "floorSpoken": [
+    {
+     "w": "六樓",
+     "py": "liùlóu",
+     "zy": "ㄌㄧㄡˋ ㄌㄡˊ",
+     "en": "floor 6 (6F)",
+     "chars": [
+      {
+       "c": "六",
+       "py": "liù",
+       "zy": "ㄌㄧㄡˋ",
+       "tone": 4,
+       "en": "six"
+      },
+      {
+       "c": "樓",
+       "py": "lóu",
+       "zy": "ㄌㄡˊ",
+       "tone": 2,
+       "en": "floor; building"
+      }
+     ]
+    }
+   ],
+   "laneSign": [
+    {
+     "w": "泰順街",
+     "py": "tàishùnjiē",
+     "zy": "ㄊㄞˋ ㄕㄨㄣˋ ㄐㄧㄝ",
+     "en": "Taishun Street",
+     "chars": [
+      {
+       "c": "泰",
+       "py": "tài",
+       "zy": "ㄊㄞˋ",
+       "tone": 4,
+       "en": "peaceful; grand"
+      },
+      {
+       "c": "順",
+       "py": "shùn",
+       "zy": "ㄕㄨㄣˋ",
+       "tone": 4,
+       "en": "smooth"
+      },
+      {
+       "c": "街",
+       "py": "jiē",
+       "zy": "ㄐㄧㄝ",
+       "tone": 1,
+       "en": "street"
+      }
+     ]
+    },
+    {
+     "w": "16"
+    },
+    {
+     "w": "巷",
+     "py": "xiàng",
+     "zy": "ㄒㄧㄤˋ",
+     "en": "lane (a side street off a road)",
+     "chars": [
+      {
+       "c": "巷",
+       "py": "xiàng",
+       "zy": "ㄒㄧㄤˋ",
+       "tone": 4,
+       "en": "lane"
+      }
+     ]
+    }
+   ],
+   "alleySign": null,
+   "doorsInAlley": [
+    15,
+    17,
+    19,
+    21,
+    23,
+    25,
+    27
+   ],
+   "customer": {
+    "surname": [
+     {
+      "w": "劉",
+      "py": "liú",
+      "zy": "ㄌㄧㄡˊ",
+      "en": "Liu (surname)",
+      "chars": [
+       {
+        "c": "劉",
+        "py": "liú",
+        "zy": "ㄌㄧㄡˊ",
+        "tone": 2,
+        "en": "Liu (surname)"
+       }
+      ]
+     }
+    ],
+    "title": "先生",
+    "titleSegs": [
+     {
+      "w": "先生",
+      "py": "xiānsheng",
+      "zy": "ㄒㄧㄢ ˙ㄕㄥ",
+      "en": "Mr.; sir",
+      "chars": [
+       {
+        "c": "先",
+        "py": "xiān",
+        "zy": "ㄒㄧㄢ",
+        "tone": 1,
+        "en": "first; before"
+       },
+       {
+        "c": "生",
+        "py": "sheng",
+        "zy": "˙ㄕㄥ",
+        "tone": 5,
+        "en": "born; life"
+       }
+      ]
+     }
+    ],
+    "name": [
+     {
+      "w": "劉",
+      "py": "liú",
+      "zy": "ㄌㄧㄡˊ",
+      "en": "Liu (surname)",
+      "chars": [
+       {
+        "c": "劉",
+        "py": "liú",
+        "zy": "ㄌㄧㄡˊ",
+        "tone": 2,
+        "en": "Liu (surname)"
+       }
+      ]
+     },
+     {
+      "w": "先生",
+      "py": "xiānsheng",
+      "zy": "ㄒㄧㄢ ˙ㄕㄥ",
+      "en": "Mr.; sir",
+      "chars": [
+       {
+        "c": "先",
+        "py": "xiān",
+        "zy": "ㄒㄧㄢ",
+        "tone": 1,
+        "en": "first; before"
+       },
+       {
+        "c": "生",
+        "py": "sheng",
+        "zy": "˙ㄕㄥ",
+        "tone": 5,
+        "en": "born; life"
+       }
+      ]
+     }
+    ]
+   },
+   "mapNode": "ts-16",
+   "location": "alley:a08"
+  },
+  {
+   "id": "a09",
+   "segs": [
+    {
+     "w": "臺北市",
+     "py": "táiběishì",
+     "zy": "ㄊㄞˊ ㄅㄟˇ ㄕˋ",
+     "en": "Taipei City (臺 is the formal form of 台, used on address plates)",
+     "chars": [
+      {
+       "c": "臺",
+       "py": "tái",
+       "zy": "ㄊㄞˊ",
+       "tone": 2,
+       "en": "Tai (formal form of 台)"
+      },
+      {
+       "c": "北",
+       "py": "běi",
+       "zy": "ㄅㄟˇ",
+       "tone": 3,
+       "en": "north"
+      },
+      {
+       "c": "市",
+       "py": "shì",
+       "zy": "ㄕˋ",
+       "tone": 4,
+       "en": "city; market"
+      }
+     ]
+    },
+    {
+     "w": "大安區",
+     "py": "dà'ānqū",
+     "zy": "ㄉㄚˋ ㄢ ㄑㄩ",
+     "en": "Da'an District",
+     "chars": [
+      {
+       "c": "大",
+       "py": "dà",
+       "zy": "ㄉㄚˋ",
+       "tone": 4,
+       "en": "big"
+      },
+      {
+       "c": "安",
+       "py": "ān",
+       "zy": "ㄢ",
+       "tone": 1,
+       "en": "peace, safe"
+      },
+      {
+       "c": "區",
+       "py": "qū",
+       "zy": "ㄑㄩ",
+       "tone": 1,
+       "en": "district"
+      }
+     ]
+    },
+    {
+     "w": "泰順街",
+     "py": "tàishùnjiē",
+     "zy": "ㄊㄞˋ ㄕㄨㄣˋ ㄐㄧㄝ",
+     "en": "Taishun Street",
+     "chars": [
+      {
+       "c": "泰",
+       "py": "tài",
+       "zy": "ㄊㄞˋ",
+       "tone": 4,
+       "en": "peaceful; grand"
+      },
+      {
+       "c": "順",
+       "py": "shùn",
+       "zy": "ㄕㄨㄣˋ",
+       "tone": 4,
+       "en": "smooth"
+      },
+      {
+       "c": "街",
+       "py": "jiē",
+       "zy": "ㄐㄧㄝ",
+       "tone": 1,
+       "en": "street"
+      }
+     ]
+    },
+    {
+     "w": "26"
+    },
+    {
+     "w": "巷",
+     "py": "xiàng",
+     "zy": "ㄒㄧㄤˋ",
+     "en": "lane (a side street off a road)",
+     "chars": [
+      {
+       "c": "巷",
+       "py": "xiàng",
+       "zy": "ㄒㄧㄤˋ",
+       "tone": 4,
+       "en": "lane"
+      }
+     ]
+    },
+    {
+     "w": "4"
+    },
+    {
+     "w": "號",
+     "py": "hào",
+     "zy": "ㄏㄠˋ",
+     "en": "No. (house number)",
+     "chars": [
+      {
+       "c": "號",
+       "py": "hào",
+       "zy": "ㄏㄠˋ",
+       "tone": 4,
+       "en": "number; house no."
+      }
+     ]
+    },
+    {
+     "w": "3"
+    },
+    {
+     "w": "樓",
+     "py": "lóu",
+     "zy": "ㄌㄡˊ",
+     "en": "floor (3樓 = 3rd floor)",
+     "chars": [
+      {
+       "c": "樓",
+       "py": "lóu",
+       "zy": "ㄌㄡˊ",
+       "tone": 2,
+       "en": "floor; building"
+      }
+     ]
+    }
+   ],
+   "short": [
+    {
+     "w": "泰順街",
+     "py": "tàishùnjiē",
+     "zy": "ㄊㄞˋ ㄕㄨㄣˋ ㄐㄧㄝ",
+     "en": "Taishun Street",
+     "chars": [
+      {
+       "c": "泰",
+       "py": "tài",
+       "zy": "ㄊㄞˋ",
+       "tone": 4,
+       "en": "peaceful; grand"
+      },
+      {
+       "c": "順",
+       "py": "shùn",
+       "zy": "ㄕㄨㄣˋ",
+       "tone": 4,
+       "en": "smooth"
+      },
+      {
+       "c": "街",
+       "py": "jiē",
+       "zy": "ㄐㄧㄝ",
+       "tone": 1,
+       "en": "street"
+      }
+     ]
+    },
+    {
+     "w": "26"
+    },
+    {
+     "w": "巷",
+     "py": "xiàng",
+     "zy": "ㄒㄧㄤˋ",
+     "en": "lane (a side street off a road)",
+     "chars": [
+      {
+       "c": "巷",
+       "py": "xiàng",
+       "zy": "ㄒㄧㄤˋ",
+       "tone": 4,
+       "en": "lane"
+      }
+     ]
+    },
+    {
+     "w": "4"
+    },
+    {
+     "w": "號",
+     "py": "hào",
+     "zy": "ㄏㄠˋ",
+     "en": "No. (house number)",
+     "chars": [
+      {
+       "c": "號",
+       "py": "hào",
+       "zy": "ㄏㄠˋ",
+       "tone": 4,
+       "en": "number; house no."
+      }
+     ]
+    },
+    {
+     "w": "3"
+    },
+    {
+     "w": "樓",
+     "py": "lóu",
+     "zy": "ㄌㄡˊ",
+     "en": "floor (3樓 = 3rd floor)",
+     "chars": [
+      {
+       "c": "樓",
+       "py": "lóu",
+       "zy": "ㄌㄡˊ",
+       "tone": 2,
+       "en": "floor; building"
+      }
+     ]
+    }
+   ],
+   "en": "3F, No. 4, Lane 26, Taishun St., Da'an Dist., Taipei City",
+   "street": "泰順街",
+   "streetSegs": [
+    {
+     "w": "泰順街",
+     "py": "tàishùnjiē",
+     "zy": "ㄊㄞˋ ㄕㄨㄣˋ ㄐㄧㄝ",
+     "en": "Taishun Street",
+     "chars": [
+      {
+       "c": "泰",
+       "py": "tài",
+       "zy": "ㄊㄞˋ",
+       "tone": 4,
+       "en": "peaceful; grand"
+      },
+      {
+       "c": "順",
+       "py": "shùn",
+       "zy": "ㄕㄨㄣˋ",
+       "tone": 4,
+       "en": "smooth"
+      },
+      {
+       "c": "街",
+       "py": "jiē",
+       "zy": "ㄐㄧㄝ",
+       "tone": 1,
+       "en": "street"
+      }
+     ]
+    }
+   ],
+   "lane": 26,
+   "alley": null,
+   "number": 4,
+   "floor": 3,
+   "floorSpoken": [
+    {
+     "w": "三樓",
+     "py": "sānlóu",
+     "zy": "ㄙㄢ ㄌㄡˊ",
+     "en": "floor 3 (3F)",
+     "chars": [
+      {
+       "c": "三",
+       "py": "sān",
+       "zy": "ㄙㄢ",
+       "tone": 1,
+       "en": "three"
+      },
+      {
+       "c": "樓",
+       "py": "lóu",
+       "zy": "ㄌㄡˊ",
+       "tone": 2,
+       "en": "floor; building"
+      }
+     ]
+    }
+   ],
+   "laneSign": [
+    {
+     "w": "泰順街",
+     "py": "tàishùnjiē",
+     "zy": "ㄊㄞˋ ㄕㄨㄣˋ ㄐㄧㄝ",
+     "en": "Taishun Street",
+     "chars": [
+      {
+       "c": "泰",
+       "py": "tài",
+       "zy": "ㄊㄞˋ",
+       "tone": 4,
+       "en": "peaceful; grand"
+      },
+      {
+       "c": "順",
+       "py": "shùn",
+       "zy": "ㄕㄨㄣˋ",
+       "tone": 4,
+       "en": "smooth"
+      },
+      {
+       "c": "街",
+       "py": "jiē",
+       "zy": "ㄐㄧㄝ",
+       "tone": 1,
+       "en": "street"
+      }
+     ]
+    },
+    {
+     "w": "26"
+    },
+    {
+     "w": "巷",
+     "py": "xiàng",
+     "zy": "ㄒㄧㄤˋ",
+     "en": "lane (a side street off a road)",
+     "chars": [
+      {
+       "c": "巷",
+       "py": "xiàng",
+       "zy": "ㄒㄧㄤˋ",
+       "tone": 4,
+       "en": "lane"
+      }
+     ]
+    }
+   ],
+   "alleySign": null,
+   "doorsInAlley": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "customer": {
+    "surname": [
+     {
+      "w": "蔡",
+      "py": "cài",
+      "zy": "ㄘㄞˋ",
+      "en": "Cai (surname)",
+      "chars": [
+       {
+        "c": "蔡",
+        "py": "cài",
+        "zy": "ㄘㄞˋ",
+        "tone": 4,
+        "en": "Cai (surname)"
+       }
+      ]
+     }
+    ],
+    "title": "小姐",
+    "titleSegs": [
+     {
+      "w": "小姐",
+      "py": "xiǎojiě",
+      "zy": "ㄒㄧㄠˇ ㄐㄧㄝˇ",
+      "en": "Miss; Ms.",
+      "chars": [
+       {
+        "c": "小",
+        "py": "xiǎo",
+        "zy": "ㄒㄧㄠˇ",
+        "tone": 3,
+        "en": "small"
+       },
+       {
+        "c": "姐",
+        "py": "jiě",
+        "zy": "ㄐㄧㄝˇ",
+        "tone": 3,
+        "en": "older sister; Miss"
+       }
+      ]
+     }
+    ],
+    "name": [
+     {
+      "w": "蔡",
+      "py": "cài",
+      "zy": "ㄘㄞˋ",
+      "en": "Cai (surname)",
+      "chars": [
+       {
+        "c": "蔡",
+        "py": "cài",
+        "zy": "ㄘㄞˋ",
+        "tone": 4,
+        "en": "Cai (surname)"
+       }
+      ]
+     },
+     {
+      "w": "小姐",
+      "py": "xiǎojiě",
+      "zy": "ㄒㄧㄠˇ ㄐㄧㄝˇ",
+      "en": "Miss; Ms.",
+      "chars": [
+       {
+        "c": "小",
+        "py": "xiǎo",
+        "zy": "ㄒㄧㄠˇ",
+        "tone": 3,
+        "en": "small"
+       },
+       {
+        "c": "姐",
+        "py": "jiě",
+        "zy": "ㄐㄧㄝˇ",
+        "tone": 3,
+        "en": "older sister; Miss"
+       }
+      ]
+     }
+    ]
+   },
+   "mapNode": "ts-26",
+   "location": "alley:a09"
+  },
+  {
+   "id": "a10",
+   "segs": [
+    {
+     "w": "臺北市",
+     "py": "táiběishì",
+     "zy": "ㄊㄞˊ ㄅㄟˇ ㄕˋ",
+     "en": "Taipei City (臺 is the formal form of 台, used on address plates)",
+     "chars": [
+      {
+       "c": "臺",
+       "py": "tái",
+       "zy": "ㄊㄞˊ",
+       "tone": 2,
+       "en": "Tai (formal form of 台)"
+      },
+      {
+       "c": "北",
+       "py": "běi",
+       "zy": "ㄅㄟˇ",
+       "tone": 3,
+       "en": "north"
+      },
+      {
+       "c": "市",
+       "py": "shì",
+       "zy": "ㄕˋ",
+       "tone": 4,
+       "en": "city; market"
+      }
+     ]
+    },
+    {
+     "w": "大安區",
+     "py": "dà'ānqū",
+     "zy": "ㄉㄚˋ ㄢ ㄑㄩ",
+     "en": "Da'an District",
+     "chars": [
+      {
+       "c": "大",
+       "py": "dà",
+       "zy": "ㄉㄚˋ",
+       "tone": 4,
+       "en": "big"
+      },
+      {
+       "c": "安",
+       "py": "ān",
+       "zy": "ㄢ",
+       "tone": 1,
+       "en": "peace, safe"
+      },
+      {
+       "c": "區",
+       "py": "qū",
+       "zy": "ㄑㄩ",
+       "tone": 1,
+       "en": "district"
+      }
+     ]
+    },
+    {
+     "w": "泰順街",
+     "py": "tàishùnjiē",
+     "zy": "ㄊㄞˋ ㄕㄨㄣˋ ㄐㄧㄝ",
+     "en": "Taishun Street",
+     "chars": [
+      {
+       "c": "泰",
+       "py": "tài",
+       "zy": "ㄊㄞˋ",
+       "tone": 4,
+       "en": "peaceful; grand"
+      },
+      {
+       "c": "順",
+       "py": "shùn",
+       "zy": "ㄕㄨㄣˋ",
+       "tone": 4,
+       "en": "smooth"
+      },
+      {
+       "c": "街",
+       "py": "jiē",
+       "zy": "ㄐㄧㄝ",
+       "tone": 1,
+       "en": "street"
+      }
+     ]
+    },
+    {
+     "w": "44"
+    },
+    {
+     "w": "巷",
+     "py": "xiàng",
+     "zy": "ㄒㄧㄤˋ",
+     "en": "lane (a side street off a road)",
+     "chars": [
+      {
+       "c": "巷",
+       "py": "xiàng",
+       "zy": "ㄒㄧㄤˋ",
+       "tone": 4,
+       "en": "lane"
+      }
+     ]
+    },
+    {
+     "w": "5"
+    },
+    {
+     "w": "弄",
+     "py": "lòng",
+     "zy": "ㄌㄨㄥˋ",
+     "en": "alley (a smaller lane off a 巷)",
+     "chars": [
+      {
+       "c": "弄",
+       "py": "lòng",
+       "zy": "ㄌㄨㄥˋ",
+       "tone": 4,
+       "en": "alley (smaller than a lane)"
+      }
+     ]
+    },
+    {
+     "w": "2"
+    },
+    {
+     "w": "號",
+     "py": "hào",
+     "zy": "ㄏㄠˋ",
+     "en": "No. (house number)",
+     "chars": [
+      {
+       "c": "號",
+       "py": "hào",
+       "zy": "ㄏㄠˋ",
+       "tone": 4,
+       "en": "number; house no."
+      }
+     ]
+    },
+    {
+     "w": "4"
+    },
+    {
+     "w": "樓",
+     "py": "lóu",
+     "zy": "ㄌㄡˊ",
+     "en": "floor (3樓 = 3rd floor)",
+     "chars": [
+      {
+       "c": "樓",
+       "py": "lóu",
+       "zy": "ㄌㄡˊ",
+       "tone": 2,
+       "en": "floor; building"
+      }
+     ]
+    }
+   ],
+   "short": [
+    {
+     "w": "泰順街",
+     "py": "tàishùnjiē",
+     "zy": "ㄊㄞˋ ㄕㄨㄣˋ ㄐㄧㄝ",
+     "en": "Taishun Street",
+     "chars": [
+      {
+       "c": "泰",
+       "py": "tài",
+       "zy": "ㄊㄞˋ",
+       "tone": 4,
+       "en": "peaceful; grand"
+      },
+      {
+       "c": "順",
+       "py": "shùn",
+       "zy": "ㄕㄨㄣˋ",
+       "tone": 4,
+       "en": "smooth"
+      },
+      {
+       "c": "街",
+       "py": "jiē",
+       "zy": "ㄐㄧㄝ",
+       "tone": 1,
+       "en": "street"
+      }
+     ]
+    },
+    {
+     "w": "44"
+    },
+    {
+     "w": "巷",
+     "py": "xiàng",
+     "zy": "ㄒㄧㄤˋ",
+     "en": "lane (a side street off a road)",
+     "chars": [
+      {
+       "c": "巷",
+       "py": "xiàng",
+       "zy": "ㄒㄧㄤˋ",
+       "tone": 4,
+       "en": "lane"
+      }
+     ]
+    },
+    {
+     "w": "5"
+    },
+    {
+     "w": "弄",
+     "py": "lòng",
+     "zy": "ㄌㄨㄥˋ",
+     "en": "alley (a smaller lane off a 巷)",
+     "chars": [
+      {
+       "c": "弄",
+       "py": "lòng",
+       "zy": "ㄌㄨㄥˋ",
+       "tone": 4,
+       "en": "alley (smaller than a lane)"
+      }
+     ]
+    },
+    {
+     "w": "2"
+    },
+    {
+     "w": "號",
+     "py": "hào",
+     "zy": "ㄏㄠˋ",
+     "en": "No. (house number)",
+     "chars": [
+      {
+       "c": "號",
+       "py": "hào",
+       "zy": "ㄏㄠˋ",
+       "tone": 4,
+       "en": "number; house no."
+      }
+     ]
+    },
+    {
+     "w": "4"
+    },
+    {
+     "w": "樓",
+     "py": "lóu",
+     "zy": "ㄌㄡˊ",
+     "en": "floor (3樓 = 3rd floor)",
+     "chars": [
+      {
+       "c": "樓",
+       "py": "lóu",
+       "zy": "ㄌㄡˊ",
+       "tone": 2,
+       "en": "floor; building"
+      }
+     ]
+    }
+   ],
+   "en": "4F, No. 2, Alley 5, Lane 44, Taishun St., Da'an Dist., Taipei City",
+   "street": "泰順街",
+   "streetSegs": [
+    {
+     "w": "泰順街",
+     "py": "tàishùnjiē",
+     "zy": "ㄊㄞˋ ㄕㄨㄣˋ ㄐㄧㄝ",
+     "en": "Taishun Street",
+     "chars": [
+      {
+       "c": "泰",
+       "py": "tài",
+       "zy": "ㄊㄞˋ",
+       "tone": 4,
+       "en": "peaceful; grand"
+      },
+      {
+       "c": "順",
+       "py": "shùn",
+       "zy": "ㄕㄨㄣˋ",
+       "tone": 4,
+       "en": "smooth"
+      },
+      {
+       "c": "街",
+       "py": "jiē",
+       "zy": "ㄐㄧㄝ",
+       "tone": 1,
+       "en": "street"
+      }
+     ]
+    }
+   ],
+   "lane": 44,
+   "alley": 5,
+   "number": 2,
+   "floor": 4,
+   "floorSpoken": [
+    {
+     "w": "四樓",
+     "py": "sìlóu",
+     "zy": "ㄙˋ ㄌㄡˊ",
+     "en": "floor 4 (4F)",
+     "chars": [
+      {
+       "c": "四",
+       "py": "sì",
+       "zy": "ㄙˋ",
+       "tone": 4,
+       "en": "four"
+      },
+      {
+       "c": "樓",
+       "py": "lóu",
+       "zy": "ㄌㄡˊ",
+       "tone": 2,
+       "en": "floor; building"
+      }
+     ]
+    }
+   ],
+   "laneSign": [
+    {
+     "w": "泰順街",
+     "py": "tàishùnjiē",
+     "zy": "ㄊㄞˋ ㄕㄨㄣˋ ㄐㄧㄝ",
+     "en": "Taishun Street",
+     "chars": [
+      {
+       "c": "泰",
+       "py": "tài",
+       "zy": "ㄊㄞˋ",
+       "tone": 4,
+       "en": "peaceful; grand"
+      },
+      {
+       "c": "順",
+       "py": "shùn",
+       "zy": "ㄕㄨㄣˋ",
+       "tone": 4,
+       "en": "smooth"
+      },
+      {
+       "c": "街",
+       "py": "jiē",
+       "zy": "ㄐㄧㄝ",
+       "tone": 1,
+       "en": "street"
+      }
+     ]
+    },
+    {
+     "w": "44"
+    },
+    {
+     "w": "巷",
+     "py": "xiàng",
+     "zy": "ㄒㄧㄤˋ",
+     "en": "lane (a side street off a road)",
+     "chars": [
+      {
+       "c": "巷",
+       "py": "xiàng",
+       "zy": "ㄒㄧㄤˋ",
+       "tone": 4,
+       "en": "lane"
+      }
+     ]
+    }
+   ],
+   "alleySign": [
+    {
+     "w": "5"
+    },
+    {
+     "w": "弄",
+     "py": "lòng",
+     "zy": "ㄌㄨㄥˋ",
+     "en": "alley (a smaller lane off a 巷)",
+     "chars": [
+      {
+       "c": "弄",
+       "py": "lòng",
+       "zy": "ㄌㄨㄥˋ",
+       "tone": 4,
+       "en": "alley (smaller than a lane)"
+      }
+     ]
+    }
+   ],
+   "doorsInAlley": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "customer": {
+    "surname": [
+     {
+      "w": "楊",
+      "py": "yáng",
+      "zy": "ㄧㄤˊ",
+      "en": "Yang (surname)",
+      "chars": [
+       {
+        "c": "楊",
+        "py": "yáng",
+        "zy": "ㄧㄤˊ",
+        "tone": 2,
+        "en": "Yang (surname); poplar"
+       }
+      ]
+     }
+    ],
+    "title": "先生",
+    "titleSegs": [
+     {
+      "w": "先生",
+      "py": "xiānsheng",
+      "zy": "ㄒㄧㄢ ˙ㄕㄥ",
+      "en": "Mr.; sir",
+      "chars": [
+       {
+        "c": "先",
+        "py": "xiān",
+        "zy": "ㄒㄧㄢ",
+        "tone": 1,
+        "en": "first; before"
+       },
+       {
+        "c": "生",
+        "py": "sheng",
+        "zy": "˙ㄕㄥ",
+        "tone": 5,
+        "en": "born; life"
+       }
+      ]
+     }
+    ],
+    "name": [
+     {
+      "w": "楊",
+      "py": "yáng",
+      "zy": "ㄧㄤˊ",
+      "en": "Yang (surname)",
+      "chars": [
+       {
+        "c": "楊",
+        "py": "yáng",
+        "zy": "ㄧㄤˊ",
+        "tone": 2,
+        "en": "Yang (surname); poplar"
+       }
+      ]
+     },
+     {
+      "w": "先生",
+      "py": "xiānsheng",
+      "zy": "ㄒㄧㄢ ˙ㄕㄥ",
+      "en": "Mr.; sir",
+      "chars": [
+       {
+        "c": "先",
+        "py": "xiān",
+        "zy": "ㄒㄧㄢ",
+        "tone": 1,
+        "en": "first; before"
+       },
+       {
+        "c": "生",
+        "py": "sheng",
+        "zy": "˙ㄕㄥ",
+        "tone": 5,
+        "en": "born; life"
+       }
+      ]
+     }
+    ]
+   },
+   "mapNode": "ts-44",
+   "location": "alley:a10"
+  },
+  {
+   "id": "a11",
+   "segs": [
+    {
+     "w": "臺北市",
+     "py": "táiběishì",
+     "zy": "ㄊㄞˊ ㄅㄟˇ ㄕˋ",
+     "en": "Taipei City (臺 is the formal form of 台, used on address plates)",
+     "chars": [
+      {
+       "c": "臺",
+       "py": "tái",
+       "zy": "ㄊㄞˊ",
+       "tone": 2,
+       "en": "Tai (formal form of 台)"
+      },
+      {
+       "c": "北",
+       "py": "běi",
+       "zy": "ㄅㄟˇ",
+       "tone": 3,
+       "en": "north"
+      },
+      {
+       "c": "市",
+       "py": "shì",
+       "zy": "ㄕˋ",
+       "tone": 4,
+       "en": "city; market"
+      }
+     ]
+    },
+    {
+     "w": "大安區",
+     "py": "dà'ānqū",
+     "zy": "ㄉㄚˋ ㄢ ㄑㄩ",
+     "en": "Da'an District",
+     "chars": [
+      {
+       "c": "大",
+       "py": "dà",
+       "zy": "ㄉㄚˋ",
+       "tone": 4,
+       "en": "big"
+      },
+      {
+       "c": "安",
+       "py": "ān",
+       "zy": "ㄢ",
+       "tone": 1,
+       "en": "peace, safe"
+      },
+      {
+       "c": "區",
+       "py": "qū",
+       "zy": "ㄑㄩ",
+       "tone": 1,
+       "en": "district"
+      }
+     ]
+    },
+    {
+     "w": "浦城街",
+     "py": "pǔchéngjiē",
+     "zy": "ㄆㄨˇ ㄔㄥˊ ㄐㄧㄝ",
+     "en": "Pucheng Street",
+     "chars": [
+      {
+       "c": "浦",
+       "py": "pǔ",
+       "zy": "ㄆㄨˇ",
+       "tone": 3,
+       "en": "riverbank"
+      },
+      {
+       "c": "城",
+       "py": "chéng",
+       "zy": "ㄔㄥˊ",
+       "tone": 2,
+       "en": "city; city wall"
+      },
+      {
+       "c": "街",
+       "py": "jiē",
+       "zy": "ㄐㄧㄝ",
+       "tone": 1,
+       "en": "street"
+      }
+     ]
+    },
+    {
+     "w": "13"
+    },
+    {
+     "w": "巷",
+     "py": "xiàng",
+     "zy": "ㄒㄧㄤˋ",
+     "en": "lane (a side street off a road)",
+     "chars": [
+      {
+       "c": "巷",
+       "py": "xiàng",
+       "zy": "ㄒㄧㄤˋ",
+       "tone": 4,
+       "en": "lane"
+      }
+     ]
+    },
+    {
+     "w": "17"
+    },
+    {
+     "w": "號",
+     "py": "hào",
+     "zy": "ㄏㄠˋ",
+     "en": "No. (house number)",
+     "chars": [
+      {
+       "c": "號",
+       "py": "hào",
+       "zy": "ㄏㄠˋ",
+       "tone": 4,
+       "en": "number; house no."
+      }
+     ]
+    },
+    {
+     "w": "2"
+    },
+    {
+     "w": "樓",
+     "py": "lóu",
+     "zy": "ㄌㄡˊ",
+     "en": "floor (3樓 = 3rd floor)",
+     "chars": [
+      {
+       "c": "樓",
+       "py": "lóu",
+       "zy": "ㄌㄡˊ",
+       "tone": 2,
+       "en": "floor; building"
+      }
+     ]
+    }
+   ],
+   "short": [
+    {
+     "w": "浦城街",
+     "py": "pǔchéngjiē",
+     "zy": "ㄆㄨˇ ㄔㄥˊ ㄐㄧㄝ",
+     "en": "Pucheng Street",
+     "chars": [
+      {
+       "c": "浦",
+       "py": "pǔ",
+       "zy": "ㄆㄨˇ",
+       "tone": 3,
+       "en": "riverbank"
+      },
+      {
+       "c": "城",
+       "py": "chéng",
+       "zy": "ㄔㄥˊ",
+       "tone": 2,
+       "en": "city; city wall"
+      },
+      {
+       "c": "街",
+       "py": "jiē",
+       "zy": "ㄐㄧㄝ",
+       "tone": 1,
+       "en": "street"
+      }
+     ]
+    },
+    {
+     "w": "13"
+    },
+    {
+     "w": "巷",
+     "py": "xiàng",
+     "zy": "ㄒㄧㄤˋ",
+     "en": "lane (a side street off a road)",
+     "chars": [
+      {
+       "c": "巷",
+       "py": "xiàng",
+       "zy": "ㄒㄧㄤˋ",
+       "tone": 4,
+       "en": "lane"
+      }
+     ]
+    },
+    {
+     "w": "17"
+    },
+    {
+     "w": "號",
+     "py": "hào",
+     "zy": "ㄏㄠˋ",
+     "en": "No. (house number)",
+     "chars": [
+      {
+       "c": "號",
+       "py": "hào",
+       "zy": "ㄏㄠˋ",
+       "tone": 4,
+       "en": "number; house no."
+      }
+     ]
+    },
+    {
+     "w": "2"
+    },
+    {
+     "w": "樓",
+     "py": "lóu",
+     "zy": "ㄌㄡˊ",
+     "en": "floor (3樓 = 3rd floor)",
+     "chars": [
+      {
+       "c": "樓",
+       "py": "lóu",
+       "zy": "ㄌㄡˊ",
+       "tone": 2,
+       "en": "floor; building"
+      }
+     ]
+    }
+   ],
+   "en": "2F, No. 17, Lane 13, Pucheng St., Da'an Dist., Taipei City",
+   "street": "浦城街",
+   "streetSegs": [
+    {
+     "w": "浦城街",
+     "py": "pǔchéngjiē",
+     "zy": "ㄆㄨˇ ㄔㄥˊ ㄐㄧㄝ",
+     "en": "Pucheng Street",
+     "chars": [
+      {
+       "c": "浦",
+       "py": "pǔ",
+       "zy": "ㄆㄨˇ",
+       "tone": 3,
+       "en": "riverbank"
+      },
+      {
+       "c": "城",
+       "py": "chéng",
+       "zy": "ㄔㄥˊ",
+       "tone": 2,
+       "en": "city; city wall"
+      },
+      {
+       "c": "街",
+       "py": "jiē",
+       "zy": "ㄐㄧㄝ",
+       "tone": 1,
+       "en": "street"
+      }
+     ]
+    }
+   ],
+   "lane": 13,
+   "alley": null,
+   "number": 17,
+   "floor": 2,
+   "floorSpoken": [
+    {
+     "w": "二樓",
+     "py": "èrlóu",
+     "zy": "ㄦˋ ㄌㄡˊ",
+     "en": "floor 2 (2F)",
+     "chars": [
+      {
+       "c": "二",
+       "py": "èr",
+       "zy": "ㄦˋ",
+       "tone": 4,
+       "en": "two"
+      },
+      {
+       "c": "樓",
+       "py": "lóu",
+       "zy": "ㄌㄡˊ",
+       "tone": 2,
+       "en": "floor; building"
+      }
+     ]
+    }
+   ],
+   "laneSign": [
+    {
+     "w": "浦城街",
+     "py": "pǔchéngjiē",
+     "zy": "ㄆㄨˇ ㄔㄥˊ ㄐㄧㄝ",
+     "en": "Pucheng Street",
+     "chars": [
+      {
+       "c": "浦",
+       "py": "pǔ",
+       "zy": "ㄆㄨˇ",
+       "tone": 3,
+       "en": "riverbank"
+      },
+      {
+       "c": "城",
+       "py": "chéng",
+       "zy": "ㄔㄥˊ",
+       "tone": 2,
+       "en": "city; city wall"
+      },
+      {
+       "c": "街",
+       "py": "jiē",
+       "zy": "ㄐㄧㄝ",
+       "tone": 1,
+       "en": "street"
+      }
+     ]
+    },
+    {
+     "w": "13"
+    },
+    {
+     "w": "巷",
+     "py": "xiàng",
+     "zy": "ㄒㄧㄤˋ",
+     "en": "lane (a side street off a road)",
+     "chars": [
+      {
+       "c": "巷",
+       "py": "xiàng",
+       "zy": "ㄒㄧㄤˋ",
+       "tone": 4,
+       "en": "lane"
+      }
+     ]
+    }
+   ],
+   "alleySign": null,
+   "doorsInAlley": [
+    11,
+    13,
+    15,
+    17,
+    19,
+    21,
+    23
+   ],
+   "customer": {
+    "surname": [
+     {
+      "w": "許",
+      "py": "xǔ",
+      "zy": "ㄒㄩˇ",
+      "en": "Xu (surname)",
+      "chars": [
+       {
+        "c": "許",
+        "py": "xǔ",
+        "zy": "ㄒㄩˇ",
+        "tone": 3,
+        "en": "Xu (surname); allow"
+       }
+      ]
+     }
+    ],
+    "title": "小姐",
+    "titleSegs": [
+     {
+      "w": "小姐",
+      "py": "xiǎojiě",
+      "zy": "ㄒㄧㄠˇ ㄐㄧㄝˇ",
+      "en": "Miss; Ms.",
+      "chars": [
+       {
+        "c": "小",
+        "py": "xiǎo",
+        "zy": "ㄒㄧㄠˇ",
+        "tone": 3,
+        "en": "small"
+       },
+       {
+        "c": "姐",
+        "py": "jiě",
+        "zy": "ㄐㄧㄝˇ",
+        "tone": 3,
+        "en": "older sister; Miss"
+       }
+      ]
+     }
+    ],
+    "name": [
+     {
+      "w": "許",
+      "py": "xǔ",
+      "zy": "ㄒㄩˇ",
+      "en": "Xu (surname)",
+      "chars": [
+       {
+        "c": "許",
+        "py": "xǔ",
+        "zy": "ㄒㄩˇ",
+        "tone": 3,
+        "en": "Xu (surname); allow"
+       }
+      ]
+     },
+     {
+      "w": "小姐",
+      "py": "xiǎojiě",
+      "zy": "ㄒㄧㄠˇ ㄐㄧㄝˇ",
+      "en": "Miss; Ms.",
+      "chars": [
+       {
+        "c": "小",
+        "py": "xiǎo",
+        "zy": "ㄒㄧㄠˇ",
+        "tone": 3,
+        "en": "small"
+       },
+       {
+        "c": "姐",
+        "py": "jiě",
+        "zy": "ㄐㄧㄝˇ",
+        "tone": 3,
+        "en": "older sister; Miss"
+       }
+      ]
+     }
+    ]
+   },
+   "mapNode": "pc-13",
+   "location": "alley:a11"
+  },
+  {
+   "id": "a12",
+   "segs": [
+    {
+     "w": "臺北市",
+     "py": "táiběishì",
+     "zy": "ㄊㄞˊ ㄅㄟˇ ㄕˋ",
+     "en": "Taipei City (臺 is the formal form of 台, used on address plates)",
+     "chars": [
+      {
+       "c": "臺",
+       "py": "tái",
+       "zy": "ㄊㄞˊ",
+       "tone": 2,
+       "en": "Tai (formal form of 台)"
+      },
+      {
+       "c": "北",
+       "py": "běi",
+       "zy": "ㄅㄟˇ",
+       "tone": 3,
+       "en": "north"
+      },
+      {
+       "c": "市",
+       "py": "shì",
+       "zy": "ㄕˋ",
+       "tone": 4,
+       "en": "city; market"
+      }
+     ]
+    },
+    {
+     "w": "大安區",
+     "py": "dà'ānqū",
+     "zy": "ㄉㄚˋ ㄢ ㄑㄩ",
+     "en": "Da'an District",
+     "chars": [
+      {
+       "c": "大",
+       "py": "dà",
+       "zy": "ㄉㄚˋ",
+       "tone": 4,
+       "en": "big"
+      },
+      {
+       "c": "安",
+       "py": "ān",
+       "zy": "ㄢ",
+       "tone": 1,
+       "en": "peace, safe"
+      },
+      {
+       "c": "區",
+       "py": "qū",
+       "zy": "ㄑㄩ",
+       "tone": 1,
+       "en": "district"
+      }
+     ]
+    },
+    {
+     "w": "浦城街",
+     "py": "pǔchéngjiē",
+     "zy": "ㄆㄨˇ ㄔㄥˊ ㄐㄧㄝ",
+     "en": "Pucheng Street",
+     "chars": [
+      {
+       "c": "浦",
+       "py": "pǔ",
+       "zy": "ㄆㄨˇ",
+       "tone": 3,
+       "en": "riverbank"
+      },
+      {
+       "c": "城",
+       "py": "chéng",
+       "zy": "ㄔㄥˊ",
+       "tone": 2,
+       "en": "city; city wall"
+      },
+      {
+       "c": "街",
+       "py": "jiē",
+       "zy": "ㄐㄧㄝ",
+       "tone": 1,
+       "en": "street"
+      }
+     ]
+    },
+    {
+     "w": "24"
+    },
+    {
+     "w": "巷",
+     "py": "xiàng",
+     "zy": "ㄒㄧㄤˋ",
+     "en": "lane (a side street off a road)",
+     "chars": [
+      {
+       "c": "巷",
+       "py": "xiàng",
+       "zy": "ㄒㄧㄤˋ",
+       "tone": 4,
+       "en": "lane"
+      }
+     ]
+    },
+    {
+     "w": "10"
+    },
+    {
+     "w": "號",
+     "py": "hào",
+     "zy": "ㄏㄠˋ",
+     "en": "No. (house number)",
+     "chars": [
+      {
+       "c": "號",
+       "py": "hào",
+       "zy": "ㄏㄠˋ",
+       "tone": 4,
+       "en": "number; house no."
+      }
+     ]
+    },
+    {
+     "w": "5"
+    },
+    {
+     "w": "樓",
+     "py": "lóu",
+     "zy": "ㄌㄡˊ",
+     "en": "floor (3樓 = 3rd floor)",
+     "chars": [
+      {
+       "c": "樓",
+       "py": "lóu",
+       "zy": "ㄌㄡˊ",
+       "tone": 2,
+       "en": "floor; building"
+      }
+     ]
+    }
+   ],
+   "short": [
+    {
+     "w": "浦城街",
+     "py": "pǔchéngjiē",
+     "zy": "ㄆㄨˇ ㄔㄥˊ ㄐㄧㄝ",
+     "en": "Pucheng Street",
+     "chars": [
+      {
+       "c": "浦",
+       "py": "pǔ",
+       "zy": "ㄆㄨˇ",
+       "tone": 3,
+       "en": "riverbank"
+      },
+      {
+       "c": "城",
+       "py": "chéng",
+       "zy": "ㄔㄥˊ",
+       "tone": 2,
+       "en": "city; city wall"
+      },
+      {
+       "c": "街",
+       "py": "jiē",
+       "zy": "ㄐㄧㄝ",
+       "tone": 1,
+       "en": "street"
+      }
+     ]
+    },
+    {
+     "w": "24"
+    },
+    {
+     "w": "巷",
+     "py": "xiàng",
+     "zy": "ㄒㄧㄤˋ",
+     "en": "lane (a side street off a road)",
+     "chars": [
+      {
+       "c": "巷",
+       "py": "xiàng",
+       "zy": "ㄒㄧㄤˋ",
+       "tone": 4,
+       "en": "lane"
+      }
+     ]
+    },
+    {
+     "w": "10"
+    },
+    {
+     "w": "號",
+     "py": "hào",
+     "zy": "ㄏㄠˋ",
+     "en": "No. (house number)",
+     "chars": [
+      {
+       "c": "號",
+       "py": "hào",
+       "zy": "ㄏㄠˋ",
+       "tone": 4,
+       "en": "number; house no."
+      }
+     ]
+    },
+    {
+     "w": "5"
+    },
+    {
+     "w": "樓",
+     "py": "lóu",
+     "zy": "ㄌㄡˊ",
+     "en": "floor (3樓 = 3rd floor)",
+     "chars": [
+      {
+       "c": "樓",
+       "py": "lóu",
+       "zy": "ㄌㄡˊ",
+       "tone": 2,
+       "en": "floor; building"
+      }
+     ]
+    }
+   ],
+   "en": "5F, No. 10, Lane 24, Pucheng St., Da'an Dist., Taipei City",
+   "street": "浦城街",
+   "streetSegs": [
+    {
+     "w": "浦城街",
+     "py": "pǔchéngjiē",
+     "zy": "ㄆㄨˇ ㄔㄥˊ ㄐㄧㄝ",
+     "en": "Pucheng Street",
+     "chars": [
+      {
+       "c": "浦",
+       "py": "pǔ",
+       "zy": "ㄆㄨˇ",
+       "tone": 3,
+       "en": "riverbank"
+      },
+      {
+       "c": "城",
+       "py": "chéng",
+       "zy": "ㄔㄥˊ",
+       "tone": 2,
+       "en": "city; city wall"
+      },
+      {
+       "c": "街",
+       "py": "jiē",
+       "zy": "ㄐㄧㄝ",
+       "tone": 1,
+       "en": "street"
+      }
+     ]
+    }
+   ],
+   "lane": 24,
+   "alley": null,
+   "number": 10,
+   "floor": 5,
+   "floorSpoken": [
+    {
+     "w": "五樓",
+     "py": "wǔlóu",
+     "zy": "ㄨˇ ㄌㄡˊ",
+     "en": "floor 5 (5F)",
+     "chars": [
+      {
+       "c": "五",
+       "py": "wǔ",
+       "zy": "ㄨˇ",
+       "tone": 3,
+       "en": "five"
+      },
+      {
+       "c": "樓",
+       "py": "lóu",
+       "zy": "ㄌㄡˊ",
+       "tone": 2,
+       "en": "floor; building"
+      }
+     ]
+    }
+   ],
+   "laneSign": [
+    {
+     "w": "浦城街",
+     "py": "pǔchéngjiē",
+     "zy": "ㄆㄨˇ ㄔㄥˊ ㄐㄧㄝ",
+     "en": "Pucheng Street",
+     "chars": [
+      {
+       "c": "浦",
+       "py": "pǔ",
+       "zy": "ㄆㄨˇ",
+       "tone": 3,
+       "en": "riverbank"
+      },
+      {
+       "c": "城",
+       "py": "chéng",
+       "zy": "ㄔㄥˊ",
+       "tone": 2,
+       "en": "city; city wall"
+      },
+      {
+       "c": "街",
+       "py": "jiē",
+       "zy": "ㄐㄧㄝ",
+       "tone": 1,
+       "en": "street"
+      }
+     ]
+    },
+    {
+     "w": "24"
+    },
+    {
+     "w": "巷",
+     "py": "xiàng",
+     "zy": "ㄒㄧㄤˋ",
+     "en": "lane (a side street off a road)",
+     "chars": [
+      {
+       "c": "巷",
+       "py": "xiàng",
+       "zy": "ㄒㄧㄤˋ",
+       "tone": 4,
+       "en": "lane"
+      }
+     ]
+    }
+   ],
+   "alleySign": null,
+   "doorsInAlley": [
+    4,
+    6,
+    8,
+    10,
+    12,
+    14,
+    16
+   ],
+   "customer": {
+    "surname": [
+     {
+      "w": "鄭",
+      "py": "zhèng",
+      "zy": "ㄓㄥˋ",
+      "en": "Zheng (surname)",
+      "chars": [
+       {
+        "c": "鄭",
+        "py": "zhèng",
+        "zy": "ㄓㄥˋ",
+        "tone": 4,
+        "en": "Zheng (surname)"
+       }
+      ]
+     }
+    ],
+    "title": "先生",
+    "titleSegs": [
+     {
+      "w": "先生",
+      "py": "xiānsheng",
+      "zy": "ㄒㄧㄢ ˙ㄕㄥ",
+      "en": "Mr.; sir",
+      "chars": [
+       {
+        "c": "先",
+        "py": "xiān",
+        "zy": "ㄒㄧㄢ",
+        "tone": 1,
+        "en": "first; before"
+       },
+       {
+        "c": "生",
+        "py": "sheng",
+        "zy": "˙ㄕㄥ",
+        "tone": 5,
+        "en": "born; life"
+       }
+      ]
+     }
+    ],
+    "name": [
+     {
+      "w": "鄭",
+      "py": "zhèng",
+      "zy": "ㄓㄥˋ",
+      "en": "Zheng (surname)",
+      "chars": [
+       {
+        "c": "鄭",
+        "py": "zhèng",
+        "zy": "ㄓㄥˋ",
+        "tone": 4,
+        "en": "Zheng (surname)"
+       }
+      ]
+     },
+     {
+      "w": "先生",
+      "py": "xiānsheng",
+      "zy": "ㄒㄧㄢ ˙ㄕㄥ",
+      "en": "Mr.; sir",
+      "chars": [
+       {
+        "c": "先",
+        "py": "xiān",
+        "zy": "ㄒㄧㄢ",
+        "tone": 1,
+        "en": "first; before"
+       },
+       {
+        "c": "生",
+        "py": "sheng",
+        "zy": "˙ㄕㄥ",
+        "tone": 5,
+        "en": "born; life"
+       }
+      ]
+     }
+    ]
+   },
+   "mapNode": "pc-24",
+   "location": "alley:a12"
+  },
+  {
+   "id": "a13",
+   "segs": [
+    {
+     "w": "臺北市",
+     "py": "táiběishì",
+     "zy": "ㄊㄞˊ ㄅㄟˇ ㄕˋ",
+     "en": "Taipei City (臺 is the formal form of 台, used on address plates)",
+     "chars": [
+      {
+       "c": "臺",
+       "py": "tái",
+       "zy": "ㄊㄞˊ",
+       "tone": 2,
+       "en": "Tai (formal form of 台)"
+      },
+      {
+       "c": "北",
+       "py": "běi",
+       "zy": "ㄅㄟˇ",
+       "tone": 3,
+       "en": "north"
+      },
+      {
+       "c": "市",
+       "py": "shì",
+       "zy": "ㄕˋ",
+       "tone": 4,
+       "en": "city; market"
+      }
+     ]
+    },
+    {
+     "w": "大安區",
+     "py": "dà'ānqū",
+     "zy": "ㄉㄚˋ ㄢ ㄑㄩ",
+     "en": "Da'an District",
+     "chars": [
+      {
+       "c": "大",
+       "py": "dà",
+       "zy": "ㄉㄚˋ",
+       "tone": 4,
+       "en": "big"
+      },
+      {
+       "c": "安",
+       "py": "ān",
+       "zy": "ㄢ",
+       "tone": 1,
+       "en": "peace, safe"
+      },
+      {
+       "c": "區",
+       "py": "qū",
+       "zy": "ㄑㄩ",
+       "tone": 1,
+       "en": "district"
+      }
+     ]
+    },
+    {
+     "w": "雲和街",
+     "py": "yúnhéjiē",
+     "zy": "ㄩㄣˊ ㄏㄜˊ ㄐㄧㄝ",
+     "en": "Yunhe Street",
+     "chars": [
+      {
+       "c": "雲",
+       "py": "yún",
+       "zy": "ㄩㄣˊ",
+       "tone": 2,
+       "en": "cloud"
+      },
+      {
+       "c": "和",
+       "py": "hé",
+       "zy": "ㄏㄜˊ",
+       "tone": 2,
+       "en": "and; harmony"
+      },
+      {
+       "c": "街",
+       "py": "jiē",
+       "zy": "ㄐㄧㄝ",
+       "tone": 1,
+       "en": "street"
+      }
+     ]
+    },
+    {
+     "w": "12"
+    },
+    {
+     "w": "巷",
+     "py": "xiàng",
+     "zy": "ㄒㄧㄤˋ",
+     "en": "lane (a side street off a road)",
+     "chars": [
+      {
+       "c": "巷",
+       "py": "xiàng",
+       "zy": "ㄒㄧㄤˋ",
+       "tone": 4,
+       "en": "lane"
+      }
+     ]
+    },
+    {
+     "w": "3"
+    },
+    {
+     "w": "號",
+     "py": "hào",
+     "zy": "ㄏㄠˋ",
+     "en": "No. (house number)",
+     "chars": [
+      {
+       "c": "號",
+       "py": "hào",
+       "zy": "ㄏㄠˋ",
+       "tone": 4,
+       "en": "number; house no."
+      }
+     ]
+    },
+    {
+     "w": "1"
+    },
+    {
+     "w": "樓",
+     "py": "lóu",
+     "zy": "ㄌㄡˊ",
+     "en": "floor (3樓 = 3rd floor)",
+     "chars": [
+      {
+       "c": "樓",
+       "py": "lóu",
+       "zy": "ㄌㄡˊ",
+       "tone": 2,
+       "en": "floor; building"
+      }
+     ]
+    }
+   ],
+   "short": [
+    {
+     "w": "雲和街",
+     "py": "yúnhéjiē",
+     "zy": "ㄩㄣˊ ㄏㄜˊ ㄐㄧㄝ",
+     "en": "Yunhe Street",
+     "chars": [
+      {
+       "c": "雲",
+       "py": "yún",
+       "zy": "ㄩㄣˊ",
+       "tone": 2,
+       "en": "cloud"
+      },
+      {
+       "c": "和",
+       "py": "hé",
+       "zy": "ㄏㄜˊ",
+       "tone": 2,
+       "en": "and; harmony"
+      },
+      {
+       "c": "街",
+       "py": "jiē",
+       "zy": "ㄐㄧㄝ",
+       "tone": 1,
+       "en": "street"
+      }
+     ]
+    },
+    {
+     "w": "12"
+    },
+    {
+     "w": "巷",
+     "py": "xiàng",
+     "zy": "ㄒㄧㄤˋ",
+     "en": "lane (a side street off a road)",
+     "chars": [
+      {
+       "c": "巷",
+       "py": "xiàng",
+       "zy": "ㄒㄧㄤˋ",
+       "tone": 4,
+       "en": "lane"
+      }
+     ]
+    },
+    {
+     "w": "3"
+    },
+    {
+     "w": "號",
+     "py": "hào",
+     "zy": "ㄏㄠˋ",
+     "en": "No. (house number)",
+     "chars": [
+      {
+       "c": "號",
+       "py": "hào",
+       "zy": "ㄏㄠˋ",
+       "tone": 4,
+       "en": "number; house no."
+      }
+     ]
+    },
+    {
+     "w": "1"
+    },
+    {
+     "w": "樓",
+     "py": "lóu",
+     "zy": "ㄌㄡˊ",
+     "en": "floor (3樓 = 3rd floor)",
+     "chars": [
+      {
+       "c": "樓",
+       "py": "lóu",
+       "zy": "ㄌㄡˊ",
+       "tone": 2,
+       "en": "floor; building"
+      }
+     ]
+    }
+   ],
+   "en": "1F, No. 3, Lane 12, Yunhe St., Da'an Dist., Taipei City",
+   "street": "雲和街",
+   "streetSegs": [
+    {
+     "w": "雲和街",
+     "py": "yúnhéjiē",
+     "zy": "ㄩㄣˊ ㄏㄜˊ ㄐㄧㄝ",
+     "en": "Yunhe Street",
+     "chars": [
+      {
+       "c": "雲",
+       "py": "yún",
+       "zy": "ㄩㄣˊ",
+       "tone": 2,
+       "en": "cloud"
+      },
+      {
+       "c": "和",
+       "py": "hé",
+       "zy": "ㄏㄜˊ",
+       "tone": 2,
+       "en": "and; harmony"
+      },
+      {
+       "c": "街",
+       "py": "jiē",
+       "zy": "ㄐㄧㄝ",
+       "tone": 1,
+       "en": "street"
+      }
+     ]
+    }
+   ],
+   "lane": 12,
+   "alley": null,
+   "number": 3,
+   "floor": 1,
+   "floorSpoken": [
+    {
+     "w": "一樓",
+     "py": "yīlóu",
+     "zy": "ㄧ ㄌㄡˊ",
+     "en": "floor 1 (1F)",
+     "chars": [
+      {
+       "c": "一",
+       "py": "yī",
+       "zy": "ㄧ",
+       "tone": 1,
+       "en": "one"
+      },
+      {
+       "c": "樓",
+       "py": "lóu",
+       "zy": "ㄌㄡˊ",
+       "tone": 2,
+       "en": "floor; building"
+      }
+     ]
+    }
+   ],
+   "laneSign": [
+    {
+     "w": "雲和街",
+     "py": "yúnhéjiē",
+     "zy": "ㄩㄣˊ ㄏㄜˊ ㄐㄧㄝ",
+     "en": "Yunhe Street",
+     "chars": [
+      {
+       "c": "雲",
+       "py": "yún",
+       "zy": "ㄩㄣˊ",
+       "tone": 2,
+       "en": "cloud"
+      },
+      {
+       "c": "和",
+       "py": "hé",
+       "zy": "ㄏㄜˊ",
+       "tone": 2,
+       "en": "and; harmony"
+      },
+      {
+       "c": "街",
+       "py": "jiē",
+       "zy": "ㄐㄧㄝ",
+       "tone": 1,
+       "en": "street"
+      }
+     ]
+    },
+    {
+     "w": "12"
+    },
+    {
+     "w": "巷",
+     "py": "xiàng",
+     "zy": "ㄒㄧㄤˋ",
+     "en": "lane (a side street off a road)",
+     "chars": [
+      {
+       "c": "巷",
+       "py": "xiàng",
+       "zy": "ㄒㄧㄤˋ",
+       "tone": 4,
+       "en": "lane"
+      }
+     ]
+    }
+   ],
+   "alleySign": null,
+   "doorsInAlley": [
+    1,
+    3,
+    5,
+    7,
+    9,
+    11
+   ],
+   "customer": {
+    "surname": [
+     {
+      "w": "郭",
+      "py": "guō",
+      "zy": "ㄍㄨㄛ",
+      "en": "Guo (surname)",
+      "chars": [
+       {
+        "c": "郭",
+        "py": "guō",
+        "zy": "ㄍㄨㄛ",
+        "tone": 1,
+        "en": "Guo (surname)"
+       }
+      ]
+     }
+    ],
+    "title": "小姐",
+    "titleSegs": [
+     {
+      "w": "小姐",
+      "py": "xiǎojiě",
+      "zy": "ㄒㄧㄠˇ ㄐㄧㄝˇ",
+      "en": "Miss; Ms.",
+      "chars": [
+       {
+        "c": "小",
+        "py": "xiǎo",
+        "zy": "ㄒㄧㄠˇ",
+        "tone": 3,
+        "en": "small"
+       },
+       {
+        "c": "姐",
+        "py": "jiě",
+        "zy": "ㄐㄧㄝˇ",
+        "tone": 3,
+        "en": "older sister; Miss"
+       }
+      ]
+     }
+    ],
+    "name": [
+     {
+      "w": "郭",
+      "py": "guō",
+      "zy": "ㄍㄨㄛ",
+      "en": "Guo (surname)",
+      "chars": [
+       {
+        "c": "郭",
+        "py": "guō",
+        "zy": "ㄍㄨㄛ",
+        "tone": 1,
+        "en": "Guo (surname)"
+       }
+      ]
+     },
+     {
+      "w": "小姐",
+      "py": "xiǎojiě",
+      "zy": "ㄒㄧㄠˇ ㄐㄧㄝˇ",
+      "en": "Miss; Ms.",
+      "chars": [
+       {
+        "c": "小",
+        "py": "xiǎo",
+        "zy": "ㄒㄧㄠˇ",
+        "tone": 3,
+        "en": "small"
+       },
+       {
+        "c": "姐",
+        "py": "jiě",
+        "zy": "ㄐㄧㄝˇ",
+        "tone": 3,
+        "en": "older sister; Miss"
+       }
+      ]
+     }
+    ]
+   },
+   "mapNode": "yh-12",
+   "location": "alley:a13"
+  },
+  {
+   "id": "a14",
+   "segs": [
+    {
+     "w": "臺北市",
+     "py": "táiběishì",
+     "zy": "ㄊㄞˊ ㄅㄟˇ ㄕˋ",
+     "en": "Taipei City (臺 is the formal form of 台, used on address plates)",
+     "chars": [
+      {
+       "c": "臺",
+       "py": "tái",
+       "zy": "ㄊㄞˊ",
+       "tone": 2,
+       "en": "Tai (formal form of 台)"
+      },
+      {
+       "c": "北",
+       "py": "běi",
+       "zy": "ㄅㄟˇ",
+       "tone": 3,
+       "en": "north"
+      },
+      {
+       "c": "市",
+       "py": "shì",
+       "zy": "ㄕˋ",
+       "tone": 4,
+       "en": "city; market"
+      }
+     ]
+    },
+    {
+     "w": "大安區",
+     "py": "dà'ānqū",
+     "zy": "ㄉㄚˋ ㄢ ㄑㄩ",
+     "en": "Da'an District",
+     "chars": [
+      {
+       "c": "大",
+       "py": "dà",
+       "zy": "ㄉㄚˋ",
+       "tone": 4,
+       "en": "big"
+      },
+      {
+       "c": "安",
+       "py": "ān",
+       "zy": "ㄢ",
+       "tone": 1,
+       "en": "peace, safe"
+      },
+      {
+       "c": "區",
+       "py": "qū",
+       "zy": "ㄑㄩ",
+       "tone": 1,
+       "en": "district"
+      }
+     ]
+    },
+    {
+     "w": "和平東路",
+     "py": "hépíngdōnglù",
+     "zy": "ㄏㄜˊ ㄆㄧㄥˊ ㄉㄨㄥ ㄌㄨˋ",
+     "en": "Heping East Road",
+     "chars": [
+      {
+       "c": "和",
+       "py": "hé",
+       "zy": "ㄏㄜˊ",
+       "tone": 2,
+       "en": "and; harmony"
+      },
+      {
+       "c": "平",
+       "py": "píng",
+       "zy": "ㄆㄧㄥˊ",
+       "tone": 2,
+       "en": "flat; peaceful"
+      },
+      {
+       "c": "東",
+       "py": "dōng",
+       "zy": "ㄉㄨㄥ",
+       "tone": 1,
+       "en": "east"
+      },
+      {
+       "c": "路",
+       "py": "lù",
+       "zy": "ㄌㄨˋ",
+       "tone": 4,
+       "en": "road"
+      }
+     ]
+    },
+    {
+     "w": "一段",
+     "py": "yīduàn",
+     "zy": "ㄧ ㄉㄨㄢˋ",
+     "en": "Section 1 (of a long road)",
+     "chars": [
+      {
+       "c": "一",
+       "py": "yī",
+       "zy": "ㄧ",
+       "tone": 1,
+       "en": "one"
+      },
+      {
+       "c": "段",
+       "py": "duàn",
+       "zy": "ㄉㄨㄢˋ",
+       "tone": 4,
+       "en": "section (of a long road)"
+      }
+     ]
+    },
+    {
+     "w": "91"
+    },
+    {
+     "w": "巷",
+     "py": "xiàng",
+     "zy": "ㄒㄧㄤˋ",
+     "en": "lane (a side street off a road)",
+     "chars": [
+      {
+       "c": "巷",
+       "py": "xiàng",
+       "zy": "ㄒㄧㄤˋ",
+       "tone": 4,
+       "en": "lane"
+      }
+     ]
+    },
+    {
+     "w": "15"
+    },
+    {
+     "w": "號",
+     "py": "hào",
+     "zy": "ㄏㄠˋ",
+     "en": "No. (house number)",
+     "chars": [
+      {
+       "c": "號",
+       "py": "hào",
+       "zy": "ㄏㄠˋ",
+       "tone": 4,
+       "en": "number; house no."
+      }
+     ]
+    },
+    {
+     "w": "3"
+    },
+    {
+     "w": "樓",
+     "py": "lóu",
+     "zy": "ㄌㄡˊ",
+     "en": "floor (3樓 = 3rd floor)",
+     "chars": [
+      {
+       "c": "樓",
+       "py": "lóu",
+       "zy": "ㄌㄡˊ",
+       "tone": 2,
+       "en": "floor; building"
+      }
+     ]
+    }
+   ],
+   "short": [
+    {
+     "w": "和平東路",
+     "py": "hépíngdōnglù",
+     "zy": "ㄏㄜˊ ㄆㄧㄥˊ ㄉㄨㄥ ㄌㄨˋ",
+     "en": "Heping East Road",
+     "chars": [
+      {
+       "c": "和",
+       "py": "hé",
+       "zy": "ㄏㄜˊ",
+       "tone": 2,
+       "en": "and; harmony"
+      },
+      {
+       "c": "平",
+       "py": "píng",
+       "zy": "ㄆㄧㄥˊ",
+       "tone": 2,
+       "en": "flat; peaceful"
+      },
+      {
+       "c": "東",
+       "py": "dōng",
+       "zy": "ㄉㄨㄥ",
+       "tone": 1,
+       "en": "east"
+      },
+      {
+       "c": "路",
+       "py": "lù",
+       "zy": "ㄌㄨˋ",
+       "tone": 4,
+       "en": "road"
+      }
+     ]
+    },
+    {
+     "w": "一段",
+     "py": "yīduàn",
+     "zy": "ㄧ ㄉㄨㄢˋ",
+     "en": "Section 1 (of a long road)",
+     "chars": [
+      {
+       "c": "一",
+       "py": "yī",
+       "zy": "ㄧ",
+       "tone": 1,
+       "en": "one"
+      },
+      {
+       "c": "段",
+       "py": "duàn",
+       "zy": "ㄉㄨㄢˋ",
+       "tone": 4,
+       "en": "section (of a long road)"
+      }
+     ]
+    },
+    {
+     "w": "91"
+    },
+    {
+     "w": "巷",
+     "py": "xiàng",
+     "zy": "ㄒㄧㄤˋ",
+     "en": "lane (a side street off a road)",
+     "chars": [
+      {
+       "c": "巷",
+       "py": "xiàng",
+       "zy": "ㄒㄧㄤˋ",
+       "tone": 4,
+       "en": "lane"
+      }
+     ]
+    },
+    {
+     "w": "15"
+    },
+    {
+     "w": "號",
+     "py": "hào",
+     "zy": "ㄏㄠˋ",
+     "en": "No. (house number)",
+     "chars": [
+      {
+       "c": "號",
+       "py": "hào",
+       "zy": "ㄏㄠˋ",
+       "tone": 4,
+       "en": "number; house no."
+      }
+     ]
+    },
+    {
+     "w": "3"
+    },
+    {
+     "w": "樓",
+     "py": "lóu",
+     "zy": "ㄌㄡˊ",
+     "en": "floor (3樓 = 3rd floor)",
+     "chars": [
+      {
+       "c": "樓",
+       "py": "lóu",
+       "zy": "ㄌㄡˊ",
+       "tone": 2,
+       "en": "floor; building"
+      }
+     ]
+    }
+   ],
+   "en": "3F, No. 15, Lane 91, Sec. 1, Heping E. Rd., Da'an Dist., Taipei City",
+   "street": "和平東路一段",
+   "streetSegs": [
+    {
+     "w": "和平東路",
+     "py": "hépíngdōnglù",
+     "zy": "ㄏㄜˊ ㄆㄧㄥˊ ㄉㄨㄥ ㄌㄨˋ",
+     "en": "Heping East Road",
+     "chars": [
+      {
+       "c": "和",
+       "py": "hé",
+       "zy": "ㄏㄜˊ",
+       "tone": 2,
+       "en": "and; harmony"
+      },
+      {
+       "c": "平",
+       "py": "píng",
+       "zy": "ㄆㄧㄥˊ",
+       "tone": 2,
+       "en": "flat; peaceful"
+      },
+      {
+       "c": "東",
+       "py": "dōng",
+       "zy": "ㄉㄨㄥ",
+       "tone": 1,
+       "en": "east"
+      },
+      {
+       "c": "路",
+       "py": "lù",
+       "zy": "ㄌㄨˋ",
+       "tone": 4,
+       "en": "road"
+      }
+     ]
+    },
+    {
+     "w": "一段",
+     "py": "yīduàn",
+     "zy": "ㄧ ㄉㄨㄢˋ",
+     "en": "Section 1 (of a long road)",
+     "chars": [
+      {
+       "c": "一",
+       "py": "yī",
+       "zy": "ㄧ",
+       "tone": 1,
+       "en": "one"
+      },
+      {
+       "c": "段",
+       "py": "duàn",
+       "zy": "ㄉㄨㄢˋ",
+       "tone": 4,
+       "en": "section (of a long road)"
+      }
+     ]
+    }
+   ],
+   "lane": 91,
+   "alley": null,
+   "number": 15,
+   "floor": 3,
+   "floorSpoken": [
+    {
+     "w": "三樓",
+     "py": "sānlóu",
+     "zy": "ㄙㄢ ㄌㄡˊ",
+     "en": "floor 3 (3F)",
+     "chars": [
+      {
+       "c": "三",
+       "py": "sān",
+       "zy": "ㄙㄢ",
+       "tone": 1,
+       "en": "three"
+      },
+      {
+       "c": "樓",
+       "py": "lóu",
+       "zy": "ㄌㄡˊ",
+       "tone": 2,
+       "en": "floor; building"
+      }
+     ]
+    }
+   ],
+   "laneSign": [
+    {
+     "w": "和平東路",
+     "py": "hépíngdōnglù",
+     "zy": "ㄏㄜˊ ㄆㄧㄥˊ ㄉㄨㄥ ㄌㄨˋ",
+     "en": "Heping East Road",
+     "chars": [
+      {
+       "c": "和",
+       "py": "hé",
+       "zy": "ㄏㄜˊ",
+       "tone": 2,
+       "en": "and; harmony"
+      },
+      {
+       "c": "平",
+       "py": "píng",
+       "zy": "ㄆㄧㄥˊ",
+       "tone": 2,
+       "en": "flat; peaceful"
+      },
+      {
+       "c": "東",
+       "py": "dōng",
+       "zy": "ㄉㄨㄥ",
+       "tone": 1,
+       "en": "east"
+      },
+      {
+       "c": "路",
+       "py": "lù",
+       "zy": "ㄌㄨˋ",
+       "tone": 4,
+       "en": "road"
+      }
+     ]
+    },
+    {
+     "w": "一段",
+     "py": "yīduàn",
+     "zy": "ㄧ ㄉㄨㄢˋ",
+     "en": "Section 1 (of a long road)",
+     "chars": [
+      {
+       "c": "一",
+       "py": "yī",
+       "zy": "ㄧ",
+       "tone": 1,
+       "en": "one"
+      },
+      {
+       "c": "段",
+       "py": "duàn",
+       "zy": "ㄉㄨㄢˋ",
+       "tone": 4,
+       "en": "section (of a long road)"
+      }
+     ]
+    },
+    {
+     "w": "91"
+    },
+    {
+     "w": "巷",
+     "py": "xiàng",
+     "zy": "ㄒㄧㄤˋ",
+     "en": "lane (a side street off a road)",
+     "chars": [
+      {
+       "c": "巷",
+       "py": "xiàng",
+       "zy": "ㄒㄧㄤˋ",
+       "tone": 4,
+       "en": "lane"
+      }
+     ]
+    }
+   ],
+   "alleySign": null,
+   "doorsInAlley": [
+    9,
+    11,
+    13,
+    15,
+    17,
+    19,
+    21
+   ],
+   "customer": {
+    "surname": [
+     {
+      "w": "周",
+      "py": "zhōu",
+      "zy": "ㄓㄡ",
+      "en": "Zhou (surname)",
+      "chars": [
+       {
+        "c": "周",
+        "py": "zhōu",
+        "zy": "ㄓㄡ",
+        "tone": 1,
+        "en": "Zhou (surname); week"
+       }
+      ]
+     }
+    ],
+    "title": "先生",
+    "titleSegs": [
+     {
+      "w": "先生",
+      "py": "xiānsheng",
+      "zy": "ㄒㄧㄢ ˙ㄕㄥ",
+      "en": "Mr.; sir",
+      "chars": [
+       {
+        "c": "先",
+        "py": "xiān",
+        "zy": "ㄒㄧㄢ",
+        "tone": 1,
+        "en": "first; before"
+       },
+       {
+        "c": "生",
+        "py": "sheng",
+        "zy": "˙ㄕㄥ",
+        "tone": 5,
+        "en": "born; life"
+       }
+      ]
+     }
+    ],
+    "name": [
+     {
+      "w": "周",
+      "py": "zhōu",
+      "zy": "ㄓㄡ",
+      "en": "Zhou (surname)",
+      "chars": [
+       {
+        "c": "周",
+        "py": "zhōu",
+        "zy": "ㄓㄡ",
+        "tone": 1,
+        "en": "Zhou (surname); week"
+       }
+      ]
+     },
+     {
+      "w": "先生",
+      "py": "xiānsheng",
+      "zy": "ㄒㄧㄢ ˙ㄕㄥ",
+      "en": "Mr.; sir",
+      "chars": [
+       {
+        "c": "先",
+        "py": "xiān",
+        "zy": "ㄒㄧㄢ",
+        "tone": 1,
+        "en": "first; before"
+       },
+       {
+        "c": "生",
+        "py": "sheng",
+        "zy": "˙ㄕㄥ",
+        "tone": 5,
+        "en": "born; life"
+       }
+      ]
+     }
+    ]
+   },
+   "mapNode": "hp-91",
+   "location": "alley:a14"
+  },
+  {
+   "id": "a15",
+   "segs": [
+    {
+     "w": "臺北市",
+     "py": "táiběishì",
+     "zy": "ㄊㄞˊ ㄅㄟˇ ㄕˋ",
+     "en": "Taipei City (臺 is the formal form of 台, used on address plates)",
+     "chars": [
+      {
+       "c": "臺",
+       "py": "tái",
+       "zy": "ㄊㄞˊ",
+       "tone": 2,
+       "en": "Tai (formal form of 台)"
+      },
+      {
+       "c": "北",
+       "py": "běi",
+       "zy": "ㄅㄟˇ",
+       "tone": 3,
+       "en": "north"
+      },
+      {
+       "c": "市",
+       "py": "shì",
+       "zy": "ㄕˋ",
+       "tone": 4,
+       "en": "city; market"
+      }
+     ]
+    },
+    {
+     "w": "大安區",
+     "py": "dà'ānqū",
+     "zy": "ㄉㄚˋ ㄢ ㄑㄩ",
+     "en": "Da'an District",
+     "chars": [
+      {
+       "c": "大",
+       "py": "dà",
+       "zy": "ㄉㄚˋ",
+       "tone": 4,
+       "en": "big"
+      },
+      {
+       "c": "安",
+       "py": "ān",
+       "zy": "ㄢ",
+       "tone": 1,
+       "en": "peace, safe"
+      },
+      {
+       "c": "區",
+       "py": "qū",
+       "zy": "ㄑㄩ",
+       "tone": 1,
+       "en": "district"
+      }
+     ]
+    },
+    {
+     "w": "和平東路",
+     "py": "hépíngdōnglù",
+     "zy": "ㄏㄜˊ ㄆㄧㄥˊ ㄉㄨㄥ ㄌㄨˋ",
+     "en": "Heping East Road",
+     "chars": [
+      {
+       "c": "和",
+       "py": "hé",
+       "zy": "ㄏㄜˊ",
+       "tone": 2,
+       "en": "and; harmony"
+      },
+      {
+       "c": "平",
+       "py": "píng",
+       "zy": "ㄆㄧㄥˊ",
+       "tone": 2,
+       "en": "flat; peaceful"
+      },
+      {
+       "c": "東",
+       "py": "dōng",
+       "zy": "ㄉㄨㄥ",
+       "tone": 1,
+       "en": "east"
+      },
+      {
+       "c": "路",
+       "py": "lù",
+       "zy": "ㄌㄨˋ",
+       "tone": 4,
+       "en": "road"
+      }
+     ]
+    },
+    {
+     "w": "一段",
+     "py": "yīduàn",
+     "zy": "ㄧ ㄉㄨㄢˋ",
+     "en": "Section 1 (of a long road)",
+     "chars": [
+      {
+       "c": "一",
+       "py": "yī",
+       "zy": "ㄧ",
+       "tone": 1,
+       "en": "one"
+      },
+      {
+       "c": "段",
+       "py": "duàn",
+       "zy": "ㄉㄨㄢˋ",
+       "tone": 4,
+       "en": "section (of a long road)"
+      }
+     ]
+    },
+    {
+     "w": "141"
+    },
+    {
+     "w": "巷",
+     "py": "xiàng",
+     "zy": "ㄒㄧㄤˋ",
+     "en": "lane (a side street off a road)",
+     "chars": [
+      {
+       "c": "巷",
+       "py": "xiàng",
+       "zy": "ㄒㄧㄤˋ",
+       "tone": 4,
+       "en": "lane"
+      }
+     ]
+    },
+    {
+     "w": "6"
+    },
+    {
+     "w": "弄",
+     "py": "lòng",
+     "zy": "ㄌㄨㄥˋ",
+     "en": "alley (a smaller lane off a 巷)",
+     "chars": [
+      {
+       "c": "弄",
+       "py": "lòng",
+       "zy": "ㄌㄨㄥˋ",
+       "tone": 4,
+       "en": "alley (smaller than a lane)"
+      }
+     ]
+    },
+    {
+     "w": "6"
+    },
+    {
+     "w": "號",
+     "py": "hào",
+     "zy": "ㄏㄠˋ",
+     "en": "No. (house number)",
+     "chars": [
+      {
+       "c": "號",
+       "py": "hào",
+       "zy": "ㄏㄠˋ",
+       "tone": 4,
+       "en": "number; house no."
+      }
+     ]
+    },
+    {
+     "w": "4"
+    },
+    {
+     "w": "樓",
+     "py": "lóu",
+     "zy": "ㄌㄡˊ",
+     "en": "floor (3樓 = 3rd floor)",
+     "chars": [
+      {
+       "c": "樓",
+       "py": "lóu",
+       "zy": "ㄌㄡˊ",
+       "tone": 2,
+       "en": "floor; building"
+      }
+     ]
+    }
+   ],
+   "short": [
+    {
+     "w": "和平東路",
+     "py": "hépíngdōnglù",
+     "zy": "ㄏㄜˊ ㄆㄧㄥˊ ㄉㄨㄥ ㄌㄨˋ",
+     "en": "Heping East Road",
+     "chars": [
+      {
+       "c": "和",
+       "py": "hé",
+       "zy": "ㄏㄜˊ",
+       "tone": 2,
+       "en": "and; harmony"
+      },
+      {
+       "c": "平",
+       "py": "píng",
+       "zy": "ㄆㄧㄥˊ",
+       "tone": 2,
+       "en": "flat; peaceful"
+      },
+      {
+       "c": "東",
+       "py": "dōng",
+       "zy": "ㄉㄨㄥ",
+       "tone": 1,
+       "en": "east"
+      },
+      {
+       "c": "路",
+       "py": "lù",
+       "zy": "ㄌㄨˋ",
+       "tone": 4,
+       "en": "road"
+      }
+     ]
+    },
+    {
+     "w": "一段",
+     "py": "yīduàn",
+     "zy": "ㄧ ㄉㄨㄢˋ",
+     "en": "Section 1 (of a long road)",
+     "chars": [
+      {
+       "c": "一",
+       "py": "yī",
+       "zy": "ㄧ",
+       "tone": 1,
+       "en": "one"
+      },
+      {
+       "c": "段",
+       "py": "duàn",
+       "zy": "ㄉㄨㄢˋ",
+       "tone": 4,
+       "en": "section (of a long road)"
+      }
+     ]
+    },
+    {
+     "w": "141"
+    },
+    {
+     "w": "巷",
+     "py": "xiàng",
+     "zy": "ㄒㄧㄤˋ",
+     "en": "lane (a side street off a road)",
+     "chars": [
+      {
+       "c": "巷",
+       "py": "xiàng",
+       "zy": "ㄒㄧㄤˋ",
+       "tone": 4,
+       "en": "lane"
+      }
+     ]
+    },
+    {
+     "w": "6"
+    },
+    {
+     "w": "弄",
+     "py": "lòng",
+     "zy": "ㄌㄨㄥˋ",
+     "en": "alley (a smaller lane off a 巷)",
+     "chars": [
+      {
+       "c": "弄",
+       "py": "lòng",
+       "zy": "ㄌㄨㄥˋ",
+       "tone": 4,
+       "en": "alley (smaller than a lane)"
+      }
+     ]
+    },
+    {
+     "w": "6"
+    },
+    {
+     "w": "號",
+     "py": "hào",
+     "zy": "ㄏㄠˋ",
+     "en": "No. (house number)",
+     "chars": [
+      {
+       "c": "號",
+       "py": "hào",
+       "zy": "ㄏㄠˋ",
+       "tone": 4,
+       "en": "number; house no."
+      }
+     ]
+    },
+    {
+     "w": "4"
+    },
+    {
+     "w": "樓",
+     "py": "lóu",
+     "zy": "ㄌㄡˊ",
+     "en": "floor (3樓 = 3rd floor)",
+     "chars": [
+      {
+       "c": "樓",
+       "py": "lóu",
+       "zy": "ㄌㄡˊ",
+       "tone": 2,
+       "en": "floor; building"
+      }
+     ]
+    }
+   ],
+   "en": "4F, No. 6, Alley 6, Lane 141, Sec. 1, Heping E. Rd., Da'an Dist., Taipei City",
+   "street": "和平東路一段",
+   "streetSegs": [
+    {
+     "w": "和平東路",
+     "py": "hépíngdōnglù",
+     "zy": "ㄏㄜˊ ㄆㄧㄥˊ ㄉㄨㄥ ㄌㄨˋ",
+     "en": "Heping East Road",
+     "chars": [
+      {
+       "c": "和",
+       "py": "hé",
+       "zy": "ㄏㄜˊ",
+       "tone": 2,
+       "en": "and; harmony"
+      },
+      {
+       "c": "平",
+       "py": "píng",
+       "zy": "ㄆㄧㄥˊ",
+       "tone": 2,
+       "en": "flat; peaceful"
+      },
+      {
+       "c": "東",
+       "py": "dōng",
+       "zy": "ㄉㄨㄥ",
+       "tone": 1,
+       "en": "east"
+      },
+      {
+       "c": "路",
+       "py": "lù",
+       "zy": "ㄌㄨˋ",
+       "tone": 4,
+       "en": "road"
+      }
+     ]
+    },
+    {
+     "w": "一段",
+     "py": "yīduàn",
+     "zy": "ㄧ ㄉㄨㄢˋ",
+     "en": "Section 1 (of a long road)",
+     "chars": [
+      {
+       "c": "一",
+       "py": "yī",
+       "zy": "ㄧ",
+       "tone": 1,
+       "en": "one"
+      },
+      {
+       "c": "段",
+       "py": "duàn",
+       "zy": "ㄉㄨㄢˋ",
+       "tone": 4,
+       "en": "section (of a long road)"
+      }
+     ]
+    }
+   ],
+   "lane": 141,
+   "alley": 6,
+   "number": 6,
+   "floor": 4,
+   "floorSpoken": [
+    {
+     "w": "四樓",
+     "py": "sìlóu",
+     "zy": "ㄙˋ ㄌㄡˊ",
+     "en": "floor 4 (4F)",
+     "chars": [
+      {
+       "c": "四",
+       "py": "sì",
+       "zy": "ㄙˋ",
+       "tone": 4,
+       "en": "four"
+      },
+      {
+       "c": "樓",
+       "py": "lóu",
+       "zy": "ㄌㄡˊ",
+       "tone": 2,
+       "en": "floor; building"
+      }
+     ]
+    }
+   ],
+   "laneSign": [
+    {
+     "w": "和平東路",
+     "py": "hépíngdōnglù",
+     "zy": "ㄏㄜˊ ㄆㄧㄥˊ ㄉㄨㄥ ㄌㄨˋ",
+     "en": "Heping East Road",
+     "chars": [
+      {
+       "c": "和",
+       "py": "hé",
+       "zy": "ㄏㄜˊ",
+       "tone": 2,
+       "en": "and; harmony"
+      },
+      {
+       "c": "平",
+       "py": "píng",
+       "zy": "ㄆㄧㄥˊ",
+       "tone": 2,
+       "en": "flat; peaceful"
+      },
+      {
+       "c": "東",
+       "py": "dōng",
+       "zy": "ㄉㄨㄥ",
+       "tone": 1,
+       "en": "east"
+      },
+      {
+       "c": "路",
+       "py": "lù",
+       "zy": "ㄌㄨˋ",
+       "tone": 4,
+       "en": "road"
+      }
+     ]
+    },
+    {
+     "w": "一段",
+     "py": "yīduàn",
+     "zy": "ㄧ ㄉㄨㄢˋ",
+     "en": "Section 1 (of a long road)",
+     "chars": [
+      {
+       "c": "一",
+       "py": "yī",
+       "zy": "ㄧ",
+       "tone": 1,
+       "en": "one"
+      },
+      {
+       "c": "段",
+       "py": "duàn",
+       "zy": "ㄉㄨㄢˋ",
+       "tone": 4,
+       "en": "section (of a long road)"
+      }
+     ]
+    },
+    {
+     "w": "141"
+    },
+    {
+     "w": "巷",
+     "py": "xiàng",
+     "zy": "ㄒㄧㄤˋ",
+     "en": "lane (a side street off a road)",
+     "chars": [
+      {
+       "c": "巷",
+       "py": "xiàng",
+       "zy": "ㄒㄧㄤˋ",
+       "tone": 4,
+       "en": "lane"
+      }
+     ]
+    }
+   ],
+   "alleySign": [
+    {
+     "w": "6"
+    },
+    {
+     "w": "弄",
+     "py": "lòng",
+     "zy": "ㄌㄨㄥˋ",
+     "en": "alley (a smaller lane off a 巷)",
+     "chars": [
+      {
+       "c": "弄",
+       "py": "lòng",
+       "zy": "ㄌㄨㄥˋ",
+       "tone": 4,
+       "en": "alley (smaller than a lane)"
+      }
+     ]
+    }
+   ],
+   "doorsInAlley": [
+    2,
+    4,
+    6,
+    8,
+    10,
+    12,
+    14
+   ],
+   "customer": {
+    "surname": [
+     {
+      "w": "謝",
+      "py": "xiè",
+      "zy": "ㄒㄧㄝˋ",
+      "en": "Xie (surname)",
+      "chars": [
+       {
+        "c": "謝",
+        "py": "xiè",
+        "zy": "ㄒㄧㄝˋ",
+        "tone": 4,
+        "en": "thank"
+       }
+      ]
+     }
+    ],
+    "title": "小姐",
+    "titleSegs": [
+     {
+      "w": "小姐",
+      "py": "xiǎojiě",
+      "zy": "ㄒㄧㄠˇ ㄐㄧㄝˇ",
+      "en": "Miss; Ms.",
+      "chars": [
+       {
+        "c": "小",
+        "py": "xiǎo",
+        "zy": "ㄒㄧㄠˇ",
+        "tone": 3,
+        "en": "small"
+       },
+       {
+        "c": "姐",
+        "py": "jiě",
+        "zy": "ㄐㄧㄝˇ",
+        "tone": 3,
+        "en": "older sister; Miss"
+       }
+      ]
+     }
+    ],
+    "name": [
+     {
+      "w": "謝",
+      "py": "xiè",
+      "zy": "ㄒㄧㄝˋ",
+      "en": "Xie (surname)",
+      "chars": [
+       {
+        "c": "謝",
+        "py": "xiè",
+        "zy": "ㄒㄧㄝˋ",
+        "tone": 4,
+        "en": "thank"
+       }
+      ]
+     },
+     {
+      "w": "小姐",
+      "py": "xiǎojiě",
+      "zy": "ㄒㄧㄠˇ ㄐㄧㄝˇ",
+      "en": "Miss; Ms.",
+      "chars": [
+       {
+        "c": "小",
+        "py": "xiǎo",
+        "zy": "ㄒㄧㄠˇ",
+        "tone": 3,
+        "en": "small"
+       },
+       {
+        "c": "姐",
+        "py": "jiě",
+        "zy": "ㄐㄧㄝˇ",
+        "tone": 3,
+        "en": "older sister; Miss"
+       }
+      ]
+     }
+    ]
+   },
+   "mapNode": "hp-141",
+   "location": "alley:a15"
+  }
+ ],
+ "places": {
+  "apartment": {
+   "name": [
+    {
+     "w": "家",
+     "py": "jiā",
+     "zy": "ㄐㄧㄚ",
+     "en": "home",
+     "chars": [
+      {
+       "c": "家",
+       "py": "jiā",
+       "zy": "ㄐㄧㄚ",
+       "tone": 1,
+       "en": "home"
+      }
+     ]
+    }
+   ],
+   "nameEn": "Home (your apartment)",
+   "segs": [
+    {
+     "w": "臺北市",
+     "py": "táiběishì",
+     "zy": "ㄊㄞˊ ㄅㄟˇ ㄕˋ",
+     "en": "Taipei City (臺 is the formal form of 台, used on address plates)",
+     "chars": [
+      {
+       "c": "臺",
+       "py": "tái",
+       "zy": "ㄊㄞˊ",
+       "tone": 2,
+       "en": "Tai (formal form of 台)"
+      },
+      {
+       "c": "北",
+       "py": "běi",
+       "zy": "ㄅㄟˇ",
+       "tone": 3,
+       "en": "north"
+      },
+      {
+       "c": "市",
+       "py": "shì",
+       "zy": "ㄕˋ",
+       "tone": 4,
+       "en": "city; market"
+      }
+     ]
+    },
+    {
+     "w": "大安區",
+     "py": "dà'ānqū",
+     "zy": "ㄉㄚˋ ㄢ ㄑㄩ",
+     "en": "Da'an District",
+     "chars": [
+      {
+       "c": "大",
+       "py": "dà",
+       "zy": "ㄉㄚˋ",
+       "tone": 4,
+       "en": "big"
+      },
+      {
+       "c": "安",
+       "py": "ān",
+       "zy": "ㄢ",
+       "tone": 1,
+       "en": "peace, safe"
+      },
+      {
+       "c": "區",
+       "py": "qū",
+       "zy": "ㄑㄩ",
+       "tone": 1,
+       "en": "district"
+      }
+     ]
+    },
+    {
+     "w": "泰順街",
+     "py": "tàishùnjiē",
+     "zy": "ㄊㄞˋ ㄕㄨㄣˋ ㄐㄧㄝ",
+     "en": "Taishun Street",
+     "chars": [
+      {
+       "c": "泰",
+       "py": "tài",
+       "zy": "ㄊㄞˋ",
+       "tone": 4,
+       "en": "peaceful; grand"
+      },
+      {
+       "c": "順",
+       "py": "shùn",
+       "zy": "ㄕㄨㄣˋ",
+       "tone": 4,
+       "en": "smooth"
+      },
+      {
+       "c": "街",
+       "py": "jiē",
+       "zy": "ㄐㄧㄝ",
+       "tone": 1,
+       "en": "street"
+      }
+     ]
+    },
+    {
+     "w": "38"
+    },
+    {
+     "w": "巷",
+     "py": "xiàng",
+     "zy": "ㄒㄧㄤˋ",
+     "en": "lane (a side street off a road)",
+     "chars": [
+      {
+       "c": "巷",
+       "py": "xiàng",
+       "zy": "ㄒㄧㄤˋ",
+       "tone": 4,
+       "en": "lane"
+      }
+     ]
+    },
+    {
+     "w": "9"
+    },
+    {
+     "w": "號",
+     "py": "hào",
+     "zy": "ㄏㄠˋ",
+     "en": "No. (house number)",
+     "chars": [
+      {
+       "c": "號",
+       "py": "hào",
+       "zy": "ㄏㄠˋ",
+       "tone": 4,
+       "en": "number; house no."
+      }
+     ]
+    },
+    {
+     "w": "4"
+    },
+    {
+     "w": "樓",
+     "py": "lóu",
+     "zy": "ㄌㄡˊ",
+     "en": "floor (3樓 = 3rd floor)",
+     "chars": [
+      {
+       "c": "樓",
+       "py": "lóu",
+       "zy": "ㄌㄡˊ",
+       "tone": 2,
+       "en": "floor; building"
+      }
+     ]
+    }
+   ],
+   "short": [
+    {
+     "w": "泰順街",
+     "py": "tàishùnjiē",
+     "zy": "ㄊㄞˋ ㄕㄨㄣˋ ㄐㄧㄝ",
+     "en": "Taishun Street",
+     "chars": [
+      {
+       "c": "泰",
+       "py": "tài",
+       "zy": "ㄊㄞˋ",
+       "tone": 4,
+       "en": "peaceful; grand"
+      },
+      {
+       "c": "順",
+       "py": "shùn",
+       "zy": "ㄕㄨㄣˋ",
+       "tone": 4,
+       "en": "smooth"
+      },
+      {
+       "c": "街",
+       "py": "jiē",
+       "zy": "ㄐㄧㄝ",
+       "tone": 1,
+       "en": "street"
+      }
+     ]
+    },
+    {
+     "w": "38"
+    },
+    {
+     "w": "巷",
+     "py": "xiàng",
+     "zy": "ㄒㄧㄤˋ",
+     "en": "lane (a side street off a road)",
+     "chars": [
+      {
+       "c": "巷",
+       "py": "xiàng",
+       "zy": "ㄒㄧㄤˋ",
+       "tone": 4,
+       "en": "lane"
+      }
+     ]
+    },
+    {
+     "w": "9"
+    },
+    {
+     "w": "號",
+     "py": "hào",
+     "zy": "ㄏㄠˋ",
+     "en": "No. (house number)",
+     "chars": [
+      {
+       "c": "號",
+       "py": "hào",
+       "zy": "ㄏㄠˋ",
+       "tone": 4,
+       "en": "number; house no."
+      }
+     ]
+    },
+    {
+     "w": "4"
+    },
+    {
+     "w": "樓",
+     "py": "lóu",
+     "zy": "ㄌㄡˊ",
+     "en": "floor (3樓 = 3rd floor)",
+     "chars": [
+      {
+       "c": "樓",
+       "py": "lóu",
+       "zy": "ㄌㄡˊ",
+       "tone": 2,
+       "en": "floor; building"
+      }
+     ]
+    }
+   ],
+   "en": "4F, No. 9, Lane 38, Taishun St., Da'an Dist., Taipei City",
+   "mapNode": "apartment",
+   "location": "apartment"
+  },
+  "learning-center": {
+   "name": [
+    {
+     "w": "城南",
+     "py": "chéngnán",
+     "zy": "ㄔㄥˊ ㄋㄢˊ",
+     "en": "Chengnan (lit. \"south of the city\")",
+     "chars": [
+      {
+       "c": "城",
+       "py": "chéng",
+       "zy": "ㄔㄥˊ",
+       "tone": 2,
+       "en": "city; city wall"
+      },
+      {
+       "c": "南",
+       "py": "nán",
+       "zy": "ㄋㄢˊ",
+       "tone": 2,
+       "en": "south"
+      }
+     ]
+    },
+    {
+     "w": "華語",
+     "py": "huáyǔ",
+     "zy": "ㄏㄨㄚˊ ㄩˇ",
+     "en": "Mandarin Chinese (as taught to learners)",
+     "chars": [
+      {
+       "c": "華",
+       "py": "huá",
+       "zy": "ㄏㄨㄚˊ",
+       "tone": 2,
+       "en": "Chinese; splendid"
+      },
+      {
+       "c": "語",
+       "py": "yǔ",
+       "zy": "ㄩˇ",
+       "tone": 3,
+       "en": "language"
+      }
+     ]
+    },
+    {
+     "w": "中心",
+     "py": "zhōngxīn",
+     "zy": "ㄓㄨㄥ ㄒㄧㄣ",
+     "en": "center",
+     "chars": [
+      {
+       "c": "中",
+       "py": "zhōng",
+       "zy": "ㄓㄨㄥ",
+       "tone": 1,
+       "en": "middle; medium"
+      },
+      {
+       "c": "心",
+       "py": "xīn",
+       "zy": "ㄒㄧㄣ",
+       "tone": 1,
+       "en": "heart; center"
+      }
+     ]
+    }
+   ],
+   "nameEn": "Chengnan Chinese Language Center",
+   "segs": [
+    {
+     "w": "龍泉街",
+     "py": "lóngquánjiē",
+     "zy": "ㄌㄨㄥˊ ㄑㄩㄢˊ ㄐㄧㄝ",
+     "en": "Longquan Street",
+     "chars": [
+      {
+       "c": "龍",
+       "py": "lóng",
+       "zy": "ㄌㄨㄥˊ",
+       "tone": 2,
+       "en": "dragon"
+      },
+      {
+       "c": "泉",
+       "py": "quán",
+       "zy": "ㄑㄩㄢˊ",
+       "tone": 2,
+       "en": "spring (water)"
+      },
+      {
+       "c": "街",
+       "py": "jiē",
+       "zy": "ㄐㄧㄝ",
+       "tone": 1,
+       "en": "street"
+      }
+     ]
+    },
+    {
+     "w": "27"
+    },
+    {
+     "w": "號",
+     "py": "hào",
+     "zy": "ㄏㄠˋ",
+     "en": "No. (house number)",
+     "chars": [
+      {
+       "c": "號",
+       "py": "hào",
+       "zy": "ㄏㄠˋ",
+       "tone": 4,
+       "en": "number; house no."
+      }
+     ]
+    },
+    {
+     "w": "2"
+    },
+    {
+     "w": "樓",
+     "py": "lóu",
+     "zy": "ㄌㄡˊ",
+     "en": "floor (3樓 = 3rd floor)",
+     "chars": [
+      {
+       "c": "樓",
+       "py": "lóu",
+       "zy": "ㄌㄡˊ",
+       "tone": 2,
+       "en": "floor; building"
+      }
+     ]
+    }
+   ],
+   "en": "2F, No. 27, Longquan St.",
+   "mapNode": "learning-center",
+   "location": "learning-center"
+  },
+  "milkshack": {
+   "name": [
+    {
+     "w": "鮮奶小屋",
+     "py": "xiānnǎixiǎowū",
+     "zy": "ㄒㄧㄢ ㄋㄞˇ ㄒㄧㄠˇ ㄨ",
+     "en": "Milkshack (lit. \"fresh-milk hut\")",
+     "chars": [
+      {
+       "c": "鮮",
+       "py": "xiān",
+       "zy": "ㄒㄧㄢ",
+       "tone": 1,
+       "en": "fresh"
+      },
+      {
+       "c": "奶",
+       "py": "nǎi",
+       "zy": "ㄋㄞˇ",
+       "tone": 3,
+       "en": "milk"
+      },
+      {
+       "c": "小",
+       "py": "xiǎo",
+       "zy": "ㄒㄧㄠˇ",
+       "tone": 3,
+       "en": "small"
+      },
+      {
+       "c": "屋",
+       "py": "wū",
+       "zy": "ㄨ",
+       "tone": 1,
+       "en": "house, hut"
+      }
+     ]
+    }
+   ],
+   "nameEn": "Milkshack",
+   "segs": [
+    {
+     "w": "龍泉街",
+     "py": "lóngquánjiē",
+     "zy": "ㄌㄨㄥˊ ㄑㄩㄢˊ ㄐㄧㄝ",
+     "en": "Longquan Street",
+     "chars": [
+      {
+       "c": "龍",
+       "py": "lóng",
+       "zy": "ㄌㄨㄥˊ",
+       "tone": 2,
+       "en": "dragon"
+      },
+      {
+       "c": "泉",
+       "py": "quán",
+       "zy": "ㄑㄩㄢˊ",
+       "tone": 2,
+       "en": "spring (water)"
+      },
+      {
+       "c": "街",
+       "py": "jiē",
+       "zy": "ㄐㄧㄝ",
+       "tone": 1,
+       "en": "street"
+      }
+     ]
+    },
+    {
+     "w": "19"
+    },
+    {
+     "w": "號",
+     "py": "hào",
+     "zy": "ㄏㄠˋ",
+     "en": "No. (house number)",
+     "chars": [
+      {
+       "c": "號",
+       "py": "hào",
+       "zy": "ㄏㄠˋ",
+       "tone": 4,
+       "en": "number; house no."
+      }
+     ]
+    }
+   ],
+   "mapNode": "milkshack",
+   "location": "shop:milkshack"
+  },
+  "ama": {
+   "name": [
+    {
+     "w": "阿嬤",
+     "py": "āmà",
+     "zy": "ㄚ ㄇㄚˋ",
+     "en": "grandma (Taiwanese \"a-má\")",
+     "chars": [
+      {
+       "c": "阿",
+       "py": "ā",
+       "zy": "ㄚ",
+       "tone": 1,
+       "en": "(friendly prefix)"
+      },
+      {
+       "c": "嬤",
+       "py": "mà",
+       "zy": "ㄇㄚˋ",
+       "tone": 4,
+       "en": "grandma (阿嬤)"
+      }
+     ]
+    },
+    {
+     "w": "滷肉飯",
+     "py": "lǔròufàn",
+     "zy": "ㄌㄨˇ ㄖㄡˋ ㄈㄢˋ",
+     "en": "braised pork rice",
+     "chars": [
+      {
+       "c": "滷",
+       "py": "lǔ",
+       "zy": "ㄌㄨˇ",
+       "tone": 3,
+       "en": "braise in soy sauce"
+      },
+      {
+       "c": "肉",
+       "py": "ròu",
+       "zy": "ㄖㄡˋ",
+       "tone": 4,
+       "en": "meat"
+      },
+      {
+       "c": "飯",
+       "py": "fàn",
+       "zy": "ㄈㄢˋ",
+       "tone": 4,
+       "en": "cooked rice; meal"
+      }
+     ]
+    }
+   ],
+   "nameEn": "A-Ma Braised Pork Rice",
+   "segs": [
+    {
+     "w": "龍泉街",
+     "py": "lóngquánjiē",
+     "zy": "ㄌㄨㄥˊ ㄑㄩㄢˊ ㄐㄧㄝ",
+     "en": "Longquan Street",
+     "chars": [
+      {
+       "c": "龍",
+       "py": "lóng",
+       "zy": "ㄌㄨㄥˊ",
+       "tone": 2,
+       "en": "dragon"
+      },
+      {
+       "c": "泉",
+       "py": "quán",
+       "zy": "ㄑㄩㄢˊ",
+       "tone": 2,
+       "en": "spring (water)"
+      },
+      {
+       "c": "街",
+       "py": "jiē",
+       "zy": "ㄐㄧㄝ",
+       "tone": 1,
+       "en": "street"
+      }
+     ]
+    },
+    {
+     "w": "21"
+    },
+    {
+     "w": "號",
+     "py": "hào",
+     "zy": "ㄏㄠˋ",
+     "en": "No. (house number)",
+     "chars": [
+      {
+       "c": "號",
+       "py": "hào",
+       "zy": "ㄏㄠˋ",
+       "tone": 4,
+       "en": "number; house no."
+      }
+     ]
+    }
+   ],
+   "mapNode": "ama",
+   "location": "shop:ama"
+  },
+  "yansuji": {
+   "name": [
+    {
+     "w": "師大",
+     "py": "shīdà",
+     "zy": "ㄕ ㄉㄚˋ",
+     "en": "Shida (short for National Taiwan Normal University)",
+     "chars": [
+      {
+       "c": "師",
+       "py": "shī",
+       "zy": "ㄕ",
+       "tone": 1,
+       "en": "teacher"
+      },
+      {
+       "c": "大",
+       "py": "dà",
+       "zy": "ㄉㄚˋ",
+       "tone": 4,
+       "en": "university (short for 大學)"
+      }
+     ]
+    },
+    {
+     "w": "鹽酥雞",
+     "py": "yánsūjī",
+     "zy": "ㄧㄢˊ ㄙㄨ ㄐㄧ",
+     "en": "Taiwanese popcorn chicken (lit. \"salty crispy chicken\")",
+     "chars": [
+      {
+       "c": "鹽",
+       "py": "yán",
+       "zy": "ㄧㄢˊ",
+       "tone": 2,
+       "en": "salt"
+      },
+      {
+       "c": "酥",
+       "py": "sū",
+       "zy": "ㄙㄨ",
+       "tone": 1,
+       "en": "crispy"
+      },
+      {
+       "c": "雞",
+       "py": "jī",
+       "zy": "ㄐㄧ",
+       "tone": 1,
+       "en": "chicken"
+      }
+     ]
+    }
+   ],
+   "nameEn": "Shida Popcorn Chicken",
+   "segs": [
+    {
+     "w": "龍泉街",
+     "py": "lóngquánjiē",
+     "zy": "ㄌㄨㄥˊ ㄑㄩㄢˊ ㄐㄧㄝ",
+     "en": "Longquan Street",
+     "chars": [
+      {
+       "c": "龍",
+       "py": "lóng",
+       "zy": "ㄌㄨㄥˊ",
+       "tone": 2,
+       "en": "dragon"
+      },
+      {
+       "c": "泉",
+       "py": "quán",
+       "zy": "ㄑㄩㄢˊ",
+       "tone": 2,
+       "en": "spring (water)"
+      },
+      {
+       "c": "街",
+       "py": "jiē",
+       "zy": "ㄐㄧㄝ",
+       "tone": 1,
+       "en": "street"
+      }
+     ]
+    },
+    {
+     "w": "23"
+    },
+    {
+     "w": "號",
+     "py": "hào",
+     "zy": "ㄏㄠˋ",
+     "en": "No. (house number)",
+     "chars": [
+      {
+       "c": "號",
+       "py": "hào",
+       "zy": "ㄏㄠˋ",
+       "tone": 4,
+       "en": "number; house no."
+      }
+     ]
+    }
+   ],
+   "mapNode": "yansuji",
+   "location": "shop:yansuji"
+  }
+ },
+ "floorLabels": {
+  "1": [
+   {
+    "w": "一樓",
+    "py": "yīlóu",
+    "zy": "ㄧ ㄌㄡˊ",
+    "en": "floor 1 (1F)",
+    "chars": [
+     {
+      "c": "一",
+      "py": "yī",
+      "zy": "ㄧ",
+      "tone": 1,
+      "en": "one"
+     },
+     {
+      "c": "樓",
+      "py": "lóu",
+      "zy": "ㄌㄡˊ",
+      "tone": 2,
+      "en": "floor; building"
+     }
+    ]
+   }
+  ],
+  "2": [
+   {
+    "w": "二樓",
+    "py": "èrlóu",
+    "zy": "ㄦˋ ㄌㄡˊ",
+    "en": "floor 2 (2F)",
+    "chars": [
+     {
+      "c": "二",
+      "py": "èr",
+      "zy": "ㄦˋ",
+      "tone": 4,
+      "en": "two"
+     },
+     {
+      "c": "樓",
+      "py": "lóu",
+      "zy": "ㄌㄡˊ",
+      "tone": 2,
+      "en": "floor; building"
+     }
+    ]
+   }
+  ],
+  "3": [
+   {
+    "w": "三樓",
+    "py": "sānlóu",
+    "zy": "ㄙㄢ ㄌㄡˊ",
+    "en": "floor 3 (3F)",
+    "chars": [
+     {
+      "c": "三",
+      "py": "sān",
+      "zy": "ㄙㄢ",
+      "tone": 1,
+      "en": "three"
+     },
+     {
+      "c": "樓",
+      "py": "lóu",
+      "zy": "ㄌㄡˊ",
+      "tone": 2,
+      "en": "floor; building"
+     }
+    ]
+   }
+  ],
+  "4": [
+   {
+    "w": "四樓",
+    "py": "sìlóu",
+    "zy": "ㄙˋ ㄌㄡˊ",
+    "en": "floor 4 (4F)",
+    "chars": [
+     {
+      "c": "四",
+      "py": "sì",
+      "zy": "ㄙˋ",
+      "tone": 4,
+      "en": "four"
+     },
+     {
+      "c": "樓",
+      "py": "lóu",
+      "zy": "ㄌㄡˊ",
+      "tone": 2,
+      "en": "floor; building"
+     }
+    ]
+   }
+  ],
+  "5": [
+   {
+    "w": "五樓",
+    "py": "wǔlóu",
+    "zy": "ㄨˇ ㄌㄡˊ",
+    "en": "floor 5 (5F)",
+    "chars": [
+     {
+      "c": "五",
+      "py": "wǔ",
+      "zy": "ㄨˇ",
+      "tone": 3,
+      "en": "five"
+     },
+     {
+      "c": "樓",
+      "py": "lóu",
+      "zy": "ㄌㄡˊ",
+      "tone": 2,
+      "en": "floor; building"
+     }
+    ]
+   }
+  ],
+  "6": [
+   {
+    "w": "六樓",
+    "py": "liùlóu",
+    "zy": "ㄌㄧㄡˋ ㄌㄡˊ",
+    "en": "floor 6 (6F)",
+    "chars": [
+     {
+      "c": "六",
+      "py": "liù",
+      "zy": "ㄌㄧㄡˋ",
+      "tone": 4,
+      "en": "six"
+     },
+     {
+      "c": "樓",
+      "py": "lóu",
+      "zy": "ㄌㄡˊ",
+      "tone": 2,
+      "en": "floor; building"
+     }
+    ]
+   }
+  ],
+  "B1": [
+   {
+    "w": "地下室",
+    "py": "dìxiàshì",
+    "zy": "ㄉㄧˋ ㄒㄧㄚˋ ㄕˋ",
+    "en": "basement",
+    "chars": [
+     {
+      "c": "地",
+      "py": "dì",
+      "zy": "ㄉㄧˋ",
+      "tone": 4,
+      "en": "ground, earth"
+     },
+     {
+      "c": "下",
+      "py": "xià",
+      "zy": "ㄒㄧㄚˋ",
+      "tone": 4,
+      "en": "down; below"
+     },
+     {
+      "c": "室",
+      "py": "shì",
+      "zy": "ㄕˋ",
+      "tone": 4,
+      "en": "room"
+     }
+    ]
+   }
+  ]
+ },
+ "map": {
+  "width": 1000,
+  "height": 1000,
+  "nodes": [
+   {
+    "id": "hp-pucheng",
+    "x": 110,
+    "y": 100
+   },
+   {
+    "id": "hp-shida",
+    "x": 300,
+    "y": 100
+   },
+   {
+    "id": "hp-91",
+    "x": 420,
+    "y": 100
+   },
+   {
+    "id": "hp-longquan",
+    "x": 540,
+    "y": 100
+   },
+   {
+    "id": "hp-141",
+    "x": 670,
+    "y": 100
+   },
+   {
+    "id": "hp-taishun",
+    "x": 800,
+    "y": 100
+   },
+   {
+    "id": "hp-east",
+    "x": 920,
+    "y": 100
+   },
+   {
+    "id": "sd-39",
+    "x": 300,
+    "y": 260
+   },
+   {
+    "id": "sd-49",
+    "x": 300,
+    "y": 340
+   },
+   {
+    "id": "sd-59",
+    "x": 300,
+    "y": 420
+   },
+   {
+    "id": "sd-93",
+    "x": 300,
+    "y": 560
+   },
+   {
+    "id": "sd-yunhe",
+    "x": 300,
+    "y": 650
+   },
+   {
+    "id": "sd-117",
+    "x": 300,
+    "y": 760
+   },
+   {
+    "id": "sd-south",
+    "x": 300,
+    "y": 900
+   },
+   {
+    "id": "lq-39",
+    "x": 540,
+    "y": 260
+   },
+   {
+    "id": "milkshack",
+    "x": 540,
+    "y": 185,
+    "label": [
+     {
+      "w": "鮮奶小屋",
+      "py": "xiānnǎixiǎowū",
+      "zy": "ㄒㄧㄢ ㄋㄞˇ ㄒㄧㄠˇ ㄨ",
+      "en": "Milkshack (lit. \"fresh-milk hut\")",
+      "chars": [
+       {
+        "c": "鮮",
+        "py": "xiān",
+        "zy": "ㄒㄧㄢ",
+        "tone": 1,
+        "en": "fresh"
+       },
+       {
+        "c": "奶",
+        "py": "nǎi",
+        "zy": "ㄋㄞˇ",
+        "tone": 3,
+        "en": "milk"
+       },
+       {
+        "c": "小",
+        "py": "xiǎo",
+        "zy": "ㄒㄧㄠˇ",
+        "tone": 3,
+        "en": "small"
+       },
+       {
+        "c": "屋",
+        "py": "wū",
+        "zy": "ㄨ",
+        "tone": 1,
+        "en": "house, hut"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "ama",
+    "x": 540,
+    "y": 205,
+    "label": [
+     {
+      "w": "阿嬤",
+      "py": "āmà",
+      "zy": "ㄚ ㄇㄚˋ",
+      "en": "grandma (Taiwanese \"a-má\")",
+      "chars": [
+       {
+        "c": "阿",
+        "py": "ā",
+        "zy": "ㄚ",
+        "tone": 1,
+        "en": "(friendly prefix)"
+       },
+       {
+        "c": "嬤",
+        "py": "mà",
+        "zy": "ㄇㄚˋ",
+        "tone": 4,
+        "en": "grandma (阿嬤)"
+       }
+      ]
+     },
+     {
+      "w": "滷肉飯",
+      "py": "lǔròufàn",
+      "zy": "ㄌㄨˇ ㄖㄡˋ ㄈㄢˋ",
+      "en": "braised pork rice",
+      "chars": [
+       {
+        "c": "滷",
+        "py": "lǔ",
+        "zy": "ㄌㄨˇ",
+        "tone": 3,
+        "en": "braise in soy sauce"
+       },
+       {
+        "c": "肉",
+        "py": "ròu",
+        "zy": "ㄖㄡˋ",
+        "tone": 4,
+        "en": "meat"
+       },
+       {
+        "c": "飯",
+        "py": "fàn",
+        "zy": "ㄈㄢˋ",
+        "tone": 4,
+        "en": "cooked rice; meal"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "yansuji",
+    "x": 540,
+    "y": 225,
+    "label": [
+     {
+      "w": "師大",
+      "py": "shīdà",
+      "zy": "ㄕ ㄉㄚˋ",
+      "en": "Shida (short for National Taiwan Normal University)",
+      "chars": [
+       {
+        "c": "師",
+        "py": "shī",
+        "zy": "ㄕ",
+        "tone": 1,
+        "en": "teacher"
+       },
+       {
+        "c": "大",
+        "py": "dà",
+        "zy": "ㄉㄚˋ",
+        "tone": 4,
+        "en": "university (short for 大學)"
+       }
+      ]
+     },
+     {
+      "w": "鹽酥雞",
+      "py": "yánsūjī",
+      "zy": "ㄧㄢˊ ㄙㄨ ㄐㄧ",
+      "en": "Taiwanese popcorn chicken (lit. \"salty crispy chicken\")",
+      "chars": [
+       {
+        "c": "鹽",
+        "py": "yán",
+        "zy": "ㄧㄢˊ",
+        "tone": 2,
+        "en": "salt"
+       },
+       {
+        "c": "酥",
+        "py": "sū",
+        "zy": "ㄙㄨ",
+        "tone": 1,
+        "en": "crispy"
+       },
+       {
+        "c": "雞",
+        "py": "jī",
+        "zy": "ㄐㄧ",
+        "tone": 1,
+        "en": "chicken"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "learning-center",
+    "x": 540,
+    "y": 300,
+    "label": [
+     {
+      "w": "城南",
+      "py": "chéngnán",
+      "zy": "ㄔㄥˊ ㄋㄢˊ",
+      "en": "Chengnan (lit. \"south of the city\")",
+      "chars": [
+       {
+        "c": "城",
+        "py": "chéng",
+        "zy": "ㄔㄥˊ",
+        "tone": 2,
+        "en": "city; city wall"
+       },
+       {
+        "c": "南",
+        "py": "nán",
+        "zy": "ㄋㄢˊ",
+        "tone": 2,
+        "en": "south"
+       }
+      ]
+     },
+     {
+      "w": "華語",
+      "py": "huáyǔ",
+      "zy": "ㄏㄨㄚˊ ㄩˇ",
+      "en": "Mandarin Chinese (as taught to learners)",
+      "chars": [
+       {
+        "c": "華",
+        "py": "huá",
+        "zy": "ㄏㄨㄚˊ",
+        "tone": 2,
+        "en": "Chinese; splendid"
+       },
+       {
+        "c": "語",
+        "py": "yǔ",
+        "zy": "ㄩˇ",
+        "tone": 3,
+        "en": "language"
+       }
+      ]
+     },
+     {
+      "w": "中心",
+      "py": "zhōngxīn",
+      "zy": "ㄓㄨㄥ ㄒㄧㄣ",
+      "en": "center",
+      "chars": [
+       {
+        "c": "中",
+        "py": "zhōng",
+        "zy": "ㄓㄨㄥ",
+        "tone": 1,
+        "en": "middle; medium"
+       },
+       {
+        "c": "心",
+        "py": "xīn",
+        "zy": "ㄒㄧㄣ",
+        "tone": 1,
+        "en": "heart; center"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "lq-34",
+    "x": 540,
+    "y": 370
+   },
+   {
+    "id": "lq-52",
+    "x": 540,
+    "y": 470
+   },
+   {
+    "id": "lq-yunhe",
+    "x": 540,
+    "y": 650
+   },
+   {
+    "id": "lq-76",
+    "x": 540,
+    "y": 760
+   },
+   {
+    "id": "ts-16",
+    "x": 800,
+    "y": 200
+   },
+   {
+    "id": "ts-26",
+    "x": 800,
+    "y": 290
+   },
+   {
+    "id": "apartment",
+    "x": 800,
+    "y": 380,
+    "label": [
+     {
+      "w": "家",
+      "py": "jiā",
+      "zy": "ㄐㄧㄚ",
+      "en": "home",
+      "chars": [
+       {
+        "c": "家",
+        "py": "jiā",
+        "zy": "ㄐㄧㄚ",
+        "tone": 1,
+        "en": "home"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "ts-44",
+    "x": 800,
+    "y": 470
+   },
+   {
+    "id": "ts-yunhe",
+    "x": 800,
+    "y": 650
+   },
+   {
+    "id": "pc-13",
+    "x": 150,
+    "y": 280
+   },
+   {
+    "id": "pc-24",
+    "x": 185,
+    "y": 470
+   },
+   {
+    "id": "pc-yunhe",
+    "x": 215,
+    "y": 650
+   },
+   {
+    "id": "yh-12",
+    "x": 420,
+    "y": 650
+   }
+  ],
+  "edges": [
+   {
+    "from": "hp-pucheng",
+    "to": "hp-shida",
+    "street": [
+     {
+      "w": "和平東路",
+      "py": "hépíngdōnglù",
+      "zy": "ㄏㄜˊ ㄆㄧㄥˊ ㄉㄨㄥ ㄌㄨˋ",
+      "en": "Heping East Road",
+      "chars": [
+       {
+        "c": "和",
+        "py": "hé",
+        "zy": "ㄏㄜˊ",
+        "tone": 2,
+        "en": "and; harmony"
+       },
+       {
+        "c": "平",
+        "py": "píng",
+        "zy": "ㄆㄧㄥˊ",
+        "tone": 2,
+        "en": "flat; peaceful"
+       },
+       {
+        "c": "東",
+        "py": "dōng",
+        "zy": "ㄉㄨㄥ",
+        "tone": 1,
+        "en": "east"
+       },
+       {
+        "c": "路",
+        "py": "lù",
+        "zy": "ㄌㄨˋ",
+        "tone": 4,
+        "en": "road"
+       }
+      ]
+     },
+     {
+      "w": "一段",
+      "py": "yīduàn",
+      "zy": "ㄧ ㄉㄨㄢˋ",
+      "en": "Section 1 (of a long road)",
+      "chars": [
+       {
+        "c": "一",
+        "py": "yī",
+        "zy": "ㄧ",
+        "tone": 1,
+        "en": "one"
+       },
+       {
+        "c": "段",
+        "py": "duàn",
+        "zy": "ㄉㄨㄢˋ",
+        "tone": 4,
+        "en": "section (of a long road)"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "from": "hp-shida",
+    "to": "hp-91",
+    "street": [
+     {
+      "w": "和平東路",
+      "py": "hépíngdōnglù",
+      "zy": "ㄏㄜˊ ㄆㄧㄥˊ ㄉㄨㄥ ㄌㄨˋ",
+      "en": "Heping East Road",
+      "chars": [
+       {
+        "c": "和",
+        "py": "hé",
+        "zy": "ㄏㄜˊ",
+        "tone": 2,
+        "en": "and; harmony"
+       },
+       {
+        "c": "平",
+        "py": "píng",
+        "zy": "ㄆㄧㄥˊ",
+        "tone": 2,
+        "en": "flat; peaceful"
+       },
+       {
+        "c": "東",
+        "py": "dōng",
+        "zy": "ㄉㄨㄥ",
+        "tone": 1,
+        "en": "east"
+       },
+       {
+        "c": "路",
+        "py": "lù",
+        "zy": "ㄌㄨˋ",
+        "tone": 4,
+        "en": "road"
+       }
+      ]
+     },
+     {
+      "w": "一段",
+      "py": "yīduàn",
+      "zy": "ㄧ ㄉㄨㄢˋ",
+      "en": "Section 1 (of a long road)",
+      "chars": [
+       {
+        "c": "一",
+        "py": "yī",
+        "zy": "ㄧ",
+        "tone": 1,
+        "en": "one"
+       },
+       {
+        "c": "段",
+        "py": "duàn",
+        "zy": "ㄉㄨㄢˋ",
+        "tone": 4,
+        "en": "section (of a long road)"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "from": "hp-91",
+    "to": "hp-longquan",
+    "street": [
+     {
+      "w": "和平東路",
+      "py": "hépíngdōnglù",
+      "zy": "ㄏㄜˊ ㄆㄧㄥˊ ㄉㄨㄥ ㄌㄨˋ",
+      "en": "Heping East Road",
+      "chars": [
+       {
+        "c": "和",
+        "py": "hé",
+        "zy": "ㄏㄜˊ",
+        "tone": 2,
+        "en": "and; harmony"
+       },
+       {
+        "c": "平",
+        "py": "píng",
+        "zy": "ㄆㄧㄥˊ",
+        "tone": 2,
+        "en": "flat; peaceful"
+       },
+       {
+        "c": "東",
+        "py": "dōng",
+        "zy": "ㄉㄨㄥ",
+        "tone": 1,
+        "en": "east"
+       },
+       {
+        "c": "路",
+        "py": "lù",
+        "zy": "ㄌㄨˋ",
+        "tone": 4,
+        "en": "road"
+       }
+      ]
+     },
+     {
+      "w": "一段",
+      "py": "yīduàn",
+      "zy": "ㄧ ㄉㄨㄢˋ",
+      "en": "Section 1 (of a long road)",
+      "chars": [
+       {
+        "c": "一",
+        "py": "yī",
+        "zy": "ㄧ",
+        "tone": 1,
+        "en": "one"
+       },
+       {
+        "c": "段",
+        "py": "duàn",
+        "zy": "ㄉㄨㄢˋ",
+        "tone": 4,
+        "en": "section (of a long road)"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "from": "hp-longquan",
+    "to": "hp-141",
+    "street": [
+     {
+      "w": "和平東路",
+      "py": "hépíngdōnglù",
+      "zy": "ㄏㄜˊ ㄆㄧㄥˊ ㄉㄨㄥ ㄌㄨˋ",
+      "en": "Heping East Road",
+      "chars": [
+       {
+        "c": "和",
+        "py": "hé",
+        "zy": "ㄏㄜˊ",
+        "tone": 2,
+        "en": "and; harmony"
+       },
+       {
+        "c": "平",
+        "py": "píng",
+        "zy": "ㄆㄧㄥˊ",
+        "tone": 2,
+        "en": "flat; peaceful"
+       },
+       {
+        "c": "東",
+        "py": "dōng",
+        "zy": "ㄉㄨㄥ",
+        "tone": 1,
+        "en": "east"
+       },
+       {
+        "c": "路",
+        "py": "lù",
+        "zy": "ㄌㄨˋ",
+        "tone": 4,
+        "en": "road"
+       }
+      ]
+     },
+     {
+      "w": "一段",
+      "py": "yīduàn",
+      "zy": "ㄧ ㄉㄨㄢˋ",
+      "en": "Section 1 (of a long road)",
+      "chars": [
+       {
+        "c": "一",
+        "py": "yī",
+        "zy": "ㄧ",
+        "tone": 1,
+        "en": "one"
+       },
+       {
+        "c": "段",
+        "py": "duàn",
+        "zy": "ㄉㄨㄢˋ",
+        "tone": 4,
+        "en": "section (of a long road)"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "from": "hp-141",
+    "to": "hp-taishun",
+    "street": [
+     {
+      "w": "和平東路",
+      "py": "hépíngdōnglù",
+      "zy": "ㄏㄜˊ ㄆㄧㄥˊ ㄉㄨㄥ ㄌㄨˋ",
+      "en": "Heping East Road",
+      "chars": [
+       {
+        "c": "和",
+        "py": "hé",
+        "zy": "ㄏㄜˊ",
+        "tone": 2,
+        "en": "and; harmony"
+       },
+       {
+        "c": "平",
+        "py": "píng",
+        "zy": "ㄆㄧㄥˊ",
+        "tone": 2,
+        "en": "flat; peaceful"
+       },
+       {
+        "c": "東",
+        "py": "dōng",
+        "zy": "ㄉㄨㄥ",
+        "tone": 1,
+        "en": "east"
+       },
+       {
+        "c": "路",
+        "py": "lù",
+        "zy": "ㄌㄨˋ",
+        "tone": 4,
+        "en": "road"
+       }
+      ]
+     },
+     {
+      "w": "一段",
+      "py": "yīduàn",
+      "zy": "ㄧ ㄉㄨㄢˋ",
+      "en": "Section 1 (of a long road)",
+      "chars": [
+       {
+        "c": "一",
+        "py": "yī",
+        "zy": "ㄧ",
+        "tone": 1,
+        "en": "one"
+       },
+       {
+        "c": "段",
+        "py": "duàn",
+        "zy": "ㄉㄨㄢˋ",
+        "tone": 4,
+        "en": "section (of a long road)"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "from": "hp-taishun",
+    "to": "hp-east",
+    "street": [
+     {
+      "w": "和平東路",
+      "py": "hépíngdōnglù",
+      "zy": "ㄏㄜˊ ㄆㄧㄥˊ ㄉㄨㄥ ㄌㄨˋ",
+      "en": "Heping East Road",
+      "chars": [
+       {
+        "c": "和",
+        "py": "hé",
+        "zy": "ㄏㄜˊ",
+        "tone": 2,
+        "en": "and; harmony"
+       },
+       {
+        "c": "平",
+        "py": "píng",
+        "zy": "ㄆㄧㄥˊ",
+        "tone": 2,
+        "en": "flat; peaceful"
+       },
+       {
+        "c": "東",
+        "py": "dōng",
+        "zy": "ㄉㄨㄥ",
+        "tone": 1,
+        "en": "east"
+       },
+       {
+        "c": "路",
+        "py": "lù",
+        "zy": "ㄌㄨˋ",
+        "tone": 4,
+        "en": "road"
+       }
+      ]
+     },
+     {
+      "w": "一段",
+      "py": "yīduàn",
+      "zy": "ㄧ ㄉㄨㄢˋ",
+      "en": "Section 1 (of a long road)",
+      "chars": [
+       {
+        "c": "一",
+        "py": "yī",
+        "zy": "ㄧ",
+        "tone": 1,
+        "en": "one"
+       },
+       {
+        "c": "段",
+        "py": "duàn",
+        "zy": "ㄉㄨㄢˋ",
+        "tone": 4,
+        "en": "section (of a long road)"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "from": "hp-shida",
+    "to": "sd-39",
+    "street": [
+     {
+      "w": "師大路",
+      "py": "shīdàlù",
+      "zy": "ㄕ ㄉㄚˋ ㄌㄨˋ",
+      "en": "Shida Road",
+      "chars": [
+       {
+        "c": "師",
+        "py": "shī",
+        "zy": "ㄕ",
+        "tone": 1,
+        "en": "teacher"
+       },
+       {
+        "c": "大",
+        "py": "dà",
+        "zy": "ㄉㄚˋ",
+        "tone": 4,
+        "en": "big"
+       },
+       {
+        "c": "路",
+        "py": "lù",
+        "zy": "ㄌㄨˋ",
+        "tone": 4,
+        "en": "road"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "from": "sd-39",
+    "to": "sd-49",
+    "street": [
+     {
+      "w": "師大路",
+      "py": "shīdàlù",
+      "zy": "ㄕ ㄉㄚˋ ㄌㄨˋ",
+      "en": "Shida Road",
+      "chars": [
+       {
+        "c": "師",
+        "py": "shī",
+        "zy": "ㄕ",
+        "tone": 1,
+        "en": "teacher"
+       },
+       {
+        "c": "大",
+        "py": "dà",
+        "zy": "ㄉㄚˋ",
+        "tone": 4,
+        "en": "big"
+       },
+       {
+        "c": "路",
+        "py": "lù",
+        "zy": "ㄌㄨˋ",
+        "tone": 4,
+        "en": "road"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "from": "sd-49",
+    "to": "sd-59",
+    "street": [
+     {
+      "w": "師大路",
+      "py": "shīdàlù",
+      "zy": "ㄕ ㄉㄚˋ ㄌㄨˋ",
+      "en": "Shida Road",
+      "chars": [
+       {
+        "c": "師",
+        "py": "shī",
+        "zy": "ㄕ",
+        "tone": 1,
+        "en": "teacher"
+       },
+       {
+        "c": "大",
+        "py": "dà",
+        "zy": "ㄉㄚˋ",
+        "tone": 4,
+        "en": "big"
+       },
+       {
+        "c": "路",
+        "py": "lù",
+        "zy": "ㄌㄨˋ",
+        "tone": 4,
+        "en": "road"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "from": "sd-59",
+    "to": "sd-93",
+    "street": [
+     {
+      "w": "師大路",
+      "py": "shīdàlù",
+      "zy": "ㄕ ㄉㄚˋ ㄌㄨˋ",
+      "en": "Shida Road",
+      "chars": [
+       {
+        "c": "師",
+        "py": "shī",
+        "zy": "ㄕ",
+        "tone": 1,
+        "en": "teacher"
+       },
+       {
+        "c": "大",
+        "py": "dà",
+        "zy": "ㄉㄚˋ",
+        "tone": 4,
+        "en": "big"
+       },
+       {
+        "c": "路",
+        "py": "lù",
+        "zy": "ㄌㄨˋ",
+        "tone": 4,
+        "en": "road"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "from": "sd-93",
+    "to": "sd-yunhe",
+    "street": [
+     {
+      "w": "師大路",
+      "py": "shīdàlù",
+      "zy": "ㄕ ㄉㄚˋ ㄌㄨˋ",
+      "en": "Shida Road",
+      "chars": [
+       {
+        "c": "師",
+        "py": "shī",
+        "zy": "ㄕ",
+        "tone": 1,
+        "en": "teacher"
+       },
+       {
+        "c": "大",
+        "py": "dà",
+        "zy": "ㄉㄚˋ",
+        "tone": 4,
+        "en": "big"
+       },
+       {
+        "c": "路",
+        "py": "lù",
+        "zy": "ㄌㄨˋ",
+        "tone": 4,
+        "en": "road"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "from": "sd-yunhe",
+    "to": "sd-117",
+    "street": [
+     {
+      "w": "師大路",
+      "py": "shīdàlù",
+      "zy": "ㄕ ㄉㄚˋ ㄌㄨˋ",
+      "en": "Shida Road",
+      "chars": [
+       {
+        "c": "師",
+        "py": "shī",
+        "zy": "ㄕ",
+        "tone": 1,
+        "en": "teacher"
+       },
+       {
+        "c": "大",
+        "py": "dà",
+        "zy": "ㄉㄚˋ",
+        "tone": 4,
+        "en": "big"
+       },
+       {
+        "c": "路",
+        "py": "lù",
+        "zy": "ㄌㄨˋ",
+        "tone": 4,
+        "en": "road"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "from": "sd-117",
+    "to": "sd-south",
+    "street": [
+     {
+      "w": "師大路",
+      "py": "shīdàlù",
+      "zy": "ㄕ ㄉㄚˋ ㄌㄨˋ",
+      "en": "Shida Road",
+      "chars": [
+       {
+        "c": "師",
+        "py": "shī",
+        "zy": "ㄕ",
+        "tone": 1,
+        "en": "teacher"
+       },
+       {
+        "c": "大",
+        "py": "dà",
+        "zy": "ㄉㄚˋ",
+        "tone": 4,
+        "en": "big"
+       },
+       {
+        "c": "路",
+        "py": "lù",
+        "zy": "ㄌㄨˋ",
+        "tone": 4,
+        "en": "road"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "from": "sd-39",
+    "to": "lq-39",
+    "street": [
+     {
+      "w": "師大路",
+      "py": "shīdàlù",
+      "zy": "ㄕ ㄉㄚˋ ㄌㄨˋ",
+      "en": "Shida Road",
+      "chars": [
+       {
+        "c": "師",
+        "py": "shī",
+        "zy": "ㄕ",
+        "tone": 1,
+        "en": "teacher"
+       },
+       {
+        "c": "大",
+        "py": "dà",
+        "zy": "ㄉㄚˋ",
+        "tone": 4,
+        "en": "big"
+       },
+       {
+        "c": "路",
+        "py": "lù",
+        "zy": "ㄌㄨˋ",
+        "tone": 4,
+        "en": "road"
+       }
+      ]
+     },
+     {
+      "w": "39"
+     },
+     {
+      "w": "巷",
+      "py": "xiàng",
+      "zy": "ㄒㄧㄤˋ",
+      "en": "lane (a side street off a road)",
+      "chars": [
+       {
+        "c": "巷",
+        "py": "xiàng",
+        "zy": "ㄒㄧㄤˋ",
+        "tone": 4,
+        "en": "lane"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "from": "hp-longquan",
+    "to": "milkshack",
+    "street": [
+     {
+      "w": "龍泉街",
+      "py": "lóngquánjiē",
+      "zy": "ㄌㄨㄥˊ ㄑㄩㄢˊ ㄐㄧㄝ",
+      "en": "Longquan Street",
+      "chars": [
+       {
+        "c": "龍",
+        "py": "lóng",
+        "zy": "ㄌㄨㄥˊ",
+        "tone": 2,
+        "en": "dragon"
+       },
+       {
+        "c": "泉",
+        "py": "quán",
+        "zy": "ㄑㄩㄢˊ",
+        "tone": 2,
+        "en": "spring (water)"
+       },
+       {
+        "c": "街",
+        "py": "jiē",
+        "zy": "ㄐㄧㄝ",
+        "tone": 1,
+        "en": "street"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "from": "milkshack",
+    "to": "ama",
+    "street": [
+     {
+      "w": "龍泉街",
+      "py": "lóngquánjiē",
+      "zy": "ㄌㄨㄥˊ ㄑㄩㄢˊ ㄐㄧㄝ",
+      "en": "Longquan Street",
+      "chars": [
+       {
+        "c": "龍",
+        "py": "lóng",
+        "zy": "ㄌㄨㄥˊ",
+        "tone": 2,
+        "en": "dragon"
+       },
+       {
+        "c": "泉",
+        "py": "quán",
+        "zy": "ㄑㄩㄢˊ",
+        "tone": 2,
+        "en": "spring (water)"
+       },
+       {
+        "c": "街",
+        "py": "jiē",
+        "zy": "ㄐㄧㄝ",
+        "tone": 1,
+        "en": "street"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "from": "ama",
+    "to": "yansuji",
+    "street": [
+     {
+      "w": "龍泉街",
+      "py": "lóngquánjiē",
+      "zy": "ㄌㄨㄥˊ ㄑㄩㄢˊ ㄐㄧㄝ",
+      "en": "Longquan Street",
+      "chars": [
+       {
+        "c": "龍",
+        "py": "lóng",
+        "zy": "ㄌㄨㄥˊ",
+        "tone": 2,
+        "en": "dragon"
+       },
+       {
+        "c": "泉",
+        "py": "quán",
+        "zy": "ㄑㄩㄢˊ",
+        "tone": 2,
+        "en": "spring (water)"
+       },
+       {
+        "c": "街",
+        "py": "jiē",
+        "zy": "ㄐㄧㄝ",
+        "tone": 1,
+        "en": "street"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "from": "yansuji",
+    "to": "lq-39",
+    "street": [
+     {
+      "w": "龍泉街",
+      "py": "lóngquánjiē",
+      "zy": "ㄌㄨㄥˊ ㄑㄩㄢˊ ㄐㄧㄝ",
+      "en": "Longquan Street",
+      "chars": [
+       {
+        "c": "龍",
+        "py": "lóng",
+        "zy": "ㄌㄨㄥˊ",
+        "tone": 2,
+        "en": "dragon"
+       },
+       {
+        "c": "泉",
+        "py": "quán",
+        "zy": "ㄑㄩㄢˊ",
+        "tone": 2,
+        "en": "spring (water)"
+       },
+       {
+        "c": "街",
+        "py": "jiē",
+        "zy": "ㄐㄧㄝ",
+        "tone": 1,
+        "en": "street"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "from": "lq-39",
+    "to": "learning-center",
+    "street": [
+     {
+      "w": "龍泉街",
+      "py": "lóngquánjiē",
+      "zy": "ㄌㄨㄥˊ ㄑㄩㄢˊ ㄐㄧㄝ",
+      "en": "Longquan Street",
+      "chars": [
+       {
+        "c": "龍",
+        "py": "lóng",
+        "zy": "ㄌㄨㄥˊ",
+        "tone": 2,
+        "en": "dragon"
+       },
+       {
+        "c": "泉",
+        "py": "quán",
+        "zy": "ㄑㄩㄢˊ",
+        "tone": 2,
+        "en": "spring (water)"
+       },
+       {
+        "c": "街",
+        "py": "jiē",
+        "zy": "ㄐㄧㄝ",
+        "tone": 1,
+        "en": "street"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "from": "learning-center",
+    "to": "lq-34",
+    "street": [
+     {
+      "w": "龍泉街",
+      "py": "lóngquánjiē",
+      "zy": "ㄌㄨㄥˊ ㄑㄩㄢˊ ㄐㄧㄝ",
+      "en": "Longquan Street",
+      "chars": [
+       {
+        "c": "龍",
+        "py": "lóng",
+        "zy": "ㄌㄨㄥˊ",
+        "tone": 2,
+        "en": "dragon"
+       },
+       {
+        "c": "泉",
+        "py": "quán",
+        "zy": "ㄑㄩㄢˊ",
+        "tone": 2,
+        "en": "spring (water)"
+       },
+       {
+        "c": "街",
+        "py": "jiē",
+        "zy": "ㄐㄧㄝ",
+        "tone": 1,
+        "en": "street"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "from": "lq-34",
+    "to": "lq-52",
+    "street": [
+     {
+      "w": "龍泉街",
+      "py": "lóngquánjiē",
+      "zy": "ㄌㄨㄥˊ ㄑㄩㄢˊ ㄐㄧㄝ",
+      "en": "Longquan Street",
+      "chars": [
+       {
+        "c": "龍",
+        "py": "lóng",
+        "zy": "ㄌㄨㄥˊ",
+        "tone": 2,
+        "en": "dragon"
+       },
+       {
+        "c": "泉",
+        "py": "quán",
+        "zy": "ㄑㄩㄢˊ",
+        "tone": 2,
+        "en": "spring (water)"
+       },
+       {
+        "c": "街",
+        "py": "jiē",
+        "zy": "ㄐㄧㄝ",
+        "tone": 1,
+        "en": "street"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "from": "lq-52",
+    "to": "lq-yunhe",
+    "street": [
+     {
+      "w": "龍泉街",
+      "py": "lóngquánjiē",
+      "zy": "ㄌㄨㄥˊ ㄑㄩㄢˊ ㄐㄧㄝ",
+      "en": "Longquan Street",
+      "chars": [
+       {
+        "c": "龍",
+        "py": "lóng",
+        "zy": "ㄌㄨㄥˊ",
+        "tone": 2,
+        "en": "dragon"
+       },
+       {
+        "c": "泉",
+        "py": "quán",
+        "zy": "ㄑㄩㄢˊ",
+        "tone": 2,
+        "en": "spring (water)"
+       },
+       {
+        "c": "街",
+        "py": "jiē",
+        "zy": "ㄐㄧㄝ",
+        "tone": 1,
+        "en": "street"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "from": "lq-yunhe",
+    "to": "lq-76",
+    "street": [
+     {
+      "w": "龍泉街",
+      "py": "lóngquánjiē",
+      "zy": "ㄌㄨㄥˊ ㄑㄩㄢˊ ㄐㄧㄝ",
+      "en": "Longquan Street",
+      "chars": [
+       {
+        "c": "龍",
+        "py": "lóng",
+        "zy": "ㄌㄨㄥˊ",
+        "tone": 2,
+        "en": "dragon"
+       },
+       {
+        "c": "泉",
+        "py": "quán",
+        "zy": "ㄑㄩㄢˊ",
+        "tone": 2,
+        "en": "spring (water)"
+       },
+       {
+        "c": "街",
+        "py": "jiē",
+        "zy": "ㄐㄧㄝ",
+        "tone": 1,
+        "en": "street"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "from": "hp-taishun",
+    "to": "ts-16",
+    "street": [
+     {
+      "w": "泰順街",
+      "py": "tàishùnjiē",
+      "zy": "ㄊㄞˋ ㄕㄨㄣˋ ㄐㄧㄝ",
+      "en": "Taishun Street",
+      "chars": [
+       {
+        "c": "泰",
+        "py": "tài",
+        "zy": "ㄊㄞˋ",
+        "tone": 4,
+        "en": "peaceful; grand"
+       },
+       {
+        "c": "順",
+        "py": "shùn",
+        "zy": "ㄕㄨㄣˋ",
+        "tone": 4,
+        "en": "smooth"
+       },
+       {
+        "c": "街",
+        "py": "jiē",
+        "zy": "ㄐㄧㄝ",
+        "tone": 1,
+        "en": "street"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "from": "ts-16",
+    "to": "ts-26",
+    "street": [
+     {
+      "w": "泰順街",
+      "py": "tàishùnjiē",
+      "zy": "ㄊㄞˋ ㄕㄨㄣˋ ㄐㄧㄝ",
+      "en": "Taishun Street",
+      "chars": [
+       {
+        "c": "泰",
+        "py": "tài",
+        "zy": "ㄊㄞˋ",
+        "tone": 4,
+        "en": "peaceful; grand"
+       },
+       {
+        "c": "順",
+        "py": "shùn",
+        "zy": "ㄕㄨㄣˋ",
+        "tone": 4,
+        "en": "smooth"
+       },
+       {
+        "c": "街",
+        "py": "jiē",
+        "zy": "ㄐㄧㄝ",
+        "tone": 1,
+        "en": "street"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "from": "ts-26",
+    "to": "apartment",
+    "street": [
+     {
+      "w": "泰順街",
+      "py": "tàishùnjiē",
+      "zy": "ㄊㄞˋ ㄕㄨㄣˋ ㄐㄧㄝ",
+      "en": "Taishun Street",
+      "chars": [
+       {
+        "c": "泰",
+        "py": "tài",
+        "zy": "ㄊㄞˋ",
+        "tone": 4,
+        "en": "peaceful; grand"
+       },
+       {
+        "c": "順",
+        "py": "shùn",
+        "zy": "ㄕㄨㄣˋ",
+        "tone": 4,
+        "en": "smooth"
+       },
+       {
+        "c": "街",
+        "py": "jiē",
+        "zy": "ㄐㄧㄝ",
+        "tone": 1,
+        "en": "street"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "from": "apartment",
+    "to": "ts-44",
+    "street": [
+     {
+      "w": "泰順街",
+      "py": "tàishùnjiē",
+      "zy": "ㄊㄞˋ ㄕㄨㄣˋ ㄐㄧㄝ",
+      "en": "Taishun Street",
+      "chars": [
+       {
+        "c": "泰",
+        "py": "tài",
+        "zy": "ㄊㄞˋ",
+        "tone": 4,
+        "en": "peaceful; grand"
+       },
+       {
+        "c": "順",
+        "py": "shùn",
+        "zy": "ㄕㄨㄣˋ",
+        "tone": 4,
+        "en": "smooth"
+       },
+       {
+        "c": "街",
+        "py": "jiē",
+        "zy": "ㄐㄧㄝ",
+        "tone": 1,
+        "en": "street"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "from": "ts-44",
+    "to": "ts-yunhe",
+    "street": [
+     {
+      "w": "泰順街",
+      "py": "tàishùnjiē",
+      "zy": "ㄊㄞˋ ㄕㄨㄣˋ ㄐㄧㄝ",
+      "en": "Taishun Street",
+      "chars": [
+       {
+        "c": "泰",
+        "py": "tài",
+        "zy": "ㄊㄞˋ",
+        "tone": 4,
+        "en": "peaceful; grand"
+       },
+       {
+        "c": "順",
+        "py": "shùn",
+        "zy": "ㄕㄨㄣˋ",
+        "tone": 4,
+        "en": "smooth"
+       },
+       {
+        "c": "街",
+        "py": "jiē",
+        "zy": "ㄐㄧㄝ",
+        "tone": 1,
+        "en": "street"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "from": "hp-pucheng",
+    "to": "pc-13",
+    "street": [
+     {
+      "w": "浦城街",
+      "py": "pǔchéngjiē",
+      "zy": "ㄆㄨˇ ㄔㄥˊ ㄐㄧㄝ",
+      "en": "Pucheng Street",
+      "chars": [
+       {
+        "c": "浦",
+        "py": "pǔ",
+        "zy": "ㄆㄨˇ",
+        "tone": 3,
+        "en": "riverbank"
+       },
+       {
+        "c": "城",
+        "py": "chéng",
+        "zy": "ㄔㄥˊ",
+        "tone": 2,
+        "en": "city; city wall"
+       },
+       {
+        "c": "街",
+        "py": "jiē",
+        "zy": "ㄐㄧㄝ",
+        "tone": 1,
+        "en": "street"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "from": "pc-13",
+    "to": "pc-24",
+    "street": [
+     {
+      "w": "浦城街",
+      "py": "pǔchéngjiē",
+      "zy": "ㄆㄨˇ ㄔㄥˊ ㄐㄧㄝ",
+      "en": "Pucheng Street",
+      "chars": [
+       {
+        "c": "浦",
+        "py": "pǔ",
+        "zy": "ㄆㄨˇ",
+        "tone": 3,
+        "en": "riverbank"
+       },
+       {
+        "c": "城",
+        "py": "chéng",
+        "zy": "ㄔㄥˊ",
+        "tone": 2,
+        "en": "city; city wall"
+       },
+       {
+        "c": "街",
+        "py": "jiē",
+        "zy": "ㄐㄧㄝ",
+        "tone": 1,
+        "en": "street"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "from": "pc-24",
+    "to": "pc-yunhe",
+    "street": [
+     {
+      "w": "浦城街",
+      "py": "pǔchéngjiē",
+      "zy": "ㄆㄨˇ ㄔㄥˊ ㄐㄧㄝ",
+      "en": "Pucheng Street",
+      "chars": [
+       {
+        "c": "浦",
+        "py": "pǔ",
+        "zy": "ㄆㄨˇ",
+        "tone": 3,
+        "en": "riverbank"
+       },
+       {
+        "c": "城",
+        "py": "chéng",
+        "zy": "ㄔㄥˊ",
+        "tone": 2,
+        "en": "city; city wall"
+       },
+       {
+        "c": "街",
+        "py": "jiē",
+        "zy": "ㄐㄧㄝ",
+        "tone": 1,
+        "en": "street"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "from": "pc-yunhe",
+    "to": "sd-south",
+    "street": [
+     {
+      "w": "浦城街",
+      "py": "pǔchéngjiē",
+      "zy": "ㄆㄨˇ ㄔㄥˊ ㄐㄧㄝ",
+      "en": "Pucheng Street",
+      "chars": [
+       {
+        "c": "浦",
+        "py": "pǔ",
+        "zy": "ㄆㄨˇ",
+        "tone": 3,
+        "en": "riverbank"
+       },
+       {
+        "c": "城",
+        "py": "chéng",
+        "zy": "ㄔㄥˊ",
+        "tone": 2,
+        "en": "city; city wall"
+       },
+       {
+        "c": "街",
+        "py": "jiē",
+        "zy": "ㄐㄧㄝ",
+        "tone": 1,
+        "en": "street"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "from": "pc-yunhe",
+    "to": "sd-yunhe",
+    "street": [
+     {
+      "w": "雲和街",
+      "py": "yúnhéjiē",
+      "zy": "ㄩㄣˊ ㄏㄜˊ ㄐㄧㄝ",
+      "en": "Yunhe Street",
+      "chars": [
+       {
+        "c": "雲",
+        "py": "yún",
+        "zy": "ㄩㄣˊ",
+        "tone": 2,
+        "en": "cloud"
+       },
+       {
+        "c": "和",
+        "py": "hé",
+        "zy": "ㄏㄜˊ",
+        "tone": 2,
+        "en": "and; harmony"
+       },
+       {
+        "c": "街",
+        "py": "jiē",
+        "zy": "ㄐㄧㄝ",
+        "tone": 1,
+        "en": "street"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "from": "sd-yunhe",
+    "to": "yh-12",
+    "street": [
+     {
+      "w": "雲和街",
+      "py": "yúnhéjiē",
+      "zy": "ㄩㄣˊ ㄏㄜˊ ㄐㄧㄝ",
+      "en": "Yunhe Street",
+      "chars": [
+       {
+        "c": "雲",
+        "py": "yún",
+        "zy": "ㄩㄣˊ",
+        "tone": 2,
+        "en": "cloud"
+       },
+       {
+        "c": "和",
+        "py": "hé",
+        "zy": "ㄏㄜˊ",
+        "tone": 2,
+        "en": "and; harmony"
+       },
+       {
+        "c": "街",
+        "py": "jiē",
+        "zy": "ㄐㄧㄝ",
+        "tone": 1,
+        "en": "street"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "from": "yh-12",
+    "to": "lq-yunhe",
+    "street": [
+     {
+      "w": "雲和街",
+      "py": "yúnhéjiē",
+      "zy": "ㄩㄣˊ ㄏㄜˊ ㄐㄧㄝ",
+      "en": "Yunhe Street",
+      "chars": [
+       {
+        "c": "雲",
+        "py": "yún",
+        "zy": "ㄩㄣˊ",
+        "tone": 2,
+        "en": "cloud"
+       },
+       {
+        "c": "和",
+        "py": "hé",
+        "zy": "ㄏㄜˊ",
+        "tone": 2,
+        "en": "and; harmony"
+       },
+       {
+        "c": "街",
+        "py": "jiē",
+        "zy": "ㄐㄧㄝ",
+        "tone": 1,
+        "en": "street"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "from": "lq-yunhe",
+    "to": "ts-yunhe",
+    "street": [
+     {
+      "w": "雲和街",
+      "py": "yúnhéjiē",
+      "zy": "ㄩㄣˊ ㄏㄜˊ ㄐㄧㄝ",
+      "en": "Yunhe Street",
+      "chars": [
+       {
+        "c": "雲",
+        "py": "yún",
+        "zy": "ㄩㄣˊ",
+        "tone": 2,
+        "en": "cloud"
+       },
+       {
+        "c": "和",
+        "py": "hé",
+        "zy": "ㄏㄜˊ",
+        "tone": 2,
+        "en": "and; harmony"
+       },
+       {
+        "c": "街",
+        "py": "jiē",
+        "zy": "ㄐㄧㄝ",
+        "tone": 1,
+        "en": "street"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "streetLabels": [
+   {
+    "street": [
+     {
+      "w": "和平東路",
+      "py": "hépíngdōnglù",
+      "zy": "ㄏㄜˊ ㄆㄧㄥˊ ㄉㄨㄥ ㄌㄨˋ",
+      "en": "Heping East Road",
+      "chars": [
+       {
+        "c": "和",
+        "py": "hé",
+        "zy": "ㄏㄜˊ",
+        "tone": 2,
+        "en": "and; harmony"
+       },
+       {
+        "c": "平",
+        "py": "píng",
+        "zy": "ㄆㄧㄥˊ",
+        "tone": 2,
+        "en": "flat; peaceful"
+       },
+       {
+        "c": "東",
+        "py": "dōng",
+        "zy": "ㄉㄨㄥ",
+        "tone": 1,
+        "en": "east"
+       },
+       {
+        "c": "路",
+        "py": "lù",
+        "zy": "ㄌㄨˋ",
+        "tone": 4,
+        "en": "road"
+       }
+      ]
+     },
+     {
+      "w": "一段",
+      "py": "yīduàn",
+      "zy": "ㄧ ㄉㄨㄢˋ",
+      "en": "Section 1 (of a long road)",
+      "chars": [
+       {
+        "c": "一",
+        "py": "yī",
+        "zy": "ㄧ",
+        "tone": 1,
+        "en": "one"
+       },
+       {
+        "c": "段",
+        "py": "duàn",
+        "zy": "ㄉㄨㄢˋ",
+        "tone": 4,
+        "en": "section (of a long road)"
+       }
+      ]
+     }
+    ],
+    "x": 600,
+    "y": 80
+   },
+   {
+    "street": [
+     {
+      "w": "師大路",
+      "py": "shīdàlù",
+      "zy": "ㄕ ㄉㄚˋ ㄌㄨˋ",
+      "en": "Shida Road",
+      "chars": [
+       {
+        "c": "師",
+        "py": "shī",
+        "zy": "ㄕ",
+        "tone": 1,
+        "en": "teacher"
+       },
+       {
+        "c": "大",
+        "py": "dà",
+        "zy": "ㄉㄚˋ",
+        "tone": 4,
+        "en": "big"
+       },
+       {
+        "c": "路",
+        "py": "lù",
+        "zy": "ㄌㄨˋ",
+        "tone": 4,
+        "en": "road"
+       }
+      ]
+     }
+    ],
+    "x": 280,
+    "y": 480,
+    "vertical": true
+   },
+   {
+    "street": [
+     {
+      "w": "龍泉街",
+      "py": "lóngquánjiē",
+      "zy": "ㄌㄨㄥˊ ㄑㄩㄢˊ ㄐㄧㄝ",
+      "en": "Longquan Street",
+      "chars": [
+       {
+        "c": "龍",
+        "py": "lóng",
+        "zy": "ㄌㄨㄥˊ",
+        "tone": 2,
+        "en": "dragon"
+       },
+       {
+        "c": "泉",
+        "py": "quán",
+        "zy": "ㄑㄩㄢˊ",
+        "tone": 2,
+        "en": "spring (water)"
+       },
+       {
+        "c": "街",
+        "py": "jiē",
+        "zy": "ㄐㄧㄝ",
+        "tone": 1,
+        "en": "street"
+       }
+      ]
+     }
+    ],
+    "x": 560,
+    "y": 560,
+    "vertical": true
+   },
+   {
+    "street": [
+     {
+      "w": "泰順街",
+      "py": "tàishùnjiē",
+      "zy": "ㄊㄞˋ ㄕㄨㄣˋ ㄐㄧㄝ",
+      "en": "Taishun Street",
+      "chars": [
+       {
+        "c": "泰",
+        "py": "tài",
+        "zy": "ㄊㄞˋ",
+        "tone": 4,
+        "en": "peaceful; grand"
+       },
+       {
+        "c": "順",
+        "py": "shùn",
+        "zy": "ㄕㄨㄣˋ",
+        "tone": 4,
+        "en": "smooth"
+       },
+       {
+        "c": "街",
+        "py": "jiē",
+        "zy": "ㄐㄧㄝ",
+        "tone": 1,
+        "en": "street"
+       }
+      ]
+     }
+    ],
+    "x": 820,
+    "y": 560,
+    "vertical": true
+   },
+   {
+    "street": [
+     {
+      "w": "浦城街",
+      "py": "pǔchéngjiē",
+      "zy": "ㄆㄨˇ ㄔㄥˊ ㄐㄧㄝ",
+      "en": "Pucheng Street",
+      "chars": [
+       {
+        "c": "浦",
+        "py": "pǔ",
+        "zy": "ㄆㄨˇ",
+        "tone": 3,
+        "en": "riverbank"
+       },
+       {
+        "c": "城",
+        "py": "chéng",
+        "zy": "ㄔㄥˊ",
+        "tone": 2,
+        "en": "city; city wall"
+       },
+       {
+        "c": "街",
+        "py": "jiē",
+        "zy": "ㄐㄧㄝ",
+        "tone": 1,
+        "en": "street"
+       }
+      ]
+     }
+    ],
+    "x": 140,
+    "y": 400,
+    "vertical": true
+   },
+   {
+    "street": [
+     {
+      "w": "雲和街",
+      "py": "yúnhéjiē",
+      "zy": "ㄩㄣˊ ㄏㄜˊ ㄐㄧㄝ",
+      "en": "Yunhe Street",
+      "chars": [
+       {
+        "c": "雲",
+        "py": "yún",
+        "zy": "ㄩㄣˊ",
+        "tone": 2,
+        "en": "cloud"
+       },
+       {
+        "c": "和",
+        "py": "hé",
+        "zy": "ㄏㄜˊ",
+        "tone": 2,
+        "en": "and; harmony"
+       },
+       {
+        "c": "街",
+        "py": "jiē",
+        "zy": "ㄐㄧㄝ",
+        "tone": 1,
+        "en": "street"
+       }
+      ]
+     }
+    ],
+    "x": 660,
+    "y": 670
+   },
+   {
+    "street": [
+     {
+      "w": "師大路",
+      "py": "shīdàlù",
+      "zy": "ㄕ ㄉㄚˋ ㄌㄨˋ",
+      "en": "Shida Road",
+      "chars": [
+       {
+        "c": "師",
+        "py": "shī",
+        "zy": "ㄕ",
+        "tone": 1,
+        "en": "teacher"
+       },
+       {
+        "c": "大",
+        "py": "dà",
+        "zy": "ㄉㄚˋ",
+        "tone": 4,
+        "en": "big"
+       },
+       {
+        "c": "路",
+        "py": "lù",
+        "zy": "ㄌㄨˋ",
+        "tone": 4,
+        "en": "road"
+       }
+      ]
+     },
+     {
+      "w": "39"
+     },
+     {
+      "w": "巷",
+      "py": "xiàng",
+      "zy": "ㄒㄧㄤˋ",
+      "en": "lane (a side street off a road)",
+      "chars": [
+       {
+        "c": "巷",
+        "py": "xiàng",
+        "zy": "ㄒㄧㄤˋ",
+        "tone": 4,
+        "en": "lane"
+       }
+      ]
+     }
+    ],
+    "x": 420,
+    "y": 250
+   }
+  ]
+ }
+}
