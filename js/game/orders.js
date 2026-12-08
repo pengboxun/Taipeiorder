@@ -216,18 +216,31 @@ export function makeBags(order) {
   const seen = new Set([sig(correct)]);
   const bags = [correct];
   const used = {};
+  // Each wrong bag differs by 1-3 things, so some are obviously wrong and some are close calls.
+  const DIFFS = shuffle([1, 2, 2, 3, 3, 2, 3]);
   let guard = 0;
-  while (bags.length < n + 1 && guard++ < 300) {
-    const kind = wpick(weights);
-    if (!kind) break;
-    if ((kind === 'orderNumber' || kind === 'customer') && used[kind]) { delete weights[kind]; continue; }
-    const d = mutate(correct, kind, r);
-    if (!d) { if (guard > 60) delete weights[kind]; continue; }
-    const k = sig(d);
-    if (seen.has(k)) continue;
-    seen.add(k);
-    used[kind] = (used[kind] || 0) + 1;
-    d.id = `bag-${bags.length}`; d.correct = false; d.diff = kind;
+  while (bags.length < n + 1 && guard++ < 400) {
+    const want = DIFFS[(bags.length - 1) % DIFFS.length];
+    let d = correct; const kinds = [];
+    for (let k = 0; k < want; k++) {
+      const w = { ...weights };
+      for (const key of ['orderNumber', 'customer']) {
+        if ((used[key] || 0) >= 3 || kinds.includes(key)) delete w[key];
+        else if (key in w || (key === 'customer' && correct.customer) || key === 'orderNumber') w[key] = Math.max(w[key] || 0, 5);
+      }
+      for (const key of kinds) delete w[key];
+      if (d.lines.length < 2) delete w.dropLine;
+      const kind = wpick(w);
+      if (!kind) break;
+      const m = mutate(d, kind, r);
+      if (m) { d = m; kinds.push(kind); }
+    }
+    if (!kinds.length) continue;
+    const key = sig(d);
+    if (seen.has(key)) continue;
+    seen.add(key);
+    for (const kd of kinds) used[kd] = (used[kd] || 0) + 1;
+    d.id = `bag-${bags.length}`; d.correct = false; d.diff = kinds.join('+');
     bags.push(d);
   }
   return shuffle(bags);

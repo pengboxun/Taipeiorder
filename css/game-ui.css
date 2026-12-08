@@ -447,8 +447,8 @@ html.tg-ui-open .tg-hud { opacity: .0; transition: opacity .2s; }
 
 /* ---------- phone ---------- */
 .tg-phone {
-  position: fixed; z-index: 40; right: max(14px, env(safe-area-inset-right)); bottom: max(14px, env(safe-area-inset-bottom));
-  width: min(380px, calc(100vw - 20px)); height: min(760px, calc(100vh - 28px)); height: min(760px, calc(100dvh - 28px));
+  position: fixed; z-index: 40; right: max(14px, calc((100vw - 640px) / 2)); bottom: max(14px, env(safe-area-inset-bottom));
+  width: min(640px, calc(100vw - 28px)); height: calc(100vh - 28px); height: calc(100dvh - 28px);
   transform: translateY(calc(100% + 40px)) rotate(4deg); transform-origin: 100% 100%; opacity: 0;
   transition: transform .32s cubic-bezier(.2, .9, .25, 1.05), opacity .2s;
 }
@@ -465,7 +465,7 @@ html.tg-ui-open .tg-hud { opacity: .0; transition: opacity .2s; }
 .tg-ph-money { margin-left: auto; margin-right: 10px; color: #ffd2bf; }
 .tg-ph-close { width: 28px; height: 28px; border-radius: 50%; border: 0; background: rgba(255,255,255,.1); color: #fff; cursor: pointer; font-size: 18px; line-height: 1; }
 .tg-ph-close:hover { background: rgba(255,255,255,.2); }
-.tg-ph-screen { position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; background: #0b0e15; overflow: hidden; }
+.tg-ph-screen { zoom: 1.22; position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; background: #0b0e15; overflow: hidden; }
 .tg-ph-homebar { flex: none; height: 26px; border: 0; cursor: pointer; background: #0b0e15; border-radius: 0 0 34px 34px; position: relative; }
 .tg-ph-homebar::after { content: ""; position: absolute; left: 50%; top: 10px; width: 120px; height: 5px; border-radius: 9px; transform: translateX(-50%); background: rgba(255,255,255,.55); }
 .tg-ph-homebar:hover::after { background: #fff; }
@@ -636,6 +636,7 @@ html.tg-ui-open .tg-hud { opacity: .0; transition: opacity .2s; }
   .tg-t-opts { grid-template-columns: 1fr 1fr; gap: 8px; }
   .tg-t-opt { font-size: 14px; }
   .tg-phone { right: 0; bottom: 0; width: 100vw; height: 100vh; height: 100dvh; }
+  .tg-ph-screen { zoom: 1; }
   .tg-ph-bezel { border-radius: 0; padding: 0; box-shadow: none; }
   .tg-ph-status { border-radius: 0; padding-top: env(safe-area-inset-top); height: calc(38px + env(safe-area-inset-top)); }
   .tg-ph-notch { display: none; }
@@ -665,3 +666,7 @@ html.tg-ui-open .tg-hud { opacity: .0; transition: opacity .2s; }
 .tg-pill rt { display: none; }
 .tg-shop-speed { white-space: nowrap; }
 .tg-slip-foot > span:first-child { white-space: nowrap; }
+
+/* pickup: keep your order visible while comparing bags */
+.tg-pk-head { position: sticky; top: -20px; z-index: 3; padding: 14px 0 10px; margin-top: -14px; background: #151b29; border-bottom: 1px solid rgba(255,255,255,.07); }
+.tg-pk-mine { background: #2a1d1a; }
