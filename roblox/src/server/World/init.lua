@@ -50,27 +50,35 @@ local function tagPrompts(model: Instance, locationId: string, owner: Player?)
 end
 
 local function setupLighting()
-	Lighting.ClockTime = 20.6
-	Lighting.Brightness = 2
-	-- Night, but readable on a phone screen: signs and door plates must stay legible.
-	Lighting.Ambient = Color3.fromRGB(92, 96, 116)
-	Lighting.OutdoorAmbient = Color3.fromRGB(118, 122, 146)
-	Lighting.EnvironmentDiffuseScale = 0.4
-	Lighting.EnvironmentSpecularScale = 0.4
+	-- Blue hour just after sunset: a deep blue sky, warm lamps and lit windows, readable signs.
+	Lighting.ClockTime = 18.75
+	Lighting.GeographicLatitude = 25 -- Taipei
+	Lighting.Brightness = 1.6
+	Lighting.Ambient = Color3.fromRGB(78, 84, 108)
+	Lighting.OutdoorAmbient = Color3.fromRGB(112, 118, 150)
+	Lighting.ColorShift_Top = Color3.fromRGB(70, 60, 90)
+	Lighting.EnvironmentDiffuseScale = 0.5
+	Lighting.EnvironmentSpecularScale = 0.5
 	Lighting.GlobalShadows = true
 	local atmo = Lighting:FindFirstChildOfClass("Atmosphere") or Instance.new("Atmosphere")
-	atmo.Density = 0.32
-	atmo.Offset = 0.1
-	atmo.Color = Color3.fromRGB(40, 48, 72)
-	atmo.Decay = Color3.fromRGB(20, 22, 34)
-	atmo.Glare = 0
-	atmo.Haze = 1.5
+	atmo.Density = 0.3
+	atmo.Offset = 0.15
+	atmo.Color = Color3.fromRGB(96, 104, 150)
+	atmo.Decay = Color3.fromRGB(60, 48, 80)
+	atmo.Glare = 0.2
+	atmo.Haze = 1.2
 	atmo.Parent = Lighting
 	local bloom = Lighting:FindFirstChildOfClass("BloomEffect") or Instance.new("BloomEffect")
-	bloom.Intensity = 0.25
-	bloom.Size = 14
-	bloom.Threshold = 1.2
+	bloom.Intensity = 0.35
+	bloom.Size = 18
+	bloom.Threshold = 1.5
 	bloom.Parent = Lighting
+	local cc = Lighting:FindFirstChildOfClass("ColorCorrectionEffect") or Instance.new("ColorCorrectionEffect")
+	cc.Contrast = 0.08
+	cc.Saturation = 0.12
+	cc.Brightness = 0.02
+	cc.TintColor = Color3.fromRGB(255, 248, 244)
+	cc.Parent = Lighting
 end
 
 function World.build()

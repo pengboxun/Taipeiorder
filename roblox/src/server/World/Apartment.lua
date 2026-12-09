@@ -15,18 +15,18 @@ Apartment.FURNITURE = { "plant", "rug", "desk", "bed-frame", "fridge", "tv", "ac
 local H = 2.6
 
 local function shell(b: Build.Builder)
-	b:box(0xb9b3a4, -2, -0.05, -2.5, 2, 0, 2.5, { mat = "Slate" }) -- worn floor tiles
+	b:box(0xb9b3a4, -2, -0.05, -2.5, 2, 0, 2.5, { mat = "CeramicTiles" }) -- worn floor tiles
 	-- walls, window hole in the back wall x -0.9..0.9, y 1.0..2.1; door hole in the front wall x 0.35..1.35
 	local peel = 0xd6d2c2
-	b:box(peel, -2.1, 0, -2.6, -0.9, H, -2.5, { mat = "Concrete" })
-	b:box(peel, 0.9, 0, -2.6, 2.1, H, -2.5, { mat = "Concrete" })
-	b:box(peel, -0.9, 0, -2.6, 0.9, 1.0, -2.5, { mat = "Concrete" })
-	b:box(peel, -0.9, 2.1, -2.6, 0.9, H, -2.5, { mat = "Concrete" })
-	b:box(peel, -2.1, 0, -2.6, -2.0, H, 2.6, { mat = "Concrete" })
-	b:box(peel, 2.0, 0, -2.6, 2.1, H, 2.6, { mat = "Concrete" })
-	b:box(peel, -2.1, 0, 2.5, 0.35, H, 2.6, { mat = "Concrete" })
-	b:box(peel, 1.35, 0, 2.5, 2.1, H, 2.6, { mat = "Concrete" })
-	b:box(peel, 0.35, 2.1, 2.5, 1.35, H, 2.6, { mat = "Concrete" })
+	b:box(peel, -2.1, 0, -2.6, -0.9, H, -2.5, { mat = "Plaster" })
+	b:box(peel, 0.9, 0, -2.6, 2.1, H, -2.5, { mat = "Plaster" })
+	b:box(peel, -0.9, 0, -2.6, 0.9, 1.0, -2.5, { mat = "Plaster" })
+	b:box(peel, -0.9, 2.1, -2.6, 0.9, H, -2.5, { mat = "Plaster" })
+	b:box(peel, -2.1, 0, -2.6, -2.0, H, 2.6, { mat = "Plaster" })
+	b:box(peel, 2.0, 0, -2.6, 2.1, H, 2.6, { mat = "Plaster" })
+	b:box(peel, -2.1, 0, 2.5, 0.35, H, 2.6, { mat = "Plaster" })
+	b:box(peel, 1.35, 0, 2.5, 2.1, H, 2.6, { mat = "Plaster" })
+	b:box(peel, 0.35, 2.1, 2.5, 1.35, H, 2.6, { mat = "Plaster" })
 	-- peeling patches + grime band
 	b:box(0xb8b09a, -1.9, 1.6, 2.49, -1.2, 2.1, 2.5, { collide = false })
 	b:box(0xa8a08a, 1.99, 0.9, -1.8, 2.0, 1.4, -0.9, { collide = false })

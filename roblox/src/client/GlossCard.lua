@@ -7,6 +7,7 @@ local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Config = require(Shared.Config)
 local Remotes = require(Shared.Remotes)
 local ClientState = require(script.Parent.ClientState)
+local Ui = require(script.Parent.Ui)
 
 local GlossCard = {}
 
@@ -40,21 +41,26 @@ function GlossCard.mount(gui: ScreenGui)
 	f.Visible = false
 	f.ZIndex = 50
 	local corner = Instance.new("UICorner")
-	corner.CornerRadius = UDim.new(0, 14)
+	corner.CornerRadius = UDim.new(0, 18)
 	corner.Parent = f
+	local edge = Instance.new("UIStroke")
+	edge.Color = Color3.fromHex("#1d2430")
+	edge.Transparency = 0.88
+	edge.Parent = f
 	local pad = Instance.new("UIPadding")
-	pad.PaddingTop, pad.PaddingBottom = UDim.new(0, 14), UDim.new(0, 14)
-	pad.PaddingLeft, pad.PaddingRight = UDim.new(0, 16), UDim.new(0, 16)
+	pad.PaddingTop, pad.PaddingBottom = UDim.new(0, 16), UDim.new(0, 16)
+	pad.PaddingLeft, pad.PaddingRight = UDim.new(0, 18), UDim.new(0, 18)
 	pad.Parent = f
 	local limit = Instance.new("UISizeConstraint")
 	limit.MaxSize = Vector2.new(520, 600)
 	limit.Parent = f
 
 	local list = Instance.new("UIListLayout")
-	list.Padding = UDim.new(0, 6)
+	list.Padding = UDim.new(0, 8)
 	list.SortOrder = Enum.SortOrder.LayoutOrder
 	list.Parent = f
 	f.Parent = gui
+	Ui.shadow(f, 6, 0.5, 18)
 	card = f
 	body = f
 end
@@ -103,7 +109,7 @@ local function show(seg: any)
 
 		if locked then
 			local b = Instance.new("TextButton")
-			b.Size = UDim2.fromOffset(80, 30)
+			b.Size = UDim2.fromOffset(84, 34)
 			b.BackgroundColor3 = Color3.fromHex("#ffb020")
 			b.Font = Enum.Font.GothamBold
 			b.TextSize = 14
@@ -111,7 +117,9 @@ local function show(seg: any)
 			b.Text = ("Peek NT$%d"):format(Config.PeekCost)
 			b.LayoutOrder = 2
 			local bc = Instance.new("UICorner")
+			bc.CornerRadius = UDim.new(0, 10)
 			bc.Parent = b
+			Ui.press(b)
 			b.Activated:Connect(function()
 				local ok = Remotes.Peek:InvokeServer(ch.c)
 				if ok then
@@ -128,7 +136,7 @@ local function show(seg: any)
 	end
 
 	local close = Instance.new("TextButton")
-	close.Size = UDim2.new(1, 0, 0, 34)
+	close.Size = UDim2.new(1, 0, 0, 44)
 	close.BackgroundColor3 = Color3.fromHex("#e8ebf2")
 	close.Font = Enum.Font.GothamBold
 	close.TextSize = 15
@@ -136,13 +144,16 @@ local function show(seg: any)
 	close.Text = "Close"
 	close.LayoutOrder = 100
 	local cc = Instance.new("UICorner")
+	cc.CornerRadius = UDim.new(0, 12)
 	cc.Parent = close
+	Ui.press(close)
 	close.Activated:Connect(function()
 		f.Visible = false
 	end)
 	close.Parent = f
 
 	f.Visible = true
+	Ui.popIn(f, 0.96, 0.16)
 end
 
 GlossCard.show = show

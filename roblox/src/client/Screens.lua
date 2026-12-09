@@ -5,7 +5,6 @@
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
-local TweenService = game:GetService("TweenService")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Config = require(Shared.Config)
@@ -55,29 +54,88 @@ local function hold(on: boolean)
 end
 
 -- ---------- modal ----------
-local function openModal(name: string, maxW: number?): (Frame, ScrollingFrame, () -> ())
+-- Panel centred over a dimmed backdrop. It sizes to its content (up to 92% of the screen, then the
+-- body scrolls) and has a sticky footer for the main actions: anything parented to `footer` stays
+-- visible without scrolling. Returns panel, body, close, footer.
+local function openModal(name: string, maxW: number?): (Frame, ScrollingFrame, () -> (), Frame)
 	api.closePhone()
 	api.hideGloss()
 	if currentClose then
 		currentClose()
 	end
+	local fresh = not layer.Visible
 	layer.Visible = true
+	if fresh then
+		layer.BackgroundTransparency = 1
+		Ui.tween(layer, { BackgroundTransparency = 0.4 }, 0.2)
+	end
 	modalOpen = true
 	hold(true)
 	local panel = Instance.new("Frame")
 	panel.Name = name
 	panel.AnchorPoint = Vector2.new(0.5, 0.5)
 	panel.Position = UDim2.fromScale(0.5, 0.5)
-	panel.Size = UDim2.new(0.96, 0, 0.92, 0)
+	panel.Size = UDim2.new(0.96, 0, 0, 240)
 	panel.BackgroundColor3 = C.panel
-	Ui.corner(panel, 18)
-	Ui.stroke(panel, C.line, 1)
+	panel.ZIndex = 2
+	panel:SetAttribute("ModalPanel", true)
+	Ui.corner(panel, 20)
+	Ui.edge(panel, 0.86)
+	Ui.sheen(panel, 0.1)
 	local lim = Instance.new("UISizeConstraint")
-	lim.MaxSize = Vector2.new(maxW or 640, 900)
+	lim.MaxSize = Vector2.new(maxW or 640, 4000)
 	lim.Parent = panel
 	panel.Parent = layer
+	local shadow = Ui.shadow(panel, 10, 0.4, 22)
+
 	local body = Ui.scroll(panel, 12)
-	Ui.pad(body, 16, 16, 24, 16)
+	Ui.pad(body, 20, 20, 20, 20)
+
+	local footer = Instance.new("Frame")
+	footer.Name = "Footer"
+	footer.BackgroundTransparency = 1
+	footer.AnchorPoint = Vector2.new(0, 1)
+	footer.Position = UDim2.fromScale(0, 1)
+	footer.Size = UDim2.new(1, 0, 0, 0)
+	footer.AutomaticSize = Enum.AutomaticSize.Y
+	footer.Visible = false
+	Ui.pad(footer, 12, 20, 16, 20)
+	Ui.list(footer, 10, true, Enum.HorizontalAlignment.Right)
+	footer.Parent = panel
+	local divider = Instance.new("Frame")
+	divider.BackgroundColor3 = C.edge
+	divider.BackgroundTransparency = 0.9
+	divider.BorderSizePixel = 0
+	divider.Visible = false
+	divider.Parent = panel
+
+	local conns: { RBXScriptConnection } = {}
+	local function fit()
+		local fh = if footer.Visible then footer.AbsoluteSize.Y else 0
+		local sc = panel:FindFirstChildOfClass("UIScale")
+		local k = if sc and sc.Scale > 0 then sc.Scale else 1
+		local bl = body:FindFirstChildOfClass("UIListLayout")
+		local content = (if bl then bl.AbsoluteContentSize.Y / k else 200) + 40 -- + body padding
+		local maxH = math.max(220, layer.AbsoluteSize.Y * 0.92)
+		panel.Size = UDim2.new(0.96, 0, 0, math.min(content + fh / k, maxH))
+		body.Size = UDim2.new(1, 0, 1, -fh / k)
+		divider.Visible = footer.Visible
+		divider.Position = UDim2.new(0, 16, 1, -fh / k)
+		divider.Size = UDim2.new(1, -32, 0, 1)
+	end
+	local bodyList = body:FindFirstChildOfClass("UIListLayout") :: UIListLayout
+	table.insert(conns, bodyList:GetPropertyChangedSignal("AbsoluteContentSize"):Connect(fit))
+	table.insert(conns, footer:GetPropertyChangedSignal("AbsoluteSize"):Connect(fit))
+	table.insert(conns, layer:GetPropertyChangedSignal("AbsoluteSize"):Connect(fit))
+	table.insert(conns, footer.ChildAdded:Connect(function(c)
+		if c:IsA("GuiObject") then
+			footer.Visible = true
+			task.defer(fit)
+		end
+	end))
+	task.defer(fit)
+	Ui.popIn(panel, 0.94, 0.2)
+
 	local closed = false
 	local close
 	function close()
@@ -88,15 +146,25 @@ local function openModal(name: string, maxW: number?): (Frame, ScrollingFrame, (
 		if currentClose == close then
 			currentClose = nil
 		end
+		for _, c in conns do
+			c:Disconnect()
+		end
+		shadow:Destroy()
 		panel:Destroy()
-		if #layer:GetChildren() == 0 or not layer:FindFirstChildWhichIsA("Frame") then
+		local any = false
+		for _, c in layer:GetChildren() do
+			if c:GetAttribute("ModalPanel") then
+				any = true
+			end
+		end
+		if not any then
 			layer.Visible = false
 			modalOpen = false
 		end
 		hold(false)
 	end
 	currentClose = close
-	return panel, body, close
+	return panel, body, close, footer
 end
 
 function Screens.isModal(): boolean
@@ -114,67 +182,94 @@ local function g(parent: Instance, segs: { any }?, ctx: string, o: GlossText.Opt
 	return f
 end
 
+local function dot(parent: Instance, color: Color3, size: number?): Frame
+	local d = Instance.new("Frame")
+	d.BackgroundColor3 = color
+	d.BorderSizePixel = 0
+	d.Size = UDim2.fromOffset(size or 6, size or 6)
+	d.LayoutOrder = Ui.nextOrder()
+	Ui.corner(d, 999)
+	d.Parent = parent
+	return d
+end
+
+-- Small overline: ● 點餐 ORDER KIOSK
 local function kicker(parent: Instance, segs: { any }, en: string, ctx: string)
 	local r = Ui.row(parent, 6)
+	dot(r, C.accent, 6)
 	g(r, segs, ctx, { ruby = false, hanSize = 13, wrap = false, color = C.accent })
-	Ui.text(r, en, 12, C.muted, true, false)
+	Ui.text(r, string.upper(en), 11, C.muted, true, false)
 end
 
 local function title(parent: Instance, segs: { any }, en: string?, ctx: string)
-	local r = Ui.row(parent, 8)
-	g(r, segs, ctx, { hanSize = 26, wrap = false })
+	local r = Ui.row(parent, 10)
+	g(r, segs, ctx, { hanSize = 28, wrap = false })
 	if en then
 		Ui.text(r, en, 16, C.muted, true, false)
 	end
 end
 
-local function status(parent: Instance): (segs: { any }?, en: string, kind: string?) -> ()
-	local box = Ui.box(parent, C.card, 10, 10)
-	box.Visible = false
-	Ui.list(box, 4)
-	return function(segs, en, kind)
-		Ui.clear(box)
-		Ui.list(box, 4)
-		box.Visible = true
-		box.BackgroundColor3 = if kind == "ok" then Color3.fromHex("#183a2a") elseif kind == "bad" then Color3.fromHex("#3a1a1c") else C.card
-		if segs then
-			GlossText.render(box, segs, { ctx = "status", hanSize = 18, onWord = api.onWord })
-		end
-		Ui.text(box, en, 14, C.text)
+-- Section heading with an accent bar: ▍菜單 Menu
+local function section(parent: Instance, segs: { any }, en: string, ctx: string, extra: string?)
+	local r = Ui.row(parent, 8)
+	local bar = Instance.new("Frame")
+	bar.BackgroundColor3 = C.accent
+	bar.BorderSizePixel = 0
+	bar.Size = UDim2.fromOffset(3, 20)
+	bar.LayoutOrder = Ui.nextOrder()
+	Ui.corner(bar, 2)
+	bar.Parent = r
+	g(r, segs, ctx, { hanSize = 18, wrap = false })
+	Ui.text(r, en, 13, C.muted, true, false)
+	if extra then
+		Ui.text(r, extra, 12, C.muted, false, false)
 	end
+	return r
+end
+
+-- Small inline label for an option group: 甜度 Sugar
+local function groupLabel(parent: Instance, segs: { any }, en: string, ctx: string)
+	local r = Ui.row(parent, 6)
+	g(r, segs, ctx, { ruby = false, hanSize = 13, wrap = false, color = C.muted })
+	Ui.text(r, en, 11, C.muted, false, false)
 end
 
 -- ---------- toasts ----------
 function Screens.toast(segs: { any }?, en: string, kind: string?)
-	local t = Instance.new("Frame")
-	t.BackgroundColor3 = if kind == "ok" then Color3.fromHex("#1d4a33") elseif kind == "bad" then Color3.fromHex("#5a2124") else Color3.fromHex("#222b3d")
+	local t = Instance.new("CanvasGroup")
+	t.BackgroundColor3 = if kind == "ok" then C.okBg elseif kind == "bad" then C.badBg else Color3.fromHex("#1a2232")
 	t.AutomaticSize = Enum.AutomaticSize.Y
 	t.Size = UDim2.new(1, 0, 0, 0)
 	t.LayoutOrder = Ui.nextOrder()
-	Ui.corner(t, 12)
-	Ui.pad(t, 8, 12)
+	t.GroupTransparency = 1
+	Ui.corner(t, 14)
+	local st = Ui.stroke(t, if kind == "ok" then C.good elseif kind == "bad" then C.bad else C.accent, 1)
+	st.Transparency = 0.45
+	Ui.pad(t, 10, 16)
 	Ui.list(t, 2)
 	if segs and #segs > 0 then
 		GlossText.render(t, segs, { ctx = GlossText.newView("toast"), hanSize = 18, onWord = api.onWord })
 	end
 	Ui.text(t, en, 14, C.text)
 	t.Parent = toasts
+	Ui.popIn(t, 0.9, 0.2)
+	Ui.tween(t, { GroupTransparency = 0 }, 0.18)
 	task.delay(4, function()
 		if t.Parent then
-			TweenService:Create(t, TweenInfo.new(0.3), { BackgroundTransparency = 1 }):Play()
+			Ui.tween(t, { GroupTransparency = 1 }, 0.3)
 			task.wait(0.3)
 			t:Destroy()
 		end
 	end)
 	local n = 0
 	for _, c in toasts:GetChildren() do
-		if c:IsA("Frame") then
+		if c:IsA("GuiObject") then
 			n += 1
 		end
 	end
 	if n > 3 then
 		for _, c in toasts:GetChildren() do
-			if c:IsA("Frame") then
+			if c:IsA("GuiObject") then
 				c:Destroy()
 				break
 			end
@@ -191,42 +286,65 @@ local OBJ: { [string]: string } = {
 	atDoor = "Pick the floor",
 	dayOver = "Day done — ride home and sleep in your bed",
 }
+local function pill(parent: Instance, order: number): Frame
+	local f = Instance.new("Frame")
+	f.BackgroundColor3 = C.bg
+	f.BackgroundTransparency = 0.12
+	f.AutomaticSize = Enum.AutomaticSize.XY
+	f.Size = UDim2.fromOffset(0, 0)
+	f.LayoutOrder = order
+	Ui.corner(f, 999)
+	Ui.edge(f, 0.86)
+	Ui.pad(f, 7, 16)
+	Ui.list(f, 10, true)
+	f.Parent = parent
+	return f
+end
+local function vbar(parent: Instance)
+	local d = Instance.new("Frame")
+	d.BackgroundColor3 = C.edge
+	d.BackgroundTransparency = 0.82
+	d.BorderSizePixel = 0
+	d.Size = UDim2.fromOffset(1, 16)
+	d.LayoutOrder = Ui.nextOrder()
+	d.Parent = parent
+end
 local function drawHud()
 	local prof = ClientState.profile
 	Ui.clear(hud)
-	Ui.list(hud, 4)
-	local main = Instance.new("Frame")
-	main.BackgroundColor3 = Color3.fromHex("#0f141e")
-	main.BackgroundTransparency = 0.15
-	main.AutomaticSize = Enum.AutomaticSize.XY
-	main.Size = UDim2.fromOffset(0, 0)
-	main.LayoutOrder = 1
-	Ui.corner(main, 12)
-	Ui.pad(main, 6, 12)
-	Ui.list(main, 10, true)
+	local main = pill(hud, 1)
 	GlossText.render(main, { S("第"), P(tostring(prof.day or 1)), S("天") }, { ruby = false, hanSize = 16, wrap = false, ctx = "hud", count = false, onWord = api.onWord })
-	Ui.text(main, Ui.clock(prof.clock or Config.DayStart), 16, C.text, true, false)
-	Ui.text(main, Ui.money(prof.money or 0), 16, C.gold, true, false)
-	Ui.text(main, string.format("★%.1f", prof.rating or 5), 14, C.gold, false, false)
+	vbar(main)
+	Ui.text(main, Ui.clock(prof.clock or Config.DayStart), 17, C.text, true, false)
+	vbar(main)
+	Ui.text(main, Ui.money(prof.money or 0), 17, C.gold, true, false)
+	Ui.text(main, string.format("★ %.1f", prof.rating or 5), 14, C.gold, true, false)
 	local lic = prof.licenseInfo or Config.Licenses[1]
 	local b = Instance.new("Frame")
 	b.BackgroundColor3 = Ui.LIC[lic.level] or Ui.LIC[0]
 	b.AutomaticSize = Enum.AutomaticSize.XY
 	b.Size = UDim2.fromOffset(0, 0)
-	Ui.corner(b, 6)
-	Ui.pad(b, 2, 6)
+	Ui.corner(b, 999)
+	Ui.pad(b, 2, 8)
+	Ui.sheen(b, 0.2)
 	GlossText.render(b, { S(lic.zh) }, { ruby = false, hanSize = 13, wrap = false, ctx = "hud", count = false, color = Color3.fromHex("#10141c") })
 	b.LayoutOrder = Ui.nextOrder()
 	b.Parent = main
-	main.Parent = hud
+
 	local o = prof.order
 	local key = if o then o.phase elseif (prof.deliveriesToday or 0) >= (prof.ordersPerDay or 8) then "dayOver" else "none"
-	local obj = Ui.text(hud, (if o then o.number .. "  " else "") .. (OBJ[key] or ""), 14, if o then C.accent else C.text, true, false)
-	obj.BackgroundColor3 = Color3.fromHex("#0f141e")
-	obj.BackgroundTransparency = 0.25
-	Ui.pad(obj, 4, 10)
-	Ui.corner(obj, 8)
-	obj.LayoutOrder = 2
+	local obj = pill(hud, 2)
+	obj.BackgroundTransparency = 0.2
+	local op = obj:FindFirstChildOfClass("UIPadding")
+	if op then
+		op.PaddingTop, op.PaddingBottom, op.PaddingLeft = UDim.new(0, 5), UDim.new(0, 5), UDim.new(0, if o then 6 else 12)
+	end
+	if o then
+		Ui.chip(obj, o.number, C.accent, Color3.new(1, 1, 1), 13)
+	else
+		dot(obj, if key == "dayOver" then C.gold else C.good, 8)
+	end
+	Ui.text(obj, OBJ[key] or "", 14, C.text, true, false)
 end
 
 -- ---------- the order kiosk: build the cart yourself ----------
@@ -234,18 +352,22 @@ end
 local function optButton(parent: Instance, segs: { any }, ctx: string, selected: boolean, onClick: () -> ()): TextButton
 	local b = Instance.new("TextButton")
 	b.Text = ""
-	b.AutoButtonColor = true
 	b.AutomaticSize = Enum.AutomaticSize.XY
 	b.Size = UDim2.fromOffset(0, 0)
 	b.BackgroundColor3 = if selected then C.accent else C.card2
 	b.LayoutOrder = Ui.nextOrder()
-	Ui.corner(b, 8)
-	Ui.pad(b, 6, 10)
+	Ui.corner(b, 12)
+	Ui.pad(b, 8, 14)
 	if selected then
-		Ui.stroke(b, Color3.new(1, 1, 1), 2)
+		local st = Ui.stroke(b, Color3.fromHex("#ffd2bd"), 2)
+		st.Transparency = 0.1
+	else
+		Ui.edge(b, 0.88)
 	end
+	Ui.sheen(b, if selected then 0.18 else 0.1)
 	local f = GlossText.render(b, segs, { hanSize = 17, wrap = false, ctx = ctx, onWord = false, color = if selected then Color3.new(1, 1, 1) else C.text })
 	f.Active = false
+	Ui.press(b)
 	b.Activated:Connect(onClick)
 	b.Parent = parent
 	return b
@@ -257,16 +379,45 @@ local function flowRow(parent: Instance): Frame
 	r.AutomaticSize = Enum.AutomaticSize.Y
 	r.Size = UDim2.new(1, 0, 0, 0)
 	r.LayoutOrder = Ui.nextOrder()
-	local l = Ui.list(r, 6, true)
+	local l = Ui.list(r, 8, true)
 	l.Wraps = true
 	r.Parent = parent
 	return r
 end
 
+-- The customer's slip as a paper receipt.
+local function slipPaper(parent: Instance, number: string?, lines: { any }, opts: { any }?, ctx: string): Frame
+	local paper = Ui.box(parent, C.paper, 12, 14)
+	local st = Ui.stroke(paper, C.ink, 1)
+	st.Transparency = 0.85
+	Ui.list(paper, 6)
+	local head = Ui.row(paper, 8)
+	g(head, { S("訂單") }, ctx, { theme = "light", ruby = false, hanSize = 14, wrap = false, color = C.ink })
+	if number then
+		Ui.chip(head, number, C.accent2, Color3.new(1, 1, 1), 13)
+	end
+	Ui.divider(paper, C.ink, 0.88)
+	for _, l in lines do
+		g(paper, l, ctx, { theme = "light", hanSize = 18, color = C.ink })
+	end
+	if opts then
+		g(paper, opts, ctx, { theme = "light", hanSize = 17, color = C.ink })
+	end
+	return paper
+end
+
+local KIND: { [string]: { any } } = {
+	size = { "大小", "Size" },
+	sugar = { "甜度", "Sugar" },
+	ice = { "冰塊", "Ice" },
+	spice = { "辣度", "Spice" },
+	addons = { "加料", "Add-ons" },
+}
+
 function Screens.kiosk(data: any)
 	local ctx = GlossText.newView("kiosk:" .. data.order.id)
 	local menu = data.menu
-	local _panel, body, close = openModal("Kiosk", 760)
+	local _panel, body, close, footer = openModal("Kiosk", 780)
 	local submitted = false
 	local function cancel()
 		if not submitted then
@@ -274,21 +425,11 @@ function Screens.kiosk(data: any)
 		end
 		close()
 	end
-	kicker(body, { S("點餐") }, "Order kiosk — enter the customer's order", ctx)
+	kicker(body, { S("點餐") }, "Order kiosk", ctx)
 	title(body, data.branch, nil, ctx)
+	Ui.text(body, "Enter exactly what the customer ordered. The kiosk won't check it — the customer will.", 13, C.muted)
 
-	-- the customer's slip, for reference (same as on the phone)
-	local slipBox = Ui.box(body, C.paper, 6, 10)
-	Ui.list(slipBox, 4)
-	local sh = Ui.row(slipBox, 8)
-	g(sh, { S("訂單") }, ctx, { theme = "light", ruby = false, hanSize = 14, wrap = false, color = C.ink })
-	Ui.text(sh, data.order.number, 15, C.accent2, true, false)
-	for _, l in data.order.lines do
-		g(slipBox, l, ctx, { theme = "light", hanSize = 18, color = C.ink })
-	end
-	if data.order.opts then
-		g(slipBox, data.order.opts, ctx, { theme = "light", hanSize = 17, color = C.ink })
-	end
+	slipPaper(body, data.order.number, data.order.lines, data.order.opts, ctx)
 
 	local cart: { lines: { any }, orderOpts: any } = { lines = {}, orderOpts = { addons = {} } }
 	local optLabel: { [string]: { [string]: any } } = {}
@@ -304,29 +445,31 @@ function Screens.kiosk(data: any)
 	end
 
 	-- editor for one line: item -> options -> quantity -> 加入
-	local editorTitle = Ui.row(body, 8)
-	g(editorTitle, { S("菜單") }, ctx, { hanSize = 18, wrap = false })
-	Ui.text(editorTitle, "Menu — pick an item", 13, C.muted, false, false)
+	section(body, { S("菜單") }, "Menu", ctx, "— pick an item")
 	local itemsRow = flowRow(body)
-	local editor = Ui.box(body, C.card, 12, 12)
-	Ui.list(editor, 8)
+	local editor = Ui.card(body, C.card, 16, 16)
+	Ui.list(editor, 10)
 	editor.Visible = false
-	local orderBox = Ui.box(body, C.card, 12, 12)
-	Ui.list(orderBox, 8)
+	local orderHead = section(body, { S("整單") }, "Whole order", ctx)
+	local orderBox = Ui.card(body, C.card, 16, 16)
+	Ui.list(orderBox, 10)
 	local cartHead = Ui.row(body, 8)
-	g(cartHead, { S("購物車") }, ctx, { hanSize = 18, wrap = false })
-	Ui.text(cartHead, "Cart", 13, C.muted, false, false)
-	local cartBox = Ui.box(body, C.card2, 12, 12)
-	Ui.list(cartBox, 6)
-	local actions = Ui.row(body, 10)
+	local cartBox = Ui.card(body, C.card, 16, 14)
+	Ui.list(cartBox, 8)
 
+	local placeBtn: TextButton? = nil
 	local draft: any = nil
 	local drawEditor, drawCart, drawItems, drawOrderOpts
 
+	local function kindLabel(parent: Instance, kind: string)
+		local k = KIND[kind]
+		if k then
+			groupLabel(parent, { S(k[1]) }, k[2], ctx)
+		end
+	end
+
 	function drawItems()
 		Ui.clear(itemsRow)
-		local l = Ui.list(itemsRow, 6, true)
-		l.Wraps = true
 		for _, it in menu.items do
 			optButton(itemsRow, it.name, ctx, draft ~= nil and draft.itemId == it.id, function()
 				draft = { itemId = it.id, qty = 1, opts = {} }
@@ -338,16 +481,16 @@ function Screens.kiosk(data: any)
 
 	function drawEditor()
 		Ui.clear(editor)
-		Ui.list(editor, 8)
 		if not draft then
 			editor.Visible = false
 			return
 		end
 		editor.Visible = true
 		local it = itemById[draft.itemId]
-		g(editor, it.name, ctx, { hanSize = 22 })
+		g(editor, it.name, ctx, { hanSize = 24 })
 		for _, kind in menu.perLine do
 			local list = menu.options[kind] or {}
+			kindLabel(editor, kind)
 			local row = flowRow(editor)
 			for _, o in list do
 				local allowed = true
@@ -364,17 +507,25 @@ function Screens.kiosk(data: any)
 				end
 			end
 		end
+		groupLabel(editor, { S("數量") }, "Quantity", ctx)
 		local qrow = Ui.row(editor, 10)
-		g(qrow, { S("數量") }, ctx, { hanSize = 16, wrap = false })
-		Ui.button(qrow, "−", "plain", function()
+		local minus = Ui.button(qrow, "−", "plain", function()
 			draft.qty = math.max(1, draft.qty - 1)
 			drawEditor()
-		end)
-		Ui.text(qrow, tostring(draft.qty), 22, C.text, true, false)
-		Ui.button(qrow, "+", "plain", function()
+		end, 48)
+		minus.TextSize = 22
+		local q = Ui.text(qrow, tostring(draft.qty), 24, C.text, true, false)
+		q.TextXAlignment = Enum.TextXAlignment.Center
+		q.AutomaticSize = Enum.AutomaticSize.None
+		q.Size = UDim2.fromOffset(44, 44)
+		q.BackgroundTransparency = 0
+		q.BackgroundColor3 = C.bg
+		Ui.corner(q, 12)
+		local plus = Ui.button(qrow, "+", "plain", function()
 			draft.qty = math.min(9, draft.qty + 1)
 			drawEditor()
-		end)
+		end, 48)
+		plus.TextSize = 22
 		Ui.button(editor, "加入  Add to cart", "primary", function()
 			table.insert(cart.lines, { itemId = draft.itemId, qty = draft.qty, opts = table.clone(draft.opts) })
 			draft = nil
@@ -386,9 +537,11 @@ function Screens.kiosk(data: any)
 
 	function drawOrderOpts()
 		Ui.clear(orderBox)
-		Ui.list(orderBox, 8)
-		orderBox.Visible = #menu.perOrder > 0
+		local has = #menu.perOrder > 0
+		orderBox.Visible = has
+		orderHead.Visible = has
 		for _, kind in menu.perOrder do
+			kindLabel(orderBox, kind)
 			local row = flowRow(orderBox)
 			for _, o in menu.options[kind] or {} do
 				local on = if kind == "addons" then table.find(cart.orderOpts.addons, o.id) ~= nil else cart.orderOpts[kind] == o.id
@@ -410,40 +563,66 @@ function Screens.kiosk(data: any)
 	end
 
 	function drawCart()
+		Ui.clear(cartHead)
+		local bar = Instance.new("Frame")
+		bar.BackgroundColor3 = C.accent
+		bar.BorderSizePixel = 0
+		bar.Size = UDim2.fromOffset(3, 20)
+		bar.LayoutOrder = Ui.nextOrder()
+		Ui.corner(bar, 2)
+		bar.Parent = cartHead
+		g(cartHead, { S("購物車") }, ctx, { hanSize = 18, wrap = false })
+		Ui.text(cartHead, "Cart", 13, C.muted, true, false)
+		local n = 0
+		for _, l in cart.lines do
+			n += l.qty
+		end
+		if n > 0 then
+			Ui.chip(cartHead, tostring(n), C.accent, Color3.new(1, 1, 1), 12)
+		end
+
 		Ui.clear(cartBox)
-		Ui.list(cartBox, 6)
 		if #cart.lines == 0 then
-			Ui.text(cartBox, "Empty.", 13, C.muted)
+			Ui.text(cartBox, "Your cart is empty — pick an item from the menu above.", 13, C.muted)
 		end
 		for i, l in cart.lines do
-			local r = Ui.row(cartBox, 8)
+			if i > 1 then
+				Ui.divider(cartBox)
+			end
+			local r = Ui.box(cartBox)
+			r.Size = UDim2.new(1, 0, 0, 0)
+			local rl = Ui.list(r, 10, true)
+			rl.VerticalAlignment = Enum.VerticalAlignment.Center
+			Ui.chip(r, "×" .. l.qty, C.card2, C.text, 14)
 			local it = itemById[l.itemId]
 			local segs = table.clone(it.name)
 			for _, kind in menu.perLine do
 				local o = optLabel[kind] and optLabel[kind][l.opts[kind] or ""]
 				if o then
 					table.insert(segs, P(" "))
-					for _, s in o.label do
-						table.insert(segs, s)
+					for _, sg in o.label do
+						table.insert(segs, sg)
 					end
 				end
 			end
-			table.insert(segs, P(" ×" .. l.qty))
 			local f = g(r, segs, ctx, { hanSize = 16 })
-			f.Size = UDim2.new(1, -70, 0, 0)
-			Ui.button(r, "刪除", "ghost", function()
+			f.Size = UDim2.new(1, -120, 0, 0)
+			local del = Ui.button(r, "×", "plain", function()
 				table.remove(cart.lines, i)
 				drawCart()
-			end)
+			end, 44)
+			del.TextColor3 = C.bad
+		end
+		local pb = placeBtn
+		if pb then
+			local ready = #cart.lines > 0
+			pb.BackgroundColor3 = if ready then C.accent else C.card2
+			pb.TextTransparency = if ready then 0 else 0.45
 		end
 	end
 
-	drawItems()
-	drawEditor()
-	drawOrderOpts()
-	drawCart()
-	Ui.button(actions, "取消  Cancel", "plain", cancel)
-	Ui.button(actions, "下單  Place order", "primary", function()
+	Ui.button(footer, "取消  Cancel", "plain", cancel)
+	placeBtn = Ui.button(footer, "下單  Place order", "primary", function()
 		if submitted or #cart.lines == 0 then
 			return
 		end
@@ -455,28 +634,53 @@ function Screens.kiosk(data: any)
 		end
 		close()
 	end)
+	drawItems()
+	drawEditor()
+	drawOrderOpts()
+	drawCart()
 end
 
--- ---------- intercom + handoff + payout ----------
+-- ---------- intercom + verdict + payout ----------
 local function payout(p: any)
 	local ctx = GlossText.newView("payout")
-	local _panel, body, close = openModal("Payout", 520)
-	local t = Ui.row(body, 8)
+	local _panel, body, close, footer = openModal("Payout", 520)
+	local t = Ui.row(body, 12)
+	local check = Ui.text(t, "✓", 26, Color3.new(1, 1, 1), true, false)
+	check.AutomaticSize = Enum.AutomaticSize.None
+	check.Size = UDim2.fromOffset(48, 48)
+	check.TextXAlignment = Enum.TextXAlignment.Center
+	check.BackgroundTransparency = 0
+	check.BackgroundColor3 = C.good
+	Ui.corner(check, 999)
+	Ui.sheen(check, 0.2)
 	g(t, { S("送達"), P("！") }, ctx, { hanSize = 30, wrap = false })
 	Ui.text(t, "Delivered", 18, C.muted, true, false)
 	local sub = Ui.row(body, 8)
 	g(sub, p.restaurant, ctx, { hanSize = 16, wrap = false })
-	Ui.text(sub, ("%s · %d:%02d"):format(p.number, p.pay.took // 60, p.pay.took % 60), 13, C.muted, false, false)
-	Ui.text(body, string.rep("★", p.pay.stars) .. string.rep("☆", 5 - p.pay.stars), 32, C.gold, true)
-	local tbl = Ui.box(body, C.card, 12, 12)
-	Ui.list(tbl, 6)
-	local function row(segs: { any }, en: string, val: string, color: Color3?)
+	Ui.chip(sub, ("%s · %d:%02d"):format(p.number, p.pay.took // 60, p.pay.took % 60), C.card2, C.muted, 12)
+
+	-- stars pop in one by one
+	local starsRow = Ui.row(body, 4)
+	for i = 1, 5 do
+		local on = i <= p.pay.stars
+		local st = Ui.text(starsRow, "★", 34, if on then C.gold else C.line, true, false)
+		local sc = Instance.new("UIScale")
+		sc.Scale = 0
+		sc.Parent = st
+		task.delay(0.15 + i * 0.09, function()
+			Ui.tween(sc, { Scale = 1 }, 0.25, Enum.EasingStyle.Back)
+		end)
+	end
+
+	local tbl = Ui.card(body, C.card, 16, 16)
+	Ui.list(tbl, 8)
+	local function row(segs: { any }, en: string, val: string, color: Color3?, big: boolean?)
 		local r = Ui.box(tbl)
 		local left = Ui.row(r, 6)
-		left.Size = UDim2.new(1, -100, 0, 0)
-		g(left, segs, ctx, { hanSize = 15, wrap = false })
+		left.Size = UDim2.new(1, -110, 0, 0)
+		g(left, segs, ctx, { hanSize = if big then 17 else 15, wrap = false })
 		Ui.text(left, en, 12, C.muted, false, false)
-		local v = Ui.text(r, val, 16, color or C.text, true, false)
+		local v = Ui.text(r, val, if big then 22 else 16, color or C.text, true, false)
 		v.AnchorPoint = Vector2.new(1, 0.5)
 		v.Position = UDim2.new(1, 0, 0.5, 0)
 	end
@@ -498,56 +702,77 @@ local function payout(p: any)
 	if pay.night > 0 then
 		row({ S("夜間獎金") }, "Night bonus", "+" .. pay.night)
 	end
-	row({ S("總共") }, "Total", "NT$" .. pay.total, C.gold)
-	g(body, { p.money }, ctx, { hanSize = 20 })
-	Ui.button(body, "好  OK", "primary", close, 1)
+	Ui.divider(tbl, C.edge, 0.8)
+	row({ S("總共") }, "Total", "NT$" .. pay.total, C.gold, true)
+	local words = Ui.box(body, C.okBg, 12, 12)
+	g(words, { p.money }, ctx, { hanSize = 20 })
+	Ui.button(footer, "好  OK", "primary", close, 160)
 end
+
+local VERDICT: { [string]: { any } } = {
+	none = { "All correct", C.good, C.okBg },
+	minor = { "Small mistake", C.gold, C.warnBg },
+	medium = { "Wrong order", C.bad, C.badBg },
+	major = { "Big mistake", C.bad, C.badBg },
+}
 
 function Screens.intercom(data: any)
 	local ctx = GlossText.newView("intercom")
-	local _panel, body, close = openModal("Intercom", 560)
+	local _panel, body, close, footer = openModal("Intercom", 560)
 	kicker(body, { S("對講機") }, "Intercom", ctx)
-	local head = Ui.row(body, 8)
-	local headZh = g(head, { S("幾樓"), P("？") }, ctx, { hanSize = 26, wrap = false })
-	local headEn = Ui.text(head, "Which floor?", 16, C.muted, true, false)
-	local addr = Ui.box(body, C.card, 12, 12)
+	local head = Ui.row(body, 10)
+	g(head, { S("幾樓"), P("？") }, ctx, { hanSize = 28, wrap = false })
+	Ui.text(head, "Which floor?", 16, C.muted, true, false)
+	local addr = Ui.card(body, C.card, 14, 14)
 	Ui.list(addr, 4)
-	g(addr, { S("地址") }, ctx, { ruby = false, hanSize = 12, color = C.muted })
+	groupLabel(addr, { S("地址") }, "Address", ctx)
 	g(addr, data.plate.address, ctx, { hanSize = 20 })
-	local unit = Ui.box(body, Color3.fromHex("#3b4152"), 14, 14)
-	Ui.list(unit, 10)
+
+	-- the building's entrance panel: door plate, speaker, floor keypad
+	local unit = Ui.box(body, Color3.fromHex("#2e3442"), 18, 16)
+	Ui.edge(unit, 0.85)
+	Ui.sheen(unit, 0.3)
+	Ui.list(unit, 12, false, Enum.HorizontalAlignment.Center)
 	-- the blue door plate: N號 + street
 	local plate = Instance.new("Frame")
-	plate.BackgroundColor3 = Color3.fromHex("#1f3f8f")
+	plate.BackgroundColor3 = Color3.fromHex("#1d4aa8")
 	plate.AutomaticSize = Enum.AutomaticSize.XY
 	plate.Size = UDim2.fromOffset(0, 0)
 	plate.LayoutOrder = Ui.nextOrder()
-	Ui.corner(plate, 6)
+	Ui.corner(plate, 8)
 	Ui.stroke(plate, Color3.new(1, 1, 1), 2)
-	Ui.pad(plate, 6, 12)
+	Ui.sheen(plate, 0.25)
+	Ui.pad(plate, 8, 18)
 	Ui.list(plate, 0, false, Enum.HorizontalAlignment.Center)
 	local pn = Ui.row(plate, 2)
 	pn.AutomaticSize = Enum.AutomaticSize.XY
 	pn.Size = UDim2.fromOffset(0, 0)
-	Ui.text(pn, tostring(data.plate.number), 30, Color3.new(1, 1, 1), true, false)
-	g(pn, { S("號") }, ctx, { ruby = false, hanSize = 24, wrap = false, color = Color3.new(1, 1, 1) })
+	Ui.text(pn, tostring(data.plate.number), 34, Color3.new(1, 1, 1), true, false)
+	g(pn, { S("號") }, ctx, { ruby = false, hanSize = 26, wrap = false, color = Color3.new(1, 1, 1) })
 	g(plate, data.plate.street, ctx, { ruby = false, hanSize = 13, wrap = false, color = Color3.new(1, 1, 1) })
 	plate.Parent = unit
-	local speaker = Ui.box(unit, Color3.fromHex("#20242e"), 10, 10)
-	Ui.list(speaker, 2)
-	Ui.text(speaker, "…", 16, C.text)
+	local speaker = Ui.box(unit, Color3.fromHex("#161a22"), 12, 12)
+	Ui.edge(speaker, 0.9)
+	Ui.list(speaker, 4)
+	local function speakerIdle()
+		local r = Ui.row(speaker, 8)
+		dot(r, C.good, 8)
+		Ui.text(r, "Press your floor to call…", 13, C.muted, false, false)
+	end
+	speakerIdle()
 	local function say(segs: { any }, en: string, kind: string)
 		Ui.clear(speaker)
-		Ui.list(speaker, 2)
-		speaker.BackgroundColor3 = if kind == "ok" then Color3.fromHex("#1d4a33") else Color3.fromHex("#5a2124")
+		speaker.BackgroundColor3 = if kind == "ok" then C.okBg else C.badBg
 		g(speaker, segs, ctx, { hanSize = 20 })
 		Ui.text(speaker, en, 13, C.text)
+		Ui.popIn(speaker, 0.97, 0.15)
 	end
 	local grid = Ui.box(unit)
 	local gl = Instance.new("UIGridLayout")
-	gl.CellSize = UDim2.new(0.5, -5, 0, 48)
-	gl.CellPadding = UDim2.fromOffset(10, 8)
+	gl.CellSize = UDim2.new(1 / 3, -7, 0, 56)
+	gl.CellPadding = UDim2.fromOffset(10, 10)
 	gl.SortOrder = Enum.SortOrder.LayoutOrder
+	gl.HorizontalAlignment = Enum.HorizontalAlignment.Center
 	gl.Parent = grid
 	local buttons: { TextButton } = {}
 	local finished = false
@@ -556,28 +781,52 @@ function Screens.intercom(data: any)
 	local function showVerdict(res: any)
 		close()
 		local vctx = GlossText.newView("verdict")
-		local _p2, vb, vclose = openModal("Verdict", 560)
+		local _p2, vb, vclose, vfoot = openModal("Verdict", 560)
+		local v = VERDICT[res.verdict] or VERDICT.medium
 		local ok = res.verdict == "none"
 		kicker(vb, { S("客人") }, "The customer checks the bag", vctx)
-		local bubble = Ui.box(vb, if ok then Color3.fromHex("#1d4a33") else Color3.fromHex("#5a2124"), 14, 14)
+		local r = Ui.box(vb)
+		local rl = Ui.list(r, 12, true)
+		rl.VerticalAlignment = Enum.VerticalAlignment.Top
+		local avatar = Ui.text(r, "客", 26, Color3.new(1, 1, 1), true, false)
+		avatar.AutomaticSize = Enum.AutomaticSize.None
+		avatar.Size = UDim2.fromOffset(56, 56)
+		avatar.TextXAlignment = Enum.TextXAlignment.Center
+		avatar.BackgroundTransparency = 0
+		avatar.BackgroundColor3 = v[2]
+		Ui.corner(avatar, 999)
+		Ui.stroke(avatar, Color3.new(1, 1, 1), 2)
+		Ui.sheen(avatar, 0.25)
+		-- speech bubble with a little tail pointing at the avatar
+		local wrap = Instance.new("Frame")
+		wrap.BackgroundTransparency = 1
+		wrap.AutomaticSize = Enum.AutomaticSize.Y
+		wrap.Size = UDim2.new(1, -68, 0, 0)
+		wrap.LayoutOrder = Ui.nextOrder()
+		wrap.Parent = r
+		local tail = Instance.new("Frame")
+		tail.BackgroundColor3 = v[3]
+		tail.BorderSizePixel = 0
+		tail.Size = UDim2.fromOffset(14, 14)
+		tail.Position = UDim2.fromOffset(-6, 20)
+		tail.Rotation = 45
+		tail.Parent = wrap
+		local bubble = Ui.box(wrap, v[3], 16, 16)
+		local bs = Ui.stroke(bubble, v[2], 1)
+		bs.Transparency = 0.5
 		Ui.list(bubble, 6)
 		g(bubble, res.say, vctx, { hanSize = 24 })
 		Ui.text(bubble, res.sayEn, 14, C.text)
+		Ui.popIn(bubble, 0.9, 0.22)
+		Ui.chip(vb, v[1], v[2], if ok then Color3.fromHex("#0f141e") else Color3.new(1, 1, 1), 13)
 		if not ok then
 			Ui.text(vb, "Compare with the slip:", 13, C.muted)
-			local sb = Ui.box(vb, C.paper, 6, 10)
-			Ui.list(sb, 4)
-			for _, l in res.slip.lines do
-				g(sb, l, vctx, { theme = "light", hanSize = 17, color = C.ink })
-			end
-			if res.slip.opts then
-				g(sb, res.slip.opts, vctx, { theme = "light", hanSize = 16, color = C.ink })
-			end
+			slipPaper(vb, nil, res.slip.lines, res.slip.opts, vctx)
 		end
-		Ui.button(vb, "好  OK", "primary", function()
+		Ui.button(vfoot, "好  OK", "primary", function()
 			vclose()
 			payout(res.payout)
-		end, 1)
+		end, 160)
 	end
 
 	local function leave()
@@ -586,18 +835,22 @@ function Screens.intercom(data: any)
 		end
 		close()
 	end
-	Ui.button(body, "離開  Leave", "plain", leave)
+	Ui.button(footer, "離開  Leave", "plain", leave)
 
 	for _, f in data.floors do
 		local b = Instance.new("TextButton")
 		b.Name = "Floor_" .. f.id
 		b.Text = ""
-		b.AutoButtonColor = true
-		b.BackgroundColor3 = if f.id == "B1" then Color3.fromHex("#4a4f5e") else Color3.fromHex("#d9dde6")
-		Ui.corner(b, 10)
-		local lab = GlossText.render(b, f.segs, { ruby = false, hanSize = 20, wrap = false, ctx = ctx, color = if f.id == "B1" then C.text else C.ink })
+		local basement = f.id == "B1"
+		b.BackgroundColor3 = if basement then Color3.fromHex("#4a4f5e") else Color3.fromHex("#e6e9ef")
+		Ui.corner(b, 12)
+		local st = Ui.stroke(b, if basement then Color3.new(1, 1, 1) else C.ink, 1)
+		st.Transparency = 0.82
+		Ui.sheen(b, 0.16)
+		local lab = GlossText.render(b, f.segs, { ruby = false, hanSize = 21, wrap = false, ctx = ctx, color = if basement then C.text else C.ink })
 		lab.AnchorPoint = Vector2.new(0.5, 0.5)
 		lab.Position = UDim2.fromScale(0.5, 0.5)
+		Ui.press(b)
 		b.Activated:Connect(function()
 			if finished or not b.Active then
 				return
@@ -620,7 +873,6 @@ function Screens.intercom(data: any)
 				end)
 			else
 				b.BackgroundColor3 = C.bad
-				b.AutoButtonColor = false
 			end
 		end)
 		b.LayoutOrder = #buttons + 1
@@ -632,77 +884,91 @@ end
 -- ---------- learning center + tests ----------
 local function testResult(res: any, onDone: () -> ())
 	local ctx = GlossText.newView("test-result")
-	local _panel, body, close = openModal("TestResult", 560)
+	local _panel, body, close, footer = openModal("TestResult", 560)
 	local pct = math.round(res.score * 100)
-	Ui.text(body, pct .. "%", 54, if res.passed then C.good else C.bad, true)
-	local r = Ui.row(body, 8)
+	local hero = Ui.card(body, if res.passed then C.okBg else C.badBg, 18, 18)
+	Ui.list(hero, 6, false, Enum.HorizontalAlignment.Center)
+	local big = Ui.text(hero, pct .. "%", 58, if res.passed then C.good else C.bad, true, false)
+	big.TextXAlignment = Enum.TextXAlignment.Center
+	local r = Ui.row(hero, 8)
+	r.AutomaticSize = Enum.AutomaticSize.XY
+	r.Size = UDim2.fromOffset(0, 0)
 	g(r, { S(if res.passed then (if res.practice then "好" else "通過") else "沒通過") }, ctx, { hanSize = 24, wrap = false })
-	Ui.text(r, if res.practice then (if res.passed then "Practice: you would pass!" else "Practice: not yet (80% needed)") else (if res.passed then "Passed!" else "Not passed (80% needed)"), 15, C.muted, true, false)
-	Ui.text(body, ("%d of %d correct"):format(res.correct, res.total), 14, C.muted)
+	Ui.text(r, if res.practice then (if res.passed then "Practice: you would pass!" else "Practice: not yet (80% needed)") else (if res.passed then "Passed!" else "Not passed (80% needed)"), 15, C.text, true, false)
+	local cnt = Ui.text(hero, ("%d of %d correct"):format(res.correct, res.total), 14, C.muted, false, false)
+	cnt.TextXAlignment = Enum.TextXAlignment.Center
 	if res.newLevel then
-		local b = Ui.box(body, Color3.fromHex("#1b2a4a"), 12, 12)
+		local b = Ui.card(body, Color3.fromHex("#1b2a4a"), 16, 16)
 		Ui.list(b, 6)
 		kicker(b, { S("執照"), P(" "), S("升級") }, "License upgraded", ctx)
-		local lr = Ui.row(b, 8)
-		g(lr, { S(res.newLevel.zh) }, ctx, { hanSize = 22, wrap = false })
-		Ui.text(lr, ("%s · ×%s"):format(res.newLevel.en, tostring(res.newLevel.mult)), 15, C.gold, true, false)
+		local lr = Ui.row(b, 10)
+		g(lr, { S(res.newLevel.zh) }, ctx, { hanSize = 24, wrap = false })
+		Ui.chip(lr, ("%s · ×%s"):format(res.newLevel.en, tostring(res.newLevel.mult)), C.gold, C.ink, 13)
 		Ui.text(b, res.newLevel.perk, 12, C.muted)
-		kicker(body, { S("鎖定") }, ("%d characters locked — no more readings for these (peek NT$%d)"):format(#res.lockedChars, Config.PeekCost), ctx)
+		section(body, { S("鎖定") }, "Locked", ctx)
+		Ui.text(body, ("%d characters lose their readings in the game (peek costs NT$%d)."):format(#res.lockedChars, Config.PeekCost), 13, C.muted)
 		local grid = Ui.box(body)
 		local gl = Instance.new("UIGridLayout")
-		gl.CellSize = UDim2.fromOffset(34, 34)
-		gl.CellPadding = UDim2.fromOffset(4, 4)
+		gl.CellSize = UDim2.fromOffset(40, 40)
+		gl.CellPadding = UDim2.fromOffset(6, 6)
 		gl.Parent = grid
 		for _, c in res.lockedChars do
-			local t = Ui.text(grid, c, 20, C.text, false, false)
+			local t = Ui.text(grid, c, 22, Color3.fromHex("#fff3cf"), false, false)
 			t.BackgroundTransparency = 0
 			t.BackgroundColor3 = Color3.fromHex("#6b5a1e")
 			t.TextXAlignment = Enum.TextXAlignment.Center
-			Ui.corner(t, 5)
+			Ui.corner(t, 8)
+			Ui.sheen(t, 0.25)
 		end
 	end
 	if #res.wrong > 0 then
-		kicker(body, { S("再試一次") }, "Review", ctx)
+		section(body, { S("再試一次") }, "Review", ctx)
 		for _, w in res.wrong do
-			local row = Ui.box(body, C.card, 8, 8)
+			local row = Ui.card(body, C.card, 12, 12)
 			Ui.list(row, 2)
 			Ui.text(row, w.q, 16, C.text)
 			Ui.text(row, "→ " .. tostring(w.a), 14, C.good, true)
 		end
 	end
-	Ui.button(body, "好  OK", "primary", function()
+	Ui.button(footer, "好  OK", "primary", function()
 		close()
 		onDone()
-	end, 1)
+	end, 160)
 end
 
 local function runTest(first: any, practice: boolean, tierId: number, onDone: () -> ())
 	local ctx = GlossText.newView("test:" .. tierId)
-	local _panel, body, close = openModal("Test", 600)
+	local _panel, body, close, footer = openModal("Test", 600)
+	Ui.button(footer, "離開 Quit", "ghost", function()
+		api.act("testQuit")
+		close()
+		onDone()
+	end)
 	local function show(it: any)
 		Ui.clear(body)
-		Ui.list(body, 12)
 		local head = Ui.row(body, 8)
-		g(head, { S(if practice then "練習" else "考試") }, ctx, { ruby = false, hanSize = 14, wrap = false, count = false, color = C.accent })
-		Ui.text(head, ("T%d · %s   %d / %d"):format(tierId, if practice then "Practice" else "Test", it.index, it.total), 13, C.muted, true, false)
+		Ui.chip(head, if practice then "練習 PRACTICE" else "考試 TEST", if practice then C.card2 else C.accent, Color3.new(1, 1, 1), 12)
+		Ui.text(head, ("T%d · question %d / %d"):format(tierId, it.index, it.total), 13, C.muted, true, false)
 		Ui.progress(body, (it.index - 1) / it.total)
 		local q = Ui.row(body, 6)
 		if it.qZh then
 			g(q, it.qZh, ctx, { hanSize = 16, wrap = false, count = false })
 		end
 		Ui.text(q, it.q, 14, C.muted, false, false)
-		local pr = Ui.box(body, C.card, 12, 16)
+		local pr = Ui.card(body, C.card2, 18, 22)
+		Ui.list(pr, 0, false, Enum.HorizontalAlignment.Center)
 		if it.type == "meaning_char" then
-			Ui.text(pr, "“" .. it.promptEn .. "”", 26, C.text, true)
+			local t = Ui.text(pr, "“" .. it.promptEn .. "”", 26, C.text, true)
+			t.TextXAlignment = Enum.TextXAlignment.Center
 		else
 			-- readings and tone colors are hidden during tests, and the prompt can't be tapped for a gloss
-			g(pr, it.prompt, ctx, { ruby = false, hanSize = if it.type == "char_reading" then 64 else 28, count = false, onWord = false, color = C.text })
+			g(pr, it.prompt, ctx, { ruby = false, hanSize = if it.type == "char_reading" then 72 else 30, wrap = false, count = false, onWord = false, color = C.text })
 		end
 		local opts = Ui.box(body)
 		local zh = it.options[1] and it.options[1].zh ~= nil
 		local gl = Instance.new("UIGridLayout")
-		gl.CellSize = if zh then UDim2.new(0.5, -5, 0, 64) else UDim2.new(1, 0, 0, 48)
-		gl.CellPadding = UDim2.fromOffset(10, 8)
+		gl.CellSize = if zh then UDim2.new(0.5, -5, 0, 68) else UDim2.new(1, 0, 0, 52)
+		gl.CellPadding = UDim2.fromOffset(10, 10)
 		gl.SortOrder = Enum.SortOrder.LayoutOrder
 		gl.Parent = opts
 		local answered = false
@@ -740,35 +1006,38 @@ local function runTest(first: any, practice: boolean, tierId: number, onDone: ()
 			end)
 		end
 		Ui.text(body, "Readings are hidden during tests.", 12, C.muted)
-		Ui.button(body, "離開 Quit", "ghost", function()
-			api.act("testQuit")
-			close()
-			onDone()
-		end)
 	end
 	show(first)
 end
 
 function Screens.center(data: any)
 	local ctx = GlossText.newView("learning-center")
-	local _panel, body, close = openModal("Center", 640)
+	local _panel, body, close, footer = openModal("Center", 640)
+	Ui.button(footer, "離開  Leave", "plain", close)
 	local function draw(d: any)
 		Ui.clear(body)
-		Ui.list(body, 12)
 		kicker(body, { S("考試"), P(" · "), S("練習") }, "Tests · practice", ctx)
 		local t = Ui.row(body, 10)
-		g(t, { S("城南華語中心") }, ctx, { hanSize = 24, wrap = false })
-		Ui.text(t, ("%s ×%s"):format(d.licEn, tostring(d.mult)), 14, C.gold, true, false)
+		g(t, { S("城南華語中心") }, ctx, { hanSize = 26, wrap = false })
+		Ui.chip(t, ("%s ×%s"):format(d.licEn, tostring(d.mult)), C.gold, C.ink, 13)
 		Ui.text(body, ("Pass a tier test (80%%+) to lock its characters: readings disappear in the game (peek costs NT$%d) and your license goes up — higher pay. Practice is free and never locks anything."):format(Config.PeekCost), 13, C.muted)
 		for _, tier in d.tiers do
-			local card = Ui.box(body, if tier.passed then Color3.fromHex("#2a2717") elseif tier.eligible then Color3.fromHex("#183a2a") else C.card, 12, 12)
-			Ui.list(card, 6)
-			local hr = Ui.row(card, 6)
-			Ui.text(hr, "T" .. tier.id, 15, C.accent, true, false)
-			g(hr, tier.name, ctx, { hanSize = 16, wrap = false })
+			local card = Ui.box(body, if tier.passed then Color3.fromHex("#2a2717") elseif tier.eligible then C.okBg else C.card, 16, 14)
+			local cs = Ui.stroke(card, if tier.passed then C.gold elseif tier.eligible then C.good else C.edge, 1)
+			cs.Transparency = if tier.passed or tier.eligible then 0.55 else 0.9
+			Ui.sheen(card, 0.1)
+			Ui.list(card, 8)
+			local hr = Ui.row(card, 8)
+			Ui.chip(hr, "T" .. tier.id, C.accent, Color3.new(1, 1, 1), 13)
+			g(hr, tier.name, ctx, { hanSize = 17, wrap = false })
 			Ui.text(hr, tier.nameEn, 12, C.muted, false, false)
+			if tier.passed then
+				Ui.chip(hr, "已通過 Passed", C.gold, C.ink, 11)
+			elseif tier.eligible then
+				Ui.chip(hr, "Ready", C.good, C.ink, 11)
+			end
 			Ui.progress(card, tier.pct, 0.75)
-			Ui.text(card, ("%d of %d characters seen 2+ times%s — %s"):format(tier.ready, tier.total, if not tier.eligible and not tier.passed then " (keep delivering to see more)" else "", if tier.passed then "已通過 passed" elseif tier.eligible then "Ready" else ("%d%% / 75%%"):format(math.round(tier.pct * 100))), 12, C.muted)
+			Ui.text(card, ("%d of %d characters seen 2+ times%s — %s"):format(tier.ready, tier.total, if not tier.eligible and not tier.passed then " (keep delivering to see more)" else "", if tier.passed then "passed" elseif tier.eligible then "ready for the test" else ("%d%% / 75%%"):format(math.round(tier.pct * 100))), 12, C.muted)
 			local br = Ui.row(card, 8)
 			local canTest = tier.eligible and not tier.passed and d.money >= d.fee
 			local tb = Ui.button(br, ("考試 Test NT$%d"):format(d.fee), if canTest then "primary" else "plain", function()
@@ -802,31 +1071,62 @@ function Screens.center(data: any)
 			end)
 			pb.Name = "Practice" .. tier.id
 		end
-		Ui.button(body, "離開  Leave", "plain", close)
 	end
 	draw(data)
 end
 
 -- ---------- sleep ----------
+local function centerList(body: Instance)
+	local l = body:FindFirstChildOfClass("UIListLayout")
+	if l then
+		l.HorizontalAlignment = Enum.HorizontalAlignment.Center
+	end
+end
+
+local function moon(parent: Instance)
+	local m = Ui.text(parent, "月", 54, C.gold, true, false)
+	m.TextXAlignment = Enum.TextXAlignment.Center
+	return m
+end
+
+local function statTile(parent: Instance, value: string, label: string, color: Color3?)
+	local t = Ui.box(parent, C.card, 14, 12)
+	t.Size = UDim2.new(1 / 3, -7, 0, 0)
+	Ui.edge(t)
+	Ui.list(t, 2)
+	Ui.text(t, value, 18, color or C.text, true)
+	Ui.text(t, label, 11, C.muted)
+end
+
 function Screens.confirmSleep(data: any)
 	local ctx = GlossText.newView("confirm")
-	local _panel, body, close = openModal("Sleep", 440)
-	g(body, { S("睡覺"), P("？") }, ctx, { hanSize = 30 })
-	Ui.text(body, ("End day %d and sleep. Rent %s is paid tonight."):format(data.day, Ui.money(data.rent)), 15, C.text)
-	local r = Ui.row(body, 10)
-	Ui.button(r, "取消 Cancel", "plain", close)
-	Ui.button(r, "確定 Sleep", "primary", function()
+	local _panel, body, close, footer = openModal("Sleep", 440)
+	centerList(body)
+	moon(body)
+	g(body, { S("睡覺"), P("？") }, ctx, { hanSize = 32, wrap = false })
+	local t = Ui.text(body, ("End day %d and sleep. Rent %s is paid tonight."):format(data.day, Ui.money(data.rent)), 15, C.text)
+	t.TextXAlignment = Enum.TextXAlignment.Center
+	Ui.button(footer, "取消 Cancel", "plain", close)
+	Ui.button(footer, "確定 Sleep", "primary", function()
 		local res = api.act("sleep")
 		close()
 		if res and res.ok then
 			local s = res.summary
 			local c2 = GlossText.newView("daycard")
-			local _p2, b2, close2 = openModal("DayCard", 440)
-			g(b2, { S("晚安") }, c2, { hanSize = 34 })
-			Ui.text(b2, ("Day %d: %d deliveries, earned %s. Rent −%s."):format(s.day, s.deliveries, Ui.money(s.earned), Ui.money(s.rent)), 15, C.text)
-			Ui.text(b2, "Balance " .. Ui.money(s.money), 18, C.gold, true)
-			g(b2, { S("早安"), P("！"), S("第"), P(tostring(s.day + 1)), S("天") }, c2, { hanSize = 24 })
-			Ui.button(b2, "好  OK", "primary", close2, 1)
+			local _p2, b2, close2, f2 = openModal("DayCard", 460)
+			centerList(b2)
+			moon(b2)
+			g(b2, { S("晚安") }, c2, { hanSize = 34, wrap = false })
+			local d = Ui.text(b2, ("Day %d is over."):format(s.day), 14, C.muted)
+			d.TextXAlignment = Enum.TextXAlignment.Center
+			local tiles = Ui.row(b2, 10)
+			statTile(tiles, tostring(s.deliveries), "Deliveries")
+			statTile(tiles, Ui.money(s.earned), "Earned", C.good)
+			statTile(tiles, "−" .. Ui.money(s.rent), "Rent", C.bad)
+			local bal = Ui.chip(b2, "Balance " .. Ui.money(s.money), C.gold, C.ink, 16)
+			bal.LayoutOrder = Ui.nextOrder()
+			g(b2, { S("早安"), P("！"), S("第"), P(tostring(s.day + 1)), S("天") }, c2, { hanSize = 24, wrap = false })
+			Ui.button(f2, "好  OK", "primary", close2, 160)
 		end
 	end)
 end
@@ -838,8 +1138,8 @@ function Screens.mount(parent: ScreenGui, a: Api)
 	layer = Instance.new("Frame")
 	layer.Name = "Modal"
 	layer.Size = UDim2.fromScale(1, 1)
-	layer.BackgroundColor3 = Color3.new(0, 0, 0)
-	layer.BackgroundTransparency = 0.45
+	layer.BackgroundColor3 = Color3.fromHex("#05070c")
+	layer.BackgroundTransparency = 0.4
 	layer.Visible = false
 	layer.ZIndex = 50
 	layer.Active = true
@@ -851,6 +1151,7 @@ function Screens.mount(parent: ScreenGui, a: Api)
 	hud.Position = UDim2.fromOffset(12, 58)
 	hud.Size = UDim2.new(1, -24, 0, 0)
 	hud.AutomaticSize = Enum.AutomaticSize.Y
+	Ui.list(hud, 6)
 	hud.Parent = gui
 
 	toasts = Instance.new("Frame")
@@ -865,7 +1166,7 @@ function Screens.mount(parent: ScreenGui, a: Api)
 	local lim = Instance.new("UISizeConstraint")
 	lim.MaxSize = Vector2.new(460, 2000)
 	lim.Parent = toasts
-	local tl = Ui.list(toasts, 6)
+	local tl = Ui.list(toasts, 8)
 	tl.VerticalAlignment = Enum.VerticalAlignment.Bottom
 	toasts.Parent = gui
 

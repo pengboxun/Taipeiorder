@@ -29,13 +29,20 @@ local CHUNK = 100 -- metres
 local CURB = 0.15 -- sidewalk height, metres
 local EPS = 0.05
 
-local WALLS = { 0xcfc8bc, 0xb8b2a6, 0xd8d4c8, 0x9e9a92, 0xc4bcae, 0xe2dcd0, 0x8f8b84, 0xa9a196, 0xc9bfa8 }
-local TILE_WALLS = { 0xd9d2c2, 0x9fa7a0, 0xc2a88e, 0xb0b8bc } -- the tiled façades of 1970s-80s Taipei walk-ups
+local WALLS = { 0xb8b2a6, 0x9e9a92, 0xc4bcae, 0x8f8b84, 0xa9a196 } -- bare concrete
+-- the small square tiles of 1970s-80s Taipei walk-ups: beige, grey, salmon pink, mint, cream, brown
+local TILE_WALLS = { 0xd8cdb8, 0xa8aaa6, 0xc9a59a, 0x9fbfb0, 0xe2d8c0, 0x9a7a62, 0xa9b6be, 0xc8b49a, 0xb7c4b0 }
+local PLASTER_WALLS = { 0xd6d0c4, 0xbfb6a6, 0xe3ddd1, 0xcab89c, 0xa8b0a8 }
+-- { name, board colour, lit interior colour (muted: Neon brightens it), text colour }
 local GENERIC_SIGNS = {
-	{ "便當", 0xc8352a }, { "早餐店", 0xe8a80c }, { "洗衣店", 0x2a6fa8 }, { "機車行", 0x333a44 },
-	{ "咖啡", 0x5a3a24 }, { "文具", 0x1d3a6a }, { "牙醫診所", 0x1a8a4a }, { "豆花", 0xd8c8a0 },
-	{ "麵店", 0xb5171c }, { "水果行", 0x4a8a2a }, { "眼鏡行", 0x2a2a2a }, { "書店", 0x6a4a2a },
-	{ "火鍋", 0xa8231b }, { "理髮", 0x3a5a8a }, { "手搖飲", 0x8fae2b }, { "藥局", 0x1a8a4a },
+	{ "便當", 0xb5171c, 0x8c7458 }, { "早餐店", 0xe8a80c, 0x8c7c5c, 0x3a2410 }, { "洗衣店", 0x2a6fa8, 0x7a8c9a },
+	{ "機車行", 0x333a44, 0x6c6a64, 0xffd23a }, { "咖啡", 0x4a3020, 0x8a6a48, 0xf2e2c6 }, { "文具", 0x1d3a6a, 0x88847a },
+	{ "牙醫診所", 0x1a8a4a, 0x9aa8a8 }, { "豆花", 0xf2e6c8, 0x8c7c5c, 0x6a3a1a }, { "牛肉麵", 0x9a1a14, 0x8c7458, 0xffe08a },
+	{ "水果行", 0x3f7f25, 0x8c8458 }, { "眼鏡行", 0x22262c, 0x8a96a0 }, { "二手書店", 0x6a4a2a, 0x8c7458 },
+	{ "火鍋", 0xa8231b, 0x8c6448, 0xffe08a }, { "理髮", 0x2c4a7a, 0x8a96a0 }, { "手搖飲", 0x2a8a7a, 0x8a9a7c },
+	{ "藥局", 0x1a7a44, 0x9aa8a0 }, { "滷味", 0x7a2a14, 0x8c6c48, 0xffd27a }, { "水煎包", 0xd8641c, 0x8c7458 },
+	{ "自助餐", 0xc0392b, 0x8c7c5c }, { "便利商店", 0xf4f4f0, 0x9aa4ac, 0x1d4f91 }, { "小吃", 0xe0b020, 0x8c7458, 0x5a1a10 },
+	{ "鍋貼", 0x8a2be2, 0x8c7458 }, { "冰店", 0x3a9ad8, 0x8a9aa8 }, { "麵包店", 0xc88a3a, 0x9a8460, 0x3a2410 },
 }
 local BRAND_COLOR = { milkshack = 0x8fae2b, ama = 0xb5171c, yansuji = 0xe8a80c }
 local SCOOTER_COLORS = { 0xc23b2a, 0x2a6fa8, 0xe8e4da, 0x2a2a2a, 0x8fae2b, 0x9a9aa0 }
@@ -260,8 +267,9 @@ local function surfaceText(p: BasePart, text: string, fg: Color3, both: boolean?
 end
 
 -- Blue house-number plate (門牌): street/lane line on top, big number below. Local frame of b.
-local function housePlate(b: Build.Builder, label: string, no: number, x: number, y: number)
-	local p = b:box(0x1f4e9c, x - 0.32, y - 0.2, 0.0, x + 0.32, y + 0.2, 0.04, { collide = false, name = "HousePlate" })
+local function housePlate(b: Build.Builder, label: string, no: number, x: number, y: number, z: number?)
+	local z0 = z or 0
+	local p = b:box(0x1f4e9c, x - 0.32, y - 0.2, z0, x + 0.32, y + 0.2, z0 + 0.04, { collide = false, name = "HousePlate" })
 	local gui = Instance.new("SurfaceGui")
 	gui.Face = Enum.NormalId.Back
 	gui.SizingMode = Enum.SurfaceGuiSizingMode.PixelsPerStud
@@ -314,13 +322,25 @@ local function buildStreets()
 		local w = CityMap.width(kind)
 		local c = chunkAt((a.x + b.x) / 2, (a.y + b.y) / 2)
 		strip(c, ASPHALT[kind], a.x + dx * ra, a.y + dy * ra, b.x - dx * rb, b.y - dy * rb, w, 0, Enum.Material.Asphalt, "Road_" .. e.id)
-		-- centre line on roads and streets (dashed would be nicer; one long strip is cheap)
-		if kind == "road" or kind == "street" then
-			local cl = strip(c, if kind == "road" then 0xd8b13a else 0xdedede, a.x + dx * (ra + 2), a.y + dy * (ra + 2), b.x - dx * (rb + 2), b.y - dy * (rb + 2), 0.15, 0.01, Enum.Material.SmoothPlastic, "Line")
+		-- markings: double yellow on roads, a white centre line on streets, white edge lines on both
+		local function line(color: number, off: number, wdt: number)
+			local px, py = -dy * off, dx * off
+			local cl = strip(c, color, a.x + dx * (ra + 2) + px, a.y + dy * (ra + 2) + py, b.x - dx * (rb + 2) + px, b.y - dy * (rb + 2) + py, wdt, 0.012, Enum.Material.SmoothPlastic, "Line")
 			if cl then
 				cl.CanCollide = false
 				cl.CanQuery = false
+				cl.CastShadow = false
 			end
+		end
+		if kind == "road" then
+			line(0xd8a92a, 0.14, 0.12)
+			line(0xd8a92a, -0.14, 0.12)
+		elseif kind == "street" then
+			line(0xd8d8d2, 0, 0.12)
+		end
+		if kind == "road" or kind == "street" then
+			line(0xcfcfca, w / 2 - 0.5, 0.12)
+			line(0xcfcfca, -(w / 2 - 0.5), 0.12)
 		end
 		-- sidewalks
 		local sw = CityMap.SIDEWALK[kind] or 0
@@ -330,10 +350,10 @@ local function buildStreets()
 				local off = w / 2 + sw / 2
 				local t0 = if side == "L" then la else rra
 				local t1 = if side == "L" then lb else rrb
-				strip(c, 0x9b968c, a.x + dx * t0 + nx * off, a.y + dy * t0 + ny * off, b.x - dx * t1 + nx * off, b.y - dy * t1 + ny * off, sw, CURB, Enum.Material.Pavement, "Sidewalk")
-				-- curb edge
+				strip(c, if kind == "road" then 0x8a7d72 else 0x8f8a84, a.x + dx * t0 + nx * off, a.y + dy * t0 + ny * off, b.x - dx * t1 + nx * off, b.y - dy * t1 + ny * off, sw, CURB, Enum.Material.CeramicTiles, "Sidewalk")
+				-- curb edge: painted red (no stopping) on streets, yellow on roads
 				local co = w / 2 + 0.1
-				local curb = strip(c, 0xb9b4a8, a.x + dx * t0 + nx * co, a.y + dy * t0 + ny * co, b.x - dx * t1 + nx * co, b.y - dy * t1 + ny * co, 0.2, CURB + 0.005, Enum.Material.Concrete, "Curb")
+				local curb = strip(c, if kind == "road" then 0xc8a030 else 0xa8382e, a.x + dx * t0 + nx * co, a.y + dy * t0 + ny * co, b.x - dx * t1 + nx * co, b.y - dy * t1 + ny * co, 0.2, CURB + 0.005, Enum.Material.Concrete, "Curb")
 				if curb then
 					curb.CanCollide = false
 				end
@@ -394,18 +414,38 @@ local function lamp(c: Instance, x: number, y: number, toRoadX: number, toRoadY:
 	local pole = part(c, 0x4b5058, Vector3.new(0.18 * M, 6 * M, 0.18 * M), CFrame.new(p.X, CURB * M + 3 * M, p.Z), Enum.Material.Metal, "LampPole")
 	local hx, hz = p.X + toRoadX * 1.2 * M, p.Z + toRoadY * 1.2 * M
 	part(c, 0x4b5058, Vector3.new(math.max(math.abs(toRoadX) * 1.4, 0.12) * M, 0.12 * M, math.max(math.abs(toRoadY) * 1.4, 0.12) * M), CFrame.new((p.X + hx) / 2, 6.1 * M, (p.Z + hz) / 2), Enum.Material.Metal)
-	local head = part(c, 0xfff1c8, Vector3.new(0.5 * M, 0.15 * M, 0.5 * M), CFrame.new(hx, 6.0 * M, hz), Enum.Material.Neon, "LampHead")
+	part(c, 0x3a3e44, Vector3.new(0.62 * M, 0.12 * M, 0.62 * M), CFrame.new(hx, 6.1 * M, hz), Enum.Material.Metal, "LampHood").CanCollide = false
+	local head = part(c, 0xffd9a0, Vector3.new(0.46 * M, 0.08 * M, 0.46 * M), CFrame.new(hx, 6.0 * M, hz), Enum.Material.Neon, "LampHead")
 	head.CanCollide = false
 	head.CastShadow = false
 	local l = Instance.new("SpotLight")
 	l.Face = Enum.NormalId.Bottom
 	l.Angle = 120
 	l.Range = 14 * M
-	l.Brightness = 1.4
-	l.Color = Color3.fromRGB(255, 226, 170)
+	l.Brightness = 1.6
+	l.Color = Color3.fromRGB(255, 214, 150)
 	l.Parent = head
 	pole.CastShadow = false
 	counts.lamps += 1
+end
+
+-- Red (express) and green (ordinary) postboxes side by side on the sidewalk.
+local function postboxes(c: Instance, x: number, y: number, dx: number, dy: number)
+	for i, col in { 0xc8261e, 0x2b7a3a } do
+		local p = CityMap.toWorld(x + dx * (i - 1.5) * 0.6, y + dy * (i - 1.5) * 0.6)
+		local body = part(c, col, Vector3.new(0.5 * M, 1.05 * M, 0.5 * M), CFrame.new(p.X, (CURB + 0.6) * M, p.Z), Enum.Material.SmoothPlastic, "Postbox")
+		body.CanCollide = false
+		local top = Instance.new("Part")
+		top.Shape = Enum.PartType.Cylinder
+		top.Anchored = true
+		top.CanCollide = false
+		top.CanTouch = false
+		top.Color = Build.hex(col)
+		top.Material = Enum.Material.SmoothPlastic
+		top.Size = Vector3.new(0.5 * M, 0.5 * M, 0.5 * M)
+		top.CFrame = CFrame.new(p.X, (CURB + 1.12) * M, p.Z) * CFrame.Angles(0, if math.abs(dx) > 0.5 then math.pi / 2 else 0, 0)
+		top.Parent = c
+	end
 end
 
 local function streetSign(c: Instance, x: number, y: number, labels: { { text: string, alongX: boolean, blue: boolean } })
@@ -459,6 +499,9 @@ local function buildFurniture()
 					local off = w / 2 + 0.5
 					local x, y = a.x + dx * t + nx * off, a.y + dy * t + ny * off
 					lamp(chunkAt(x, y), x, y, -nx, -ny)
+					if n % 5 == 2 then
+						postboxes(chunkAt(x, y), x + dx * 1.6, y + dy * 1.6, dx, dy)
+					end
 					t += 32
 				end
 			end
@@ -513,9 +556,303 @@ end
 -- ---------- buildings ----------
 type Site = { id: string, edge: any, side: string, t: number, w: number, kind: string, rec: any }
 
+-- ---------- façade kit ----------
+-- Upper floors are drawn mostly as a SurfaceGui on the wall's street face (glass rows, lit rooms, floor
+-- lines, iron-grille bars), with a few real parts for depth (grille cages, balconies, AC units, rooftop
+-- tanks and tin add-ons). The GUI costs no parts and its lit windows glow at night without Neon bloom.
+local FLOOR = 3.1
+local GLASS_DARK = { Color3.fromRGB(14, 19, 28), Color3.fromRGB(22, 28, 40), Color3.fromRGB(30, 33, 42), Color3.fromRGB(18, 24, 30) }
+local GLASS_LIT = {
+	Color3.fromRGB(196, 158, 104), -- warm bulb behind curtains
+	Color3.fromRGB(214, 182, 132),
+	Color3.fromRGB(160, 118, 72), -- dim lamp
+	Color3.fromRGB(176, 150, 112),
+	Color3.fromRGB(150, 172, 190), -- fluorescent
+	Color3.fromRGB(96, 112, 160), -- TV glow
+}
+local CAGE = Color3.fromRGB(44, 48, 54)
+
+local function faceGui(p: BasePart, pps: number, maxDist: number, face: Enum.NormalId?): SurfaceGui
+	local gui = Instance.new("SurfaceGui")
+	gui.Face = face or Enum.NormalId.Back
+	gui.SizingMode = Enum.SurfaceGuiSizingMode.PixelsPerStud
+	gui.PixelsPerStud = pps
+	gui.LightInfluence = 0
+	gui.MaxDistance = maxDist
+	gui.ClipsDescendants = true
+	gui.Parent = p
+	return gui
+end
+
+-- A rectangle on a gui that covers builder-space x [gx0,gx1] × y [gy0,gy1].
+type Canvas = { gui: SurfaceGui, x0: number, x1: number, y0: number, y1: number }
+local function rect(cv: Canvas, color: Color3, x0: number, y0: number, x1: number, y1: number, transparency: number?): Frame
+	local W, H = cv.x1 - cv.x0, cv.y1 - cv.y0
+	local f = Instance.new("Frame")
+	f.BorderSizePixel = 0
+	f.BackgroundColor3 = color
+	f.BackgroundTransparency = transparency or 0
+	f.Position = UDim2.fromScale((x0 - cv.x0) / W, (cv.y1 - y1) / H)
+	f.Size = UDim2.fromScale((x1 - x0) / W, (y1 - y0) / H)
+	f.Parent = cv.gui
+	return f
+end
+
+-- Stripes across a frame with one UIGradient: spans = { {s, e}, ... } in 0..1, at most 4.
+local function stripes(f: Frame, spans: { { number } }, colors: { Color3 }?)
+	local tk = { NumberSequenceKeypoint.new(0, 1) }
+	local ck = {}
+	local eps = 0.002
+	for i, s in spans do
+		local a, b = math.max(s[1], eps * 2), math.min(s[2], 1 - eps * 2)
+		table.insert(tk, NumberSequenceKeypoint.new(a - eps, 1))
+		table.insert(tk, NumberSequenceKeypoint.new(a, 0))
+		table.insert(tk, NumberSequenceKeypoint.new(b, 0))
+		table.insert(tk, NumberSequenceKeypoint.new(b + eps, 1))
+		if colors then
+			local c = colors[i]
+			table.insert(ck, ColorSequenceKeypoint.new(a, c))
+			table.insert(ck, ColorSequenceKeypoint.new(b, c))
+		end
+	end
+	table.insert(tk, NumberSequenceKeypoint.new(1, 1))
+	local g = Instance.new("UIGradient")
+	g.Transparency = NumberSequence.new(tk)
+	if colors and #ck > 0 then
+		table.insert(ck, 1, ColorSequenceKeypoint.new(0, ck[1].Value))
+		table.insert(ck, ColorSequenceKeypoint.new(1, ck[#ck].Value))
+		g.Color = ColorSequence.new(ck)
+		f.BackgroundColor3 = Color3.new(1, 1, 1)
+	end
+	g.Parent = f
+end
+
+export type UpperOpts = {
+	x0: number, -- façade extent in builder metres
+	x1: number,
+	firstFloor: number, -- 1 = the floor above the ground floor
+	floors: number,
+	z: number, -- the wall's street face
+	cageChance: number,
+	balconyChance: number,
+	acChance: number,
+	litChance: number,
+}
+
+-- Windows and the bits hung on a façade, floors firstFloor..floors-1. `wall` is the part whose Back
+-- face is the street face (it must span x0..x1 and y wy0..wy1).
+local function upperFloors(b: Build.Builder, wall: BasePart, wy0: number, wy1: number, o: UpperOpts, rng: Random)
+	local cv: Canvas = { gui = faceGui(wall, 5, 360), x0 = o.x0, x1 = o.x1, y0 = wy0, y1 = wy1 }
+	local width = o.x1 - o.x0
+	local n = math.clamp(math.floor((width - 1) / 2.6), 1, 4)
+	local margin = 0.5
+	local slot = (width - 2 * margin) / n
+	local cageAll = rng:NextNumber() < o.cageChance -- many buildings caged every floor (鐵窗)
+	for f = o.firstFloor, o.floors - 1 do
+		local base = f * FLOOR
+		if base + 2.3 > wy1 then
+			break
+		end
+		-- floor line (slab edge)
+		rect(cv, Color3.new(0, 0, 0), o.x0, base - 0.02, o.x1, base + 0.16, 0.72)
+		-- the row of windows: one frame, per-window colours and gaps from a single gradient
+		local spans, cols = {}, {}
+		for i = 1, n do
+			local s = (margin + (i - 1) * slot + 0.25) / width
+			local e = (margin + i * slot - 0.25) / width
+			table.insert(spans, { s, e })
+			local lit = rng:NextNumber() < o.litChance
+			table.insert(cols, if lit then GLASS_LIT[rng:NextInteger(1, #GLASS_LIT)] else GLASS_DARK[rng:NextInteger(1, #GLASS_DARK)])
+		end
+		local gy0, gy1 = base + 0.75, base + 2.2
+		local row = rect(cv, Color3.new(1, 1, 1), o.x0, gy0, o.x1, gy1)
+		stripes(row, spans, cols)
+		-- aluminium frames: a mullion splitting each window into two sliding panes (the floors you see
+		-- up close only; higher up nobody can tell)
+		local mull = {}
+		for _, sp in spans do
+			local c = (sp[1] + sp[2]) / 2
+			table.insert(mull, { c - 0.006, c + 0.006 })
+		end
+		if f <= o.firstFloor + 1 then
+			stripes(rect(cv, Color3.fromRGB(92, 96, 100), o.x0, gy0, o.x1, gy1), mull)
+		end
+		local caged = cageAll and rng:NextNumber() < 0.85
+		if caged then
+			-- 鐵窗: a cage of bars over the whole row, plus a real box so it has depth
+			local bars = rect(cv, CAGE, o.x0 + 0.3, gy0 - 0.15, o.x1 - 0.3, gy1 + 0.15)
+			local bs = {}
+			for k = 1, 4 do
+				local c = (k - 0.5) / 4
+				table.insert(bs, { c - 0.004, c + 0.004 })
+			end
+			stripes(bars, bs)
+			if f == o.firstFloor then -- only the cage nearest the street gets real depth
+				b:box(0x3e4247, o.x0 + 0.3, gy0 - 0.2, o.z, o.x1 - 0.3, gy1 + 0.2, o.z + 0.45, { collide = false, transparency = 0.8, mat = "Metal", shadow = false })
+			end
+		elseif rng:NextNumber() < o.balconyChance then
+			b:box(0x8f8d88, o.x0 + 0.2, base - 0.05, o.z, o.x1 - 0.2, base + 0.1, o.z + 0.9, { collide = false, mat = "Concrete" })
+			b:box(0x54585e, o.x0 + 0.2, base + 0.1, o.z + 0.84, o.x1 - 0.2, base + 1.1, o.z + 0.9, { collide = false, transparency = 0.35, mat = "Metal", shadow = false })
+		end
+		-- window AC units hang under a window
+		if rng:NextNumber() < o.acChance then
+			local i = rng:NextInteger(1, n)
+			local cx = o.x0 + margin + (i - 0.5) * slot
+			b:box(0xdcdcd6, cx - 0.36, gy0 - 0.62, o.z, cx + 0.36, gy0 - 0.12, o.z + (if caged then 0.5 else 0.4), { collide = false, shadow = false })
+		end
+	end
+end
+
+-- Rooftop clutter: a water tank, sometimes a tin add-on (頂樓加蓋) with a blue or grey roof.
+local function rooftop(b: Build.Builder, x0: number, x1: number, D: number, h: number, rng: Random)
+	local w = x1 - x0
+	if rng:NextNumber() < 0.55 and w > 3 then
+		local tx = rng:NextNumber(x0 + 1, x1 - 1)
+		local col = if rng:NextNumber() < 0.5 then 0xd9d9d2 else 0x2f6aa3
+		b:cyl(col, 0.55, 1.3, tx, h + 1.0, -math.min(D * 0.4, 3), nil, { collide = false, mat = if col == 0xd9d9d2 then "Metal" else "SmoothPlastic" })
+	end
+	if rng:NextNumber() < 0.3 and w > 5 and D > 6 then
+		local sx0 = x0 + rng:NextNumber(0.3, w * 0.3)
+		local sx1 = math.min(x1 - 0.3, sx0 + w * 0.6)
+		local roof = ({ 0x3d78a8, 0x8a959c, 0x6f8f7a, 0xa8653d })[rng:NextInteger(1, 4)]
+		b:box(0xb8b4aa, sx0, h + 0.25, -D + 0.5, sx1, h + 2.4, -2.0, { collide = false, mat = "Metal" })
+		b:box(roof, sx0 - 0.15, h + 2.4, -D + 0.4, sx1 + 0.15, h + 2.6, -1.8, { collide = false, mat = "Metal" })
+	end
+end
+
+-- A lit shop sign: a board whose face is drawn by a SurfaceGui (glows evenly, never blows out).
+local SIGN_FONTS = { Enum.Font.GothamBlack, Enum.Font.SourceSansBold, Enum.Font.GothamBold }
+local function signBoard(b: Build.Builder, text: string, bg: number, fg: number, x0: number, y0: number, x1: number, y1: number, z: number, font: Enum.Font?, sub: string?): Part
+	local p = b:box(0x1b1d21, x0, y0, z, x1, y1, z + 0.18, { collide = false, shadow = false, name = "ShopSign" })
+	local gui = faceGui(p, 22, 420)
+	gui.Brightness = 1.15
+	local f = Instance.new("Frame")
+	f.Size = UDim2.fromScale(1, 1)
+	f.BackgroundColor3 = Build.hex(bg)
+	f.BorderSizePixel = 0
+	f.Parent = gui
+	local st = Instance.new("UIStroke")
+	st.Color = Build.hex(fg)
+	st.Transparency = 0.55
+	st.Thickness = 3
+	st.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+	st.Parent = f
+	local l = Instance.new("TextLabel")
+	l.BackgroundTransparency = 1
+	l.Size = UDim2.fromScale(0.9, if sub then 0.6 else 0.8)
+	l.Position = UDim2.fromScale(0.05, 0.1)
+	l.TextScaled = true
+	l.Font = font or Enum.Font.GothamBlack
+	l.TextColor3 = Build.hex(fg)
+	l.Text = text
+	l.Parent = f
+	if sub then
+		local s = l:Clone()
+		s.Font = Enum.Font.GothamMedium
+		s.Text = sub
+		s.Size = UDim2.fromScale(0.8, 0.2)
+		s.Position = UDim2.fromScale(0.1, 0.72)
+		s.Parent = f
+	end
+	return p
+end
+
+-- Vertical blade sign sticking out from the façade at x, from y0 up L metres: text on both faces.
+local function bladeSign(b: Build.Builder, text: string, bg: number, fg: number, x: number, y0: number, L: number, z: number)
+	-- a dark board reads as a black slab from down the street: swap it for its (light) text colour
+	local bgc = Build.hex(bg)
+	if 0.3 * bgc.R + 0.59 * bgc.G + 0.11 * bgc.B < 0.3 then
+		bg, fg = fg, bg
+	end
+	local p = b:box(0x1b1d21, x - 0.07, y0, z, x + 0.07, y0 + L, z + 0.85, { collide = false, shadow = false, name = "BladeSign" })
+	local chars = {}
+	for _, cp in utf8.codes(text) do
+		table.insert(chars, utf8.char(cp))
+	end
+	for _, face in { Enum.NormalId.Left, Enum.NormalId.Right } do
+		local gui = faceGui(p, 22, 420, face)
+		gui.Brightness = 1.15
+		local f = Instance.new("Frame")
+		f.Size = UDim2.fromScale(1, 1)
+		f.BackgroundColor3 = Build.hex(bg)
+		f.BorderSizePixel = 0
+		f.Parent = gui
+		local st = Instance.new("UIStroke")
+		st.Color = Build.hex(fg)
+		st.Thickness = 3
+		st.Transparency = 0.4
+		st.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+		st.Parent = f
+		local l = Instance.new("TextLabel")
+		l.BackgroundTransparency = 1
+		l.Size = UDim2.fromScale(0.8, 0.92)
+		l.Position = UDim2.fromScale(0.1, 0.04)
+		l.TextScaled = true
+		l.Font = Enum.Font.GothamBlack
+		l.TextColor3 = Build.hex(fg)
+		l.LineHeight = 0.95
+		l.Text = table.concat(chars, "\n")
+		l.Parent = f
+	end
+end
+
+-- Rolling shutter (鐵捲門): grey metal with horizontal ribs drawn on it.
+local function shutter(b: Build.Builder, rng: Random, x0: number, y0: number, x1: number, y1: number, z: number)
+	local col = ({ 0x9aa0a5, 0x8c9399, 0xa9aaa4, 0x7d8a92 })[rng:NextInteger(1, 4)]
+	local p = b:box(col, x0, y0, z, x1, y1, z + 0.06, { mat = "Metal" })
+	local cv: Canvas = { gui = faceGui(p, 6, 160), x0 = x0, x1 = x1, y0 = y0, y1 = y1 }
+	cv.gui.LightInfluence = 1
+	local ribs = rect(cv, Color3.fromRGB(40, 44, 48), x0, y0, x1, y1, 0)
+	local g = Instance.new("UIGradient")
+	g.Rotation = 90
+	local tk = { NumberSequenceKeypoint.new(0, 1) }
+	for k = 1, 9 do
+		local c = k / 10
+		table.insert(tk, NumberSequenceKeypoint.new(c - 0.008, 1))
+		table.insert(tk, NumberSequenceKeypoint.new(c, 0.55))
+	end
+	table.insert(tk, NumberSequenceKeypoint.new(1, 1))
+	g.Transparency = NumberSequence.new(tk)
+	g.Parent = ribs
+	return p
+end
+
+local function plant(b: Build.Builder, x: number, z: number, rng: Random, base: number?)
+	local y = base or 0
+	local pot = ({ 0x8a4b32, 0x5b6a74, 0xd8d2c4, 0x3c4a3a })[rng:NextInteger(1, 4)]
+	b:cyl(pot, 0.22, 0.42, x, 0.21 + y, z, nil, { collide = false })
+	local leaf = ({ 0x3d6b3a, 0x4f7f3a, 0x2e5a34 })[rng:NextInteger(1, 3)]
+	b:ball(leaf, 0.36 + rng:NextNumber() * 0.2, x, 0.7 + y, z, { collide = false, mat = "Grass" })
+end
+
+local function nonColliding(m: Instance)
+	for _, d in m:GetDescendants() do
+		if d:IsA("BasePart") then
+			d.CanCollide = false
+			d.CanQuery = false
+		end
+	end
+end
+
+local function pick<T>(list: { T }, rng: Random): T
+	return list[rng:NextInteger(1, #list)]
+end
+
+-- Wall finish for a walk-up: tiles (most), painted plaster or bare concrete.
+local function wallFinish(rng: Random): (number, string)
+	local r = rng:NextNumber()
+	if r < 0.55 then
+		return pick(TILE_WALLS, rng), "CeramicTiles"
+	elseif r < 0.85 then
+		return pick(PLASTER_WALLS, rng), "Plaster"
+	end
+	return pick(WALLS, rng), "Concrete"
+end
+
 local function filler(e: any, side: string, ta: number, tb: number, rng: Random, ent: any)
 	local width = tb - ta
-	local floors = rng:NextInteger(3, 6)
+	local main = ent.kind == "road" or ent.kind == "street"
+	local floors = if main then rng:NextInteger(4, 7) elseif ent.kind == "lane" then rng:NextInteger(3, 5) else rng:NextInteger(3, 4)
 	local D = fitDepth(e, side, ta, tb, rng:NextNumber(10, 14))
 	if D <= 0 then
 		return
@@ -524,78 +861,113 @@ local function filler(e: any, side: string, ta: number, tb: number, rng: Random,
 	local frame, px, py = frameAt(e, side, tm)
 	local b = Build.new(DETACHED, frame, "Building")
 	b.model.ModelStreamingMode = Enum.ModelStreamingMode.Atomic
-	local h = floors * 3.1 + 0.6
-	local tiled = rng:NextNumber() < 0.45
-	local wall = if tiled then TILE_WALLS[rng:NextInteger(1, #TILE_WALLS)] else WALLS[rng:NextInteger(1, #WALLS)]
-	b:box(wall, -width / 2, 0, -D, width / 2, h, 0, { mat = if tiled then "Slate" else "Concrete" })
-	b:box(0x2c2e33, -width / 2, h, -D, width / 2, h + 0.25, 0.05)
-	-- ground floor: a lit shop on main streets (rarely in lanes), otherwise a rolled shutter or a door
-	local main = ent.kind == "road" or ent.kind == "street"
+	local h = floors * FLOOR + 0.6
+	local wall, mat = wallFinish(rng)
+	local x0, x1 = -width / 2, width / 2
 	local narrow = width < 6
-	local shopChance = if main then 0.5 elseif ent.kind == "lane" then 0.12 else 0
-	if not narrow and rng:NextNumber() < shopChance then
-		local s = GENERIC_SIGNS[rng:NextInteger(1, #GENERIC_SIGNS)]
-		b:box(0x8c7c5c, -width / 2 + 0.4, 0.05, 0.01, width / 2 - 0.4, 2.7, 0.02, { glow = true, collide = false })
-		b:box(s[2], -width / 2 + 0.2, 2.9, 0, width / 2 - 0.2, 3.7, 0.25, { glow = main })
-		b:sign(s[1], math.min(width - 0.8, 6), 0.7, 0, 3.3, 0.27, { lit = true, fg = if s[2] == 0xd8c8a0 then 0x3a2a1a else 0xffffff })
-		b:light(0xffe2b0, 7, 0.8, 0, 2.2, 1.2)
+	-- 騎樓: on main streets the ground floor is set back behind columns (a covered walkway)
+	local arcade = main and not narrow and D > 7 and rng:NextNumber() < 0.75
+	local gz = if arcade then -2.6 else 0 -- the ground-floor front
+	local body
+	if arcade then
+		body = b:box(wall, x0, 3.4, -D, x1, h, 0, { mat = mat })
+		b:box(wall, x0, 0, -D, x1, 3.4, gz, { mat = mat })
+		local colW = 0.55
+		b:box(wall, x0, 0, gz, x0 + colW, 3.4, 0, { mat = mat })
+		b:box(wall, x1 - colW, 0, gz, x1, 3.4, 0, { mat = mat })
+		if width > 11 then
+			b:box(wall, -colW / 2, 0, -0.6, colW / 2, 3.4, 0, { mat = mat })
+		end
+		b:box(0xb9b3a8, x0 + colW, 0, gz, x1 - colW, CURB, 0, { mat = "CeramicTiles" }) -- arcade floor
+		b:box(0xeef4ff, -0.6, 3.3, -1.3, 0.6, 3.36, -1.2, { glow = true, collide = false }) -- fluorescent tube
 	else
-		b:box(0x8d9196, -width / 2 + 0.3, 0, 0.01, math.max(-width / 2 + 0.6, width / 2 - 1.6), 2.7, 0.06, { mat = "Metal" })
+		body = b:box(wall, x0, 0, -D, x1, h, 0, { mat = mat })
+	end
+	b:box(0x6d6a64, x0, h, -D, x1, h + 0.35, 0.08, { mat = "Concrete" }) -- parapet
+	-- ground floor: a lit shop (main streets, some lanes), otherwise a shutter and a door
+	local shopChance = if main then 0.55 elseif ent.kind == "lane" then 0.14 else 0
+	local sx0, sx1 = x0 + (if arcade then 0.6 else 0.3), x1 - (if arcade then 0.6 else 0.3)
+	if not narrow and rng:NextNumber() < shopChance then
+		local s = pick(GENERIC_SIGNS, rng)
+		-- lit interior: Neon brightens a colour a lot, so darken it first
+		b:box(Build.hex(s[3] or 0x8c7c5c):Lerp(Color3.new(0, 0, 0), 0.38), sx0, 0.05, gz + 0.01, sx1, 2.7, gz + 0.02, { glow = true, collide = false })
+		b:box(0x2a2c30, sx0, 2.7, gz + 0.01, sx1, 2.85, gz + 0.05) -- shopfront head
+
+		if arcade then
+			signBoard(b, s[1], s[2], s[4] or 0xffffff, x0 + 0.6, 2.6, x1 - 0.6, 3.38, -0.2, pick(SIGN_FONTS, rng))
+		else
+			signBoard(b, s[1], s[2], s[4] or 0xffffff, x0 + 0.15, 2.85, x1 - 0.15, 3.75, 0, pick(SIGN_FONTS, rng))
+		end
+		b:light(0xffe2b0, 7, 0.8, 0, 2.2, gz + 1.2)
+		if not arcade and not main then
+			-- a striped awning over the door in a lane (high, so the bike passes under)
+			b:boxC(s[2], width - 0.6, 0.06, 1.0, 0, 2.7, 0.5, math.rad(18), 0, 0, { collide = false, mat = "Fabric" })
+		end
+	else
+		shutter(b, rng, sx0, 0, math.max(sx0 + 0.5, sx1 - 1.4), 2.6, gz)
 		if width >= 3 then
-			b:box(0x5a3a2a, width / 2 - 1.4, 0, 0.01, width / 2 - 0.3, 2.3, 0.06, { mat = "Wood" })
+			b:box(({ 0x5a3a2a, 0x7b2620, 0x3c4a5a, 0x6a6e70 })[rng:NextInteger(1, 4)], sx1 - 1.2, 0, gz, sx1 - 0.1, 2.3, gz + 0.06, { mat = "Metal" })
 		end
 	end
-	-- lanes and alleys: a wall lamp over some doors, scooters parked against the wall
+	-- lanes and alleys: wall lamp, potted plants, scooters, overhead wires
 	if not main then
 		if rng:NextNumber() < 0.45 then
-			b:box(0xfff1c8, width / 2 - 1.0, 2.6, 0.0, width / 2 - 0.7, 2.75, 0.2, { glow = true, collide = false })
-			b:light(0xffd9a0, 8, 1.0, width / 2 - 0.85, 2.5, 0.5)
+			b:box(0xfff1c8, sx1 - 0.85, 2.55, 0.0, sx1 - 0.45, 2.7, 0.2, { glow = true, collide = false })
+			b:light(0xffd9a0, 8, 1.0, sx1 - 0.65, 2.45, 0.5)
+		end
+		if rng:NextNumber() < 0.35 then
+			for k = 1, rng:NextInteger(1, 3) do
+				local x = x0 + 0.5 + (k - 1) * 0.6
+				if x < x1 - 1.5 then
+					plant(b, x, 0.35, rng)
+				end
+			end
 		end
 		if ent.kind == "lane" and rng:NextNumber() < 0.1 then
-			local sc = Props.scooter(b, rng:NextNumber(-width / 2 + 1, width / 2 - 1), 0.45, 0, SCOOTER_COLORS[rng:NextInteger(1, #SCOOTER_COLORS)])
-			for _, d in sc.model:GetDescendants() do
-				if d:IsA("BasePart") then
-					d.CanCollide = false
-					d.CanQuery = false
-				end
-			end
+			local sc = Props.scooter(b, rng:NextNumber(x0 + 1, x1 - 1), 0.45, 0, pick(SCOOTER_COLORS, rng))
+			nonColliding(sc.model)
 		end
-	elseif rng:NextNumber() < 0.07 then
+		if rng:NextNumber() < 0.4 then
+			-- cables slung across the lane
+			local span = 2 * CityMap.halfCorridor(ent.kind) + 0.4
+			local wy = rng:NextNumber(5.6, 7.2)
+			local cx = rng:NextNumber(x0, x1)
+			b:box(0x141414, cx - 0.02, wy, 0, cx + 0.02, wy + 0.04, span, { collide = false, shadow = false })
+		end
+	elseif not arcade and rng:NextNumber() < 0.07 then
 		for k = 0, rng:NextInteger(1, 2) do
-			local sx = -width / 2 + 1 + k * 0.85
-			if sx < width / 2 - 0.5 then
-				local sc = Props.scooter(b, sx, 1.1, math.pi / 2, SCOOTER_COLORS[rng:NextInteger(1, #SCOOTER_COLORS)])
-				for _, d in sc.model:GetDescendants() do
-					if d:IsA("BasePart") then
-						d.CanCollide = false
-						d.CanQuery = false
-					end
-				end
+			local sx = x0 + 1 + k * 0.85
+			if sx < x1 - 0.5 then
+				local sc = Props.scooter(b, sx, 1.1, math.pi / 2, pick(SCOOTER_COLORS, rng))
+				nonColliding(sc.model)
 			end
 		end
 	end
-	-- upper floors: a window band per floor, iron window cages (鐵窗) on some, the odd AC unit
-	for f = 1, floors - 1 do
-		local y = f * 3.1 + 0.8
-		local lit = rng:NextNumber() < 0.3
-		b:box(if lit then 0xd8b47c else 0x1d2430, -width / 2 + 0.6, y, 0.01, width / 2 - 0.6, y + 1.3, 0.03, { glow = lit, collide = false, transparency = if lit then 0.3 else 0 })
-		if rng:NextNumber() < 0.35 then
-			b:box(0x5d6166, -width / 2 + 0.5, y - 0.1, 0.02, width / 2 - 0.5, y + 1.45, 0.45, { collide = false, transparency = 0.55, mat = "Metal" })
-		end
-		if rng:NextNumber() < 0.3 then
-			local ax = rng:NextNumber(-width / 2 + 1, width / 2 - 1)
-			b:box(0xe6e6e2, ax - 0.4, y - 0.55, 0.01, ax + 0.4, y - 0.05, 0.35, { collide = false })
-		end
-	end
-	-- vertical sign on some street-facing buildings
-	if main and not narrow and rng:NextNumber() < 0.25 then
-		local s = GENERIC_SIGNS[rng:NextInteger(1, #GENERIC_SIGNS)]
-		local vx = width / 2 - 0.6
-		b:box(s[2], vx - 0.35, 4.2, 0.2, vx + 0.35, math.min(h - 0.5, 9.5), 0.9, { glow = true, collide = false })
+	-- upper floors
+	upperFloors(b, body, if arcade then 3.4 else 0, h, {
+		x0 = x0,
+		x1 = x1,
+		firstFloor = 1,
+		floors = floors,
+		z = 0,
+		cageChance = if main then 0.45 else 0.65,
+		balconyChance = 0.3,
+		acChance = 0.45,
+		litChance = 0.38,
+	}, rng)
+	rooftop(b, x0, x1, D, h, rng)
+	-- vertical blade signs on main streets
+	if main and not narrow and rng:NextNumber() < 0.35 then
+		local s = pick(GENERIC_SIGNS, rng)
+		bladeSign(b, s[1], s[2], s[4] or 0xffffff, x1 - 0.6, 4.3, math.min(h - 5, 1.0 + utf8.len(s[1]) :: number * 1.05), 0)
 	end
 	-- house-number plate, so every building can be read, not only the ones with orders
 	local dEnt = e.d0 + tm
-	housePlate(b, CityMap.entLabel(ent.id), houseNo(dEnt, side), -width / 2 + 0.5, 2.2)
+	if arcade then
+		housePlate(b, CityMap.entLabel(ent.id), houseNo(dEnt, side), x0 + 1.1, 2.2, gz)
+	else
+		housePlate(b, CityMap.entLabel(ent.id), houseNo(dEnt, side), x0 + 0.5, 2.2)
+	end
 	place(b, px, py)
 	counts.buildings += 1
 end
@@ -625,21 +997,27 @@ local function addressBuilding(site: Site, rng: Random, isHome: boolean): (CFram
 	local b = Build.new(DETACHED, frame, if isHome then "Home" else "Address_" .. rec.id)
 	b.model.ModelStreamingMode = Enum.ModelStreamingMode.Atomic
 	local floors = math.max((rec.floor or 4) + rng:NextInteger(0, 2), 4)
-	local h = floors * 3.1 + 0.6
-	local wall = if isHome then 0x9a9486 else TILE_WALLS[rng:NextInteger(1, #TILE_WALLS)]
+	local h = floors * FLOOR + 0.6
+	local wall, mat = 0xc9b8a0, "CeramicTiles"
+	if not isHome then
+		wall, mat = wallFinish(rng)
+	end
 	local w = site.w
 	-- body with a recessed entrance (door at x 0.4..1.6)
-	b:box(wall, -w / 2, 0, -D, w / 2, h, -1.0, { mat = "Slate" })
-	b:box(wall, -w / 2, 0, -1.0, 0.2, 3.0, 0, { mat = "Slate" })
-	b:box(wall, 1.8, 0, -1.0, w / 2, 3.0, 0, { mat = "Slate" })
-	b:box(wall, -w / 2, 3.0, -1.0, w / 2, h, 0, { mat = "Slate" })
-	b:box(0x2c2e33, -w / 2, h, -D, w / 2, h + 0.3, 0.05)
-	-- entrance: step, metal door, light, letterboxes
-	b:box(0x8a8f94, 0.2, 0, -1.0, 1.8, 0.12, 0.2, { mat = "Concrete" })
-	b:box(0x7b2620, 0.4, 0.12, -1.0, 1.6, 2.4, -0.9, { mat = "Metal", name = "Door" })
+	b:box(wall, -w / 2, 0, -D, w / 2, h, -1.0, { mat = mat })
+	b:box(wall, -w / 2, 0, -1.0, 0.2, 3.0, 0, { mat = mat })
+	b:box(wall, 1.8, 0, -1.0, w / 2, 3.0, 0, { mat = mat })
+	local upper = b:box(wall, -w / 2, 3.0, -1.0, w / 2, h, 0, { mat = mat })
+	b:box(0x6d6a64, -w / 2, h, -D, w / 2, h + 0.35, 0.08, { mat = "Concrete" })
+	-- entrance: tiled step, metal door with a small window, light, letterboxes
+	b:box(0x9a9690, 0.2, 0, -1.0, 1.8, 0.14, 0.2, { mat = "CeramicTiles" })
+	b:box(0x2a2c30, 0.3, 0.12, -1.02, 1.7, 2.5, -0.98) -- door frame
+	b:box(if isHome then 0x2f5d7a else ({ 0x7b2620, 0x5a3a2a, 0x3c4a5a, 0x6a6e70 })[rng:NextInteger(1, 4)], 0.4, 0.12, -1.0, 1.6, 2.4, -0.9, { mat = "Metal", name = "Door" })
+	b:box(0x1d2430, 0.75, 1.6, -0.9, 1.25, 2.1, -0.88, { collide = false }) -- door window
 	b:box(0xd9d9d9, 1.35, 1.1, -0.92, 1.45, 1.3, -0.86, { collide = false }) -- handle
 	b:box(0xfff1c8, 0.7, 2.6, -0.98, 1.3, 2.7, -0.9, { glow = true, collide = false })
 	b:light(0xffd9a0, 6, 1.2, 1.0, 2.5, -0.6)
+	b:box(0xb8b2a6, -w / 2 + 0.4, 1.0, -0.02, -w / 2 + 1.3, 1.6, 0.18, { collide = false, mat = "Metal" }) -- letterboxes
 	-- intercom panel (floor buttons) beside the door
 	b:box(0x30343a, 1.85, 1.0, 0.0, 2.25, 1.7, 0.06, { collide = false, name = "Intercom" })
 	for f = 1, math.min(floors, 6) do
@@ -647,21 +1025,28 @@ local function addressBuilding(site: Site, rng: Random, isHome: boolean): (CFram
 	end
 	-- house plate and the full lane/alley line above the door
 	housePlate(b, CityMap.entLabel(rec.ent), rec.no, -0.4, 2.2)
-	-- upper floors: balconies with railings, windows
-	for f = 1, floors - 1 do
-		local y = f * 3.1 + 0.8
-		b:box(0x1d2430, -w / 2 + 0.5, y, -0.98, w / 2 - 0.5, y + 1.4, -0.96, { collide = false })
-		if rng:NextNumber() < 0.6 then
-			b:box(0xd8b47c, -w / 2 + 0.7, y + 0.1, -0.95, -0.2, y + 1.2, -0.94, { glow = true, collide = false, transparency = 0.3 })
-		end
-		b:box(0x6b7077, -w / 2 + 0.2, y - 0.85, -0.98, w / 2 - 0.2, y - 0.75, 0.6, { mat = "Concrete" }) -- balcony slab
-		b:box(0x4a4f55, -w / 2 + 0.2, y - 0.75, 0.55, w / 2 - 0.2, y + 0.2, 0.6, { collide = false, transparency = 0.3, mat = "Metal" })
-		if rng:NextNumber() < 0.5 then
-			b:box(0xe6e6e2, w / 2 - 1.3, y - 0.7, 0.0, w / 2 - 0.5, y - 0.2, 0.45, { collide = false })
-		end
+	-- upper floors: windows (GUI), balconies most floors, the odd cage and AC
+	upperFloors(b, upper, 3.0, h, {
+		x0 = -w / 2,
+		x1 = w / 2,
+		firstFloor = 1,
+		floors = floors,
+		z = 0,
+		cageChance = 0.4,
+		balconyChance = 0.75,
+		acChance = 0.5,
+		litChance = if isHome then 0.6 else 0.45,
+	}, rng)
+	rooftop(b, -w / 2, w / 2, D, h, rng)
+	local kind = CityMap.kindOf(e)
+	local base = if kind == "road" or kind == "street" then CURB else 0
+	if rng:NextNumber() < 0.5 then
+		plant(b, -w / 2 + 0.5, 0.35, rng, base)
 	end
 	if isHome then
-		b:sign("家", 0.6, 0.6, -0.4, 2.9, 0.06, { bg = 0xc23b2a, lit = true })
+		signBoard(b, "家", 0xc23b2a, 0xffffff, -0.75, 2.6, -0.05, 3.25, 0, Enum.Font.GothamBlack)
+		plant(b, 2.6, 0.35, rng, base)
+		plant(b, 3.2, 0.35, rng, base)
 	end
 	local id = if isHome then "home" else "door:" .. rec.id
 	local label = if isHome then "回家 Home" else "按門鈴 Ring"
@@ -674,7 +1059,21 @@ local function addressBuilding(site: Site, rng: Random, isHome: boolean): (CFram
 	return door, front
 end
 
--- Restaurant branch: open shopfront, lit sign with the branch name, counter, order kiosk.
+local function itemNames(brandId: string, n: number): { string }
+	local out = {}
+	local brand = CityMap.brands[brandId]
+	for _, it in (brand and brand.items) or {} do
+		local nm = it.name
+		local s = if typeof(nm) == "string" then nm elseif typeof(nm) == "table" then CityMap.segsText(nm) else nil
+		if s and #out < n then
+			table.insert(out, s)
+		end
+	end
+	return out
+end
+
+-- Restaurant branch: open shopfront under a big lit sign, awning, warm interior, counter, menu board,
+-- order kiosk.
 local function restaurantBuilding(site: Site, rng: Random): (CFrame, CFrame)
 	local e, side, rec = site.edge, site.side, site.rec
 	local hw = site.w / 2
@@ -684,34 +1083,79 @@ local function restaurantBuilding(site: Site, rng: Random): (CFrame, CFrame)
 	b.model.ModelStreamingMode = Enum.ModelStreamingMode.Atomic
 	local color = BRAND_COLOR[rec.brand] or 0x8a5a3a
 	local w = site.w
-	local floors = rng:NextInteger(3, 5)
-	local h = floors * 3.1 + 0.6
-	local wall = TILE_WALLS[rng:NextInteger(1, #TILE_WALLS)]
+	local floors = rng:NextInteger(4, 6)
+	local h = floors * FLOOR + 0.6
+	local wall, mat = wallFinish(rng)
 	local inner = math.min(D, 8)
 	-- shop room (ground floor): side walls, back wall, ceiling; open front
-	b:box(0xd8d2c4, -w / 2, -0.02, -inner, w / 2, 0.05, 0, { mat = "Slate" }) -- floor
-	b:box(wall, -w / 2, 0, -inner, -w / 2 + 0.25, 3.2, 0, { mat = "Concrete" })
-	b:box(wall, w / 2 - 0.25, 0, -inner, w / 2, 3.2, 0, { mat = "Concrete" })
-	b:box(0xf2eee4, -w / 2, 0, -inner - 0.25, w / 2, 3.2, -inner, { mat = "Concrete" })
-	b:box(0xf7f3ea, -w / 2, 3.2, -inner, w / 2, 3.45, 0, { mat = "Concrete" })
+	b:box(0xe4ddd0, -w / 2, -0.02, -inner, w / 2, 0.05, 0, { mat = "CeramicTiles" }) -- floor
+	b:box(0xf0e6d4, -w / 2, 0, -inner, -w / 2 + 0.25, 3.2, 0, { mat = "Plaster" })
+	b:box(0xf0e6d4, w / 2 - 0.25, 0, -inner, w / 2, 3.2, 0, { mat = "Plaster" })
+	b:box(0xf6efe2, -w / 2, 0, -inner - 0.25, w / 2, 3.2, -inner, { mat = "Plaster" })
+	b:box(0xf7f3ea, -w / 2, 3.2, -inner, w / 2, 3.45, 0, { mat = "Plaster" })
+	-- brand-coloured wainscot along the side walls
+	b:box(color, -w / 2 + 0.25, 0, -inner, -w / 2 + 0.27, 1.0, 0, { collide = false })
+	b:box(color, w / 2 - 0.27, 0, -inner, w / 2 - 0.25, 1.0, 0, { collide = false })
 	if D > inner + 0.5 then
-		b:box(wall, -w / 2, 0, -D, w / 2, 3.45, -inner - 0.25, { mat = "Concrete" })
+		b:box(wall, -w / 2, 0, -D, w / 2, 3.45, -inner - 0.25, { mat = mat })
 	end
-	b:box(wall, -w / 2, 3.45, -D, w / 2, h, 0, { mat = "Concrete" })
-	b:box(0x2c2e33, -w / 2, h, -D, w / 2, h + 0.3, 0.05)
-	for f = 1, floors - 1 do
-		local y = f * 3.1 + 1.0
-		b:box(0x1d2430, -w / 2 + 0.6, y, 0.01, w / 2 - 0.6, y + 1.3, 0.03, { collide = false })
+	local upper = b:box(wall, -w / 2, 3.45, -D, w / 2, h, 0, { mat = mat })
+	b:box(0x6d6a64, -w / 2, h, -D, w / 2, h + 0.35, 0.08, { mat = "Concrete" })
+	upperFloors(b, upper, 3.45, h, {
+		x0 = -w / 2,
+		x1 = w / 2,
+		firstFloor = 2,
+		floors = floors,
+		z = 0,
+		cageChance = 0.4,
+		balconyChance = 0.3,
+		acChance = 0.5,
+		litChance = 0.5,
+	}, rng)
+	rooftop(b, -w / 2, w / 2, D, h, rng)
+	-- warm ceiling lights
+	for _, cx in { -w / 4, w / 4 } do
+		b:box(0xfff2d6, cx - 0.6, 3.15, -inner / 2 - 0.1, cx + 0.6, 3.2, -inner / 2 + 0.1, { glow = true, collide = false })
 	end
-	-- ceiling lights
-	b:box(0xffffff, -w / 4 - 0.6, 3.15, -inner / 2 - 0.1, -w / 4 + 0.6, 3.2, -inner / 2 + 0.1, { glow = true, collide = false })
-	b:box(0xffffff, w / 4 - 0.6, 3.15, -inner / 2 - 0.1, w / 4 + 0.6, 3.2, -inner / 2 + 0.1, { glow = true, collide = false })
-	b:light(0xfff4e0, 10, 1.4, 0, 2.9, -inner / 2)
+	b:light(0xffe6c0, 11, 1.5, 0, 2.9, -inner / 2)
+	b:light(0xffd8a0, 8, 0.9, 0, 2.6, 0.8) -- spill onto the sidewalk
 	-- counter across the back, menu board above it
 	b:box(color, -w / 2 + 0.6, 0, -inner + 1.2, w / 2 - 2.6, 1.05, -inner + 1.9, { mat = "SmoothPlastic", name = "Counter" })
-	b:box(0xeeeeee, -w / 2 + 0.6, 1.05, -inner + 1.15, w / 2 - 2.6, 1.1, -inner + 1.95)
-	b:box(0x1d1d1d, -w / 2 + 0.8, 1.9, -inner + 0.02, w / 2 - 0.8, 2.9, -inner + 0.06, { collide = false, name = "MenuBoard" })
-	b:box(0xfff4dc, -w / 2 + 0.95, 2.0, -inner + 0.065, w / 2 - 0.95, 2.8, -inner + 0.07, { glow = true, collide = false, transparency = 0.6 })
+	b:box(0xeeeeee, -w / 2 + 0.6, 1.05, -inner + 1.15, w / 2 - 2.6, 1.1, -inner + 1.95, { mat = "Marble" })
+	local board = b:box(0x1d1d1d, -w / 2 + 0.8, 1.8, -inner + 0.02, w / 2 - 0.8, 3.0, -inner + 0.08, { collide = false, name = "MenuBoard" })
+	do
+		local gui = faceGui(board, 24, 200)
+		gui.Brightness = 1.1
+		local f = Instance.new("Frame")
+		f.Size = UDim2.fromScale(1, 1)
+		f.BackgroundColor3 = Color3.fromRGB(28, 26, 24)
+		f.BorderSizePixel = 0
+		f.Parent = gui
+		local head = Instance.new("TextLabel")
+		head.BackgroundColor3 = Build.hex(color)
+		head.BorderSizePixel = 0
+		head.Size = UDim2.fromScale(1, 0.22)
+		head.TextScaled = true
+		head.Font = Enum.Font.GothamBlack
+		head.TextColor3 = Color3.new(1, 1, 1)
+		head.Text = "菜單  MENU"
+		head.Parent = f
+		local names = itemNames(rec.brand, 8)
+		for i, nm in names do
+			local col = (i - 1) % 2
+			local r = (i - 1) // 2
+			local l = Instance.new("TextLabel")
+			l.BackgroundTransparency = 1
+			l.Position = UDim2.fromScale(0.04 + col * 0.5, 0.27 + r * 0.18)
+			l.Size = UDim2.fromScale(0.44, 0.15)
+			l.TextScaled = true
+			l.TextXAlignment = Enum.TextXAlignment.Left
+			l.Font = Enum.Font.GothamBold
+			l.TextColor3 = Color3.fromRGB(255, 240, 210)
+			l.Text = nm
+			l.Parent = f
+		end
+	end
 	-- order kiosk (the thing you use) near the front right
 	local kx, kz = w / 2 - 1.3, -1.6
 	b:box(0x2a2d33, kx - 0.3, 0, kz - 0.2, kx + 0.3, 1.2, kz + 0.2, { mat = "Metal" })
@@ -719,17 +1163,18 @@ local function restaurantBuilding(site: Site, rng: Random): (CFrame, CFrame)
 	screen.Name = "KioskScreen"
 	b:sign("點餐", 0.5, 0.2, kx, 1.98, kz + 0.14, { bg = color, lit = true })
 	b:prompt("kiosk:" .. rec.id, "點餐 Order", kx, 1.3, kz + 0.6, CityMap.segsText(CityMap.branchSegs(rec)), 8)
-	-- big sign with the branch name over the shopfront, and a side blade sign
+	-- big lit sign with the branch name, awning below it, blade sign with the brand
 	local name = CityMap.segsText(CityMap.branchSegs(rec))
-	b:box(color, -w / 2, 3.45, 0, w / 2, 4.6, 0.35, { glow = true, collide = false })
-	b:sign(name, w - 0.8, 0.95, 0, 4.03, 0.37, { lit = true, fg = 0xffffff })
-	local blade = b:box(color, w / 2 - 0.5, 4.8, 0.1, w / 2 - 0.4, 8.5, 1.3, { glow = true, collide = false })
-	surfaceText(blade, CityMap.segsText(CityMap.brands[rec.brand] and CityMap.brands[rec.brand].name or {}), Color3.new(1, 1, 1), true, 260)
-	-- blade sign text runs on the blade's side faces: rotate gui faces to Left/Right
-	for _, g in blade:GetChildren() do
-		if g:IsA("SurfaceGui") then
-			g.Face = if g.Face == Enum.NormalId.Front then Enum.NormalId.Left else Enum.NormalId.Right
-		end
+	local brand = CityMap.brands[rec.brand]
+	signBoard(b, name, color, 0xffffff, -w / 2 + 0.1, 3.5, w / 2 - 0.1, 4.75, 0.05, Enum.Font.GothamBlack, brand and brand.nameEn or nil)
+	b:boxC(color, w - 0.3, 0.06, 1.3, 0, 3.2, 0.6, math.rad(16), 0, 0, { collide = false, mat = "Fabric" })
+	b:box(0xffffff, -w / 2 + 0.15, 3.0, 1.15, w / 2 - 0.15, 3.08, 1.25, { collide = false, mat = "Fabric" }) -- awning hem
+	bladeSign(b, CityMap.segsText(brand and brand.name or {}), color, 0xffffff, w / 2 - 0.45, 5.0, 3.6, 0)
+	local rk = CityMap.kindOf(e)
+	local rbase = if rk == "road" or rk == "street" then CURB else 0
+	plant(b, -w / 2 + 0.5, 0.45, rng, rbase)
+	if w > 7 then
+		plant(b, w / 2 - 0.5, 0.45, rng, rbase)
 	end
 	housePlate(b, CityMap.entLabel(rec.ent), rec.no, -w / 2 + 0.6, 2.4)
 	local door = b:toWorld(0, 0, -1.0) * CFrame.Angles(0, math.pi, 0)
