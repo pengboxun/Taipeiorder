@@ -11,6 +11,15 @@ return {
 	DailyRent = 150,
 	DayStart = 17 * 60, -- 17:00, the dinner rush (minutes after midnight)
 	OrdersPerDay = 8,
+	BikeTopSpeed = 7, -- m/s (docs/DESIGN-CITY.md: ~20 studs/s at 2.8 studs/m; we build at 3.5)
+	VehicleSpeedScale = 0.6,
+	-- city orders (docs/DESIGN-CITY.md)
+	RestaurantMaxM = 900, -- offers prefer branches within this route distance of you
+	CustomerMinM = 400, -- customer leg, by route
+	CustomerMaxM = 1100,
+	VerdictPay = { none = 1.0, minor = 0.8, medium = 0.6, major = 0.4 }, -- pay multiplier by worst mistake
+	TipChance = 0.5, -- perfect orders: chance of a NT$10-30 customer tip
+	GameMinutesPerSecond = 0.25, -- the in-game clock runs while you play (4 real min = 1 game hour) -- shop.json speed mult m -> 1 + (m-1)*scale: scooters 11.2 / 13.3 m/s
 	Licenses = {
 		{ level = 0, zh = "新手", en = "Rookie", mult = 1.0, perk = "Milkshack + Popcorn Chicken orders" },
 		{ level = 1, zh = "銅牌", en = "Bronze", mult = 1.2, perk = "Unlocks A-Ma Braised Pork Rice orders (higher pay)" },

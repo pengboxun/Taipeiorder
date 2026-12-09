@@ -1,7 +1,7 @@
 --!strict
--- Full-screen moments of the game loop (ports of pickup.js, deliver.js, cutscene.js, test.js and the
--- main.js dialogs): pickup counter, intercom + handoff, payout, ride map, learning center + tests,
--- sleep confirm + day card, toasts and the HUD. The server decides every outcome; these only show it.
+-- Full-screen moments of the game loop: the order kiosk (cart), intercom + the customer's verdict,
+-- payout, learning center + tests, sleep confirm + day card, toasts and the HUD.
+-- The server decides every outcome; these only show it.
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -12,7 +12,6 @@ local Config = require(Shared.Config)
 local Seg = require(Shared.Seg)
 local ClientState = require(script.Parent.ClientState)
 local GlossText = require(script.Parent.GlossText)
-local MapView = require(script.Parent.MapView)
 local Ui = require(script.Parent.Ui)
 
 local S, P = Seg.S, Seg.P
@@ -186,13 +185,11 @@ end
 -- ---------- HUD ----------
 local OBJ: { [string]: string } = {
 	none = "Open your phone (P) and take an order",
-	accepted = "Phone → Go to ride to the restaurant",
-	toRestaurant = "Riding…",
-	atRestaurant = "Go to the counter and pick up your bag (E)",
-	pickedUp = "Deliver it — phone → Go",
-	toCustomer = "Riding…",
-	atAddress = "Read the address and find the right door (E)",
-	dayOver = "Day done — go home and sleep in your bed",
+	toRestaurant = "Ride to the restaurant — follow the map",
+	ordering = "Enter the order at the kiosk",
+	toCustomer = "Ride to the customer — find the door (E)",
+	atDoor = "Pick the floor",
+	dayOver = "Day done — ride home and sleep in your bed",
 }
 local function drawHud()
 	local prof = ClientState.profile
@@ -232,112 +229,232 @@ local function drawHud()
 	obj.LayoutOrder = 2
 end
 
--- ---------- pickup counter ----------
-local function slipCard(parent: Instance, slip: any, ctx: string): Frame
-	local card = Instance.new("Frame")
-	card.BackgroundColor3 = C.paper
-	card.AutomaticSize = Enum.AutomaticSize.Y
-	card.Size = UDim2.new(1, 0, 0, 0)
-	Ui.corner(card, 6)
-	Ui.pad(card, 10)
-	Ui.list(card, 4)
-	local head = Ui.row(card, 8)
-	g(head, slip.brand, ctx, { theme = "light", ruby = false, hanSize = 14, wrap = false, color = C.ink })
-	Ui.text(head, slip.number, 16, C.accent2, true, false)
-	local rule = Instance.new("Frame")
-	rule.Size = UDim2.new(1, 0, 0, 1)
-	rule.BackgroundColor3 = Color3.fromHex("#c9c2b0")
-	rule.BorderSizePixel = 0
-	rule.LayoutOrder = Ui.nextOrder()
-	rule.Parent = card
-	-- Printed slips have no readings and no tone colors (a receipt is black ink): you have to read them.
-	for _, l in slip.lines do
-		g(card, l, ctx, { theme = "light", ruby = false, hanSize = 17, color = C.ink })
+-- ---------- the order kiosk: build the cart yourself ----------
+-- No checking and no feedback here: the customer finds out at the door (server-side verdict).
+local function optButton(parent: Instance, segs: { any }, ctx: string, selected: boolean, onClick: () -> ()): TextButton
+	local b = Instance.new("TextButton")
+	b.Text = ""
+	b.AutoButtonColor = true
+	b.AutomaticSize = Enum.AutomaticSize.XY
+	b.Size = UDim2.fromOffset(0, 0)
+	b.BackgroundColor3 = if selected then C.accent else C.card2
+	b.LayoutOrder = Ui.nextOrder()
+	Ui.corner(b, 8)
+	Ui.pad(b, 6, 10)
+	if selected then
+		Ui.stroke(b, Color3.new(1, 1, 1), 2)
 	end
-	if slip.opts then
-		g(card, slip.opts, ctx, { theme = "light", ruby = false, hanSize = 16, color = C.ink })
-	end
-	if slip.customer then
-		g(card, slip.customer, ctx, { theme = "light", ruby = false, hanSize = 15, color = C.ink })
-	end
-	card.Parent = parent
-	return card
+	local f = GlossText.render(b, segs, { hanSize = 17, wrap = false, ctx = ctx, onWord = false, color = if selected then Color3.new(1, 1, 1) else C.text })
+	f.Active = false
+	b.Activated:Connect(onClick)
+	b.Parent = parent
+	return b
 end
 
-function Screens.pickup(data: any)
-	local ctx = GlossText.newView("pickup:" .. data.order.id)
-	local _panel, body, close = openModal("Pickup", 760)
-	kicker(body, { S("櫃台"), P(" · "), S("取餐") }, "Counter · pick up", ctx)
-	title(body, data.order.restaurant, nil, ctx)
-	local mine = Ui.box(body, C.card2, 12, 12)
-	Ui.list(mine, 6)
-	local mh = Ui.row(mine, 8)
-	g(mh, { S("你的訂單") }, ctx, { hanSize = 16, wrap = false })
-	Ui.text(mh, "Your order", 12, C.muted, false, false)
-	Ui.text(mh, data.order.number, 18, C.accent, true, false)
+local function flowRow(parent: Instance): Frame
+	local r = Instance.new("Frame")
+	r.BackgroundTransparency = 1
+	r.AutomaticSize = Enum.AutomaticSize.Y
+	r.Size = UDim2.new(1, 0, 0, 0)
+	r.LayoutOrder = Ui.nextOrder()
+	local l = Ui.list(r, 6, true)
+	l.Wraps = true
+	r.Parent = parent
+	return r
+end
+
+function Screens.kiosk(data: any)
+	local ctx = GlossText.newView("kiosk:" .. data.order.id)
+	local menu = data.menu
+	local _panel, body, close = openModal("Kiosk", 760)
+	local submitted = false
+	local function cancel()
+		if not submitted then
+			api.act("closeKiosk")
+		end
+		close()
+	end
+	kicker(body, { S("點餐") }, "Order kiosk — enter the customer's order", ctx)
+	title(body, data.branch, nil, ctx)
+
+	-- the customer's slip, for reference (same as on the phone)
+	local slipBox = Ui.box(body, C.paper, 6, 10)
+	Ui.list(slipBox, 4)
+	local sh = Ui.row(slipBox, 8)
+	g(sh, { S("訂單") }, ctx, { theme = "light", ruby = false, hanSize = 14, wrap = false, color = C.ink })
+	Ui.text(sh, data.order.number, 15, C.accent2, true, false)
 	for _, l in data.order.lines do
-		g(mine, l, ctx, { hanSize = 19 })
+		g(slipBox, l, ctx, { theme = "light", hanSize = 18, color = C.ink })
 	end
 	if data.order.opts then
-		g(mine, data.order.opts, ctx, { hanSize = 18 })
+		g(slipBox, data.order.opts, ctx, { theme = "light", hanSize = 17, color = C.ink })
 	end
-	g(mine, data.order.customer, ctx, { hanSize = 17 })
-	local hint = Ui.row(body, 6)
-	g(hint, { S("請選"), S("你的訂單") }, ctx, { hanSize = 15, wrap = false })
-	Ui.text(hint, "— read the slips. Only one bag is yours.", 13, C.muted, false, false)
-	local setStatus = status(body)
-	local grid = Ui.box(body)
-	local gl = Instance.new("UIGridLayout")
-	gl.CellSize = UDim2.new(0.5, -6, 0, 240)
-	gl.CellPadding = UDim2.fromOffset(10, 10)
-	gl.SortOrder = Enum.SortOrder.LayoutOrder
-	gl.Parent = grid
-	local done = false
-	for i, slip in data.slips do
-		local bag = Instance.new("Frame")
-		bag.Name = "Bag_" .. slip.id
-		bag.BackgroundColor3 = Color3.fromHex("#a77b4f")
-		bag.LayoutOrder = i
-		Ui.corner(bag, 10)
-		Ui.pad(bag, 8)
-		local inner = Ui.scroll(bag, 6)
-		inner.Size = UDim2.new(1, 0, 1, -46)
-		slipCard(inner, slip, ctx)
-		local take = Ui.button(bag, "拿這袋  Take", "primary", nil, 1)
-		take.Name = "Take"
-		take.AnchorPoint = Vector2.new(0, 1)
-		take.Position = UDim2.fromScale(0, 1)
-		take.Activated:Connect(function()
-			if done or not take.Active then
-				return
+
+	local cart: { lines: { any }, orderOpts: any } = { lines = {}, orderOpts = { addons = {} } }
+	local optLabel: { [string]: { [string]: any } } = {}
+	for kind, list in menu.options do
+		optLabel[kind] = {}
+		for _, o in list do
+			optLabel[kind][o.id] = o
+		end
+	end
+	local itemById: { [string]: any } = {}
+	for _, it in menu.items do
+		itemById[it.id] = it
+	end
+
+	-- editor for one line: item -> options -> quantity -> 加入
+	local editorTitle = Ui.row(body, 8)
+	g(editorTitle, { S("菜單") }, ctx, { hanSize = 18, wrap = false })
+	Ui.text(editorTitle, "Menu — pick an item", 13, C.muted, false, false)
+	local itemsRow = flowRow(body)
+	local editor = Ui.box(body, C.card, 12, 12)
+	Ui.list(editor, 8)
+	editor.Visible = false
+	local orderBox = Ui.box(body, C.card, 12, 12)
+	Ui.list(orderBox, 8)
+	local cartHead = Ui.row(body, 8)
+	g(cartHead, { S("購物車") }, ctx, { hanSize = 18, wrap = false })
+	Ui.text(cartHead, "Cart", 13, C.muted, false, false)
+	local cartBox = Ui.box(body, C.card2, 12, 12)
+	Ui.list(cartBox, 6)
+	local actions = Ui.row(body, 10)
+
+	local draft: any = nil
+	local drawEditor, drawCart, drawItems, drawOrderOpts
+
+	function drawItems()
+		Ui.clear(itemsRow)
+		local l = Ui.list(itemsRow, 6, true)
+		l.Wraps = true
+		for _, it in menu.items do
+			optButton(itemsRow, it.name, ctx, draft ~= nil and draft.itemId == it.id, function()
+				draft = { itemId = it.id, qty = 1, opts = {} }
+				drawItems()
+				drawEditor()
+			end)
+		end
+	end
+
+	function drawEditor()
+		Ui.clear(editor)
+		Ui.list(editor, 8)
+		if not draft then
+			editor.Visible = false
+			return
+		end
+		editor.Visible = true
+		local it = itemById[draft.itemId]
+		g(editor, it.name, ctx, { hanSize = 22 })
+		for _, kind in menu.perLine do
+			local list = menu.options[kind] or {}
+			local row = flowRow(editor)
+			for _, o in list do
+				local allowed = true
+				if kind == "size" and it.sizes then
+					allowed = table.find(it.sizes, o.id) ~= nil
+				elseif kind == "ice" and it.coldOnly and o.id == "hot" then
+					allowed = false
+				end
+				if allowed then
+					optButton(row, o.label, ctx, draft.opts[kind] == o.id, function()
+						draft.opts[kind] = o.id
+						drawEditor()
+					end)
+				end
 			end
-			take.Active = false
-			local r = api.act("pickBag", slip.id)
-			if not r or not r.ok then
-				take.Active = true
-				return
-			end
-			if r.correct then
-				done = true
-				bag.BackgroundColor3 = C.good
-				setStatus({ S("對了") }, "That's your order!", "ok")
-				task.delay(1, close)
-			else
-				bag.BackgroundColor3 = C.bad
-				take.Text = "不是這袋  Not this one"
-				take.BackgroundColor3 = C.card2
-				setStatus({ S("拿錯了") }, "Not yours — the clerk sighs. (+2 min, rating −0.1)", "bad")
-			end
+		end
+		local qrow = Ui.row(editor, 10)
+		g(qrow, { S("數量") }, ctx, { hanSize = 16, wrap = false })
+		Ui.button(qrow, "−", "plain", function()
+			draft.qty = math.max(1, draft.qty - 1)
+			drawEditor()
 		end)
-		bag.Parent = grid
+		Ui.text(qrow, tostring(draft.qty), 22, C.text, true, false)
+		Ui.button(qrow, "+", "plain", function()
+			draft.qty = math.min(9, draft.qty + 1)
+			drawEditor()
+		end)
+		Ui.button(editor, "加入  Add to cart", "primary", function()
+			table.insert(cart.lines, { itemId = draft.itemId, qty = draft.qty, opts = table.clone(draft.opts) })
+			draft = nil
+			drawItems()
+			drawEditor()
+			drawCart()
+		end, 1)
 	end
-	local function fitGrid()
-		local w = grid.AbsoluteSize.X
-		local cols = if w < 420 then 1 else 2
-		gl.CellSize = UDim2.new(1 / cols, if cols == 1 then 0 else -6, 0, 250)
+
+	function drawOrderOpts()
+		Ui.clear(orderBox)
+		Ui.list(orderBox, 8)
+		orderBox.Visible = #menu.perOrder > 0
+		for _, kind in menu.perOrder do
+			local row = flowRow(orderBox)
+			for _, o in menu.options[kind] or {} do
+				local on = if kind == "addons" then table.find(cart.orderOpts.addons, o.id) ~= nil else cart.orderOpts[kind] == o.id
+				optButton(row, o.label, ctx, on, function()
+					if kind == "addons" then
+						local i = table.find(cart.orderOpts.addons, o.id)
+						if i then
+							table.remove(cart.orderOpts.addons, i)
+						else
+							table.insert(cart.orderOpts.addons, o.id)
+						end
+					else
+						cart.orderOpts[kind] = o.id
+					end
+					drawOrderOpts()
+				end)
+			end
+		end
 	end
-	grid:GetPropertyChangedSignal("AbsoluteSize"):Connect(fitGrid)
-	task.defer(fitGrid)
+
+	function drawCart()
+		Ui.clear(cartBox)
+		Ui.list(cartBox, 6)
+		if #cart.lines == 0 then
+			Ui.text(cartBox, "Empty.", 13, C.muted)
+		end
+		for i, l in cart.lines do
+			local r = Ui.row(cartBox, 8)
+			local it = itemById[l.itemId]
+			local segs = table.clone(it.name)
+			for _, kind in menu.perLine do
+				local o = optLabel[kind] and optLabel[kind][l.opts[kind] or ""]
+				if o then
+					table.insert(segs, P(" "))
+					for _, s in o.label do
+						table.insert(segs, s)
+					end
+				end
+			end
+			table.insert(segs, P(" ×" .. l.qty))
+			local f = g(r, segs, ctx, { hanSize = 16 })
+			f.Size = UDim2.new(1, -70, 0, 0)
+			Ui.button(r, "刪除", "ghost", function()
+				table.remove(cart.lines, i)
+				drawCart()
+			end)
+		end
+	end
+
+	drawItems()
+	drawEditor()
+	drawOrderOpts()
+	drawCart()
+	Ui.button(actions, "取消  Cancel", "plain", cancel)
+	Ui.button(actions, "下單  Place order", "primary", function()
+		if submitted or #cart.lines == 0 then
+			return
+		end
+		submitted = true
+		local r = api.act("submitCart", cart)
+		if not r or not r.ok then
+			submitted = false
+			return
+		end
+		close()
+	end)
 end
 
 -- ---------- intercom + handoff + payout ----------
@@ -349,7 +466,7 @@ local function payout(p: any)
 	Ui.text(t, "Delivered", 18, C.muted, true, false)
 	local sub = Ui.row(body, 8)
 	g(sub, p.restaurant, ctx, { hanSize = 16, wrap = false })
-	Ui.text(sub, ("%s · %d min"):format(p.number, p.pay.took), 13, C.muted, false, false)
+	Ui.text(sub, ("%s · %d:%02d"):format(p.number, p.pay.took // 60, p.pay.took % 60), 13, C.muted, false, false)
 	Ui.text(body, string.rep("★", p.pay.stars) .. string.rep("☆", 5 - p.pay.stars), 32, C.gold, true)
 	local tbl = Ui.box(body, C.card, 12, 12)
 	Ui.list(tbl, 6)
@@ -365,11 +482,18 @@ local function payout(p: any)
 	end
 	local pay = p.pay
 	row({ S("基本") }, "Base pay", "NT$" .. pay.base)
-	row({ S(p.licZh), P(" ×"), P(tostring(pay.mult)) }, p.licEn .. " license", "NT$" .. pay.basePay)
+	row({ S(p.licZh), P(" ×"), P(tostring(pay.mult)) }, p.licEn .. " license", "NT$" .. math.round(pay.base * pay.mult))
+	if pay.verdictMult ~= 1 then
+		row({ S("錯誤") }, ("Wrong order ×%s"):format(tostring(pay.verdictMult)), "NT$" .. pay.basePay, C.bad)
+	end
 	row({ S("速度") }, "Speed tip", "+" .. pay.speedTip)
-	row({ S("備註") }, if p.noteOk then "Note followed" else "Note missed", "+" .. pay.noteTip, if p.noteOk then nil else C.bad)
+	if pay.custTip > 0 then
+		row({ S("小費") }, "Customer tip", "+" .. pay.custTip)
+	end
 	if p.errors > 0 then
-		row({ S("錯誤") }, ("%d mistake%s"):format(p.errors, if p.errors > 1 then "s" else ""), "−" .. pay.errPenalty, C.bad)
+		-- wrong doors and floors only cost tips (never base pay): show what they actually took
+		local lost = pay.speedTip + pay.custTip - pay.tip
+		row({ S("門"), P("/"), S("樓") }, ("%d wrong door/floor (costs tips)"):format(p.errors), if lost > 0 then "−" .. lost else "−0", C.bad)
 	end
 	if pay.night > 0 then
 		row({ S("夜間獎金") }, "Night bonus", "+" .. pay.night)
@@ -428,61 +552,41 @@ function Screens.intercom(data: any)
 	local buttons: { TextButton } = {}
 	local finished = false
 
-	local function showHandoff(res: any)
-		Ui.clear(unit)
-		unit:Destroy()
-		headZh:Destroy()
-		headEn.Text = ""
-		g(head, { S("送達"), P("！") }, ctx, { hanSize = 26, wrap = false })
-		Ui.text(head, "How do you hand it over?", 15, C.muted, true, false)
-		local nb = Ui.box(body, Color3.fromHex("#2b2618"), 12, 12)
-		Ui.list(nb, 4)
-		if res.note then
-			kicker(nb, { S("備註") }, "Customer note", ctx)
-			g(nb, res.note, ctx, { hanSize = 22 })
-		else
-			kicker(nb, { S("備註") }, "No note", ctx)
+	-- the customer opens the bag: their reaction (the verdict was decided on the server)
+	local function showVerdict(res: any)
+		close()
+		local vctx = GlossText.newView("verdict")
+		local _p2, vb, vclose = openModal("Verdict", 560)
+		local ok = res.verdict == "none"
+		kicker(vb, { S("客人") }, "The customer checks the bag", vctx)
+		local bubble = Ui.box(vb, if ok then Color3.fromHex("#1d4a33") else Color3.fromHex("#5a2124"), 14, 14)
+		Ui.list(bubble, 6)
+		g(bubble, res.say, vctx, { hanSize = 24 })
+		Ui.text(bubble, res.sayEn, 14, C.text)
+		if not ok then
+			Ui.text(vb, "Compare with the slip:", 13, C.muted)
+			local sb = Ui.box(vb, C.paper, 6, 10)
+			Ui.list(sb, 4)
+			for _, l in res.slip.lines do
+				g(sb, l, vctx, { theme = "light", hanSize = 17, color = C.ink })
+			end
+			if res.slip.opts then
+				g(sb, res.slip.opts, vctx, { theme = "light", hanSize = 16, color = C.ink })
+			end
 		end
-		local ch = Ui.box(body)
-		Ui.list(ch, 8)
-		local cbs: { [string]: TextButton } = {}
-		for _, c in res.choices do
-			local b = Instance.new("TextButton")
-			b.Name = "Choice_" .. c.id
-			b.Text = ""
-			b.AutoButtonColor = true
-			b.BackgroundColor3 = C.card2
-			b.AutomaticSize = Enum.AutomaticSize.Y
-			b.Size = UDim2.new(1, 0, 0, 0)
-			b.LayoutOrder = Ui.nextOrder()
-			Ui.corner(b, 10)
-			Ui.pad(b, 10, 12)
-			Ui.list(b, 2)
-			-- Chinese only, as on the web: matching the note to the action is the reading task
-			g(b, c.label, ctx, { hanSize = 20, onWord = false })
-			cbs[c.id] = b
-			b.Activated:Connect(function()
-				if finished then
-					return
-				end
-				finished = true
-				local r = api.act("handoff", c.id)
-				if not r or not r.ok then
-					finished = false
-					return
-				end
-				b.BackgroundColor3 = if r.correct then C.good else C.bad
-				if not r.correct and cbs[r.answer] then
-					cbs[r.answer].BackgroundColor3 = Color3.fromHex("#2c6b4d")
-				end
-				task.delay(if r.correct then 0.7 else 1.4, function()
-					close()
-					payout(r.payout)
-				end)
-			end)
-			b.Parent = ch
-		end
+		Ui.button(vb, "好  OK", "primary", function()
+			vclose()
+			payout(res.payout)
+		end, 1)
 	end
+
+	local function leave()
+		if not finished then
+			api.act("closeIntercom")
+		end
+		close()
+	end
+	Ui.button(body, "離開  Leave", "plain", leave)
 
 	for _, f in data.floors do
 		local b = Instance.new("TextButton")
@@ -510,8 +614,9 @@ function Screens.intercom(data: any)
 				for _, x in buttons do
 					x.Active = false
 				end
-				task.delay(0.7, function()
-					showHandoff(r)
+				finished = true
+				task.delay(0.9, function()
+					showVerdict(r.result)
 				end)
 			else
 				b.BackgroundColor3 = C.bad
@@ -521,117 +626,6 @@ function Screens.intercom(data: any)
 		b.LayoutOrder = #buttons + 1
 		table.insert(buttons, b)
 		b.Parent = grid
-	end
-end
-
--- ---------- ride (route-map cutscene) ----------
-local rideClose: (() -> ())? = nil
-function Screens.ride(data: any)
-	local ctx = GlossText.newView("cutscene")
-	local panel, body, close = openModal("Ride", 620)
-	rideClose = close
-	local top = Ui.row(body, 6)
-	g(top, { S("出發"), P(" → ") }, ctx, { hanSize = 18, wrap = false })
-	g(top, data.title, ctx, { hanSize = 18, wrap = false })
-	local pts = data.points
-	if #pts > 1 then
-		local a0, a1 = pts[1], pts[#pts]
-		local dx, dy = a1[1] - a0[1], a1[2] - a0[2]
-		if math.sqrt(dx * dx + dy * dy) > 30 then
-			local east = math.abs(dx) > math.abs(dy)
-			local dir = "往" .. (if east then (if dx > 0 then "東" else "西") else (if dy > 0 then "南" else "北"))
-			local en = "heading " .. (if east then (if dx > 0 then "east" else "west") else (if dy > 0 then "south" else "north"))
-			Ui.text(top, "·", 16, C.muted, true, false)
-			g(top, { S(dir) }, ctx, { hanSize = 16, wrap = false })
-			Ui.text(top, en, 12, C.muted, false, false)
-		end
-	end
-	local meta = Ui.row(body, 12)
-	local clockL = Ui.text(meta, Ui.clock(data.startClock), 18, C.text, true, false)
-	Ui.text(meta, ("+%d min"):format(data.minutes), 14, C.accent, true, false)
-	local holder = Ui.box(body)
-	holder.AutomaticSize = Enum.AutomaticSize.None
-	-- square map: as wide as the panel, but short enough that the progress bar and Skip stay on screen
-	local function fit()
-		local h = math.min(holder.AbsoluteSize.X, 560, math.max(160, panel.AbsoluteSize.Y - 190))
-		holder.Size = UDim2.new(1, 0, 0, h)
-	end
-	holder:GetPropertyChangedSignal("AbsoluteSize"):Connect(fit)
-	panel:GetPropertyChangedSignal("AbsoluteSize"):Connect(fit)
-	task.defer(fit)
-	local m = MapView.new(holder, { points = pts, from = data.from, to = data.to, toLabel = data.title, ctx = ctx })
-	m.frame.Size = UDim2.fromScale(1, 1)
-	m.frame.Position = UDim2.fromScale(0.5, 0)
-	m.frame.AnchorPoint = Vector2.new(0.5, 0)
-	local rider = Instance.new("Frame")
-	rider.AnchorPoint = Vector2.new(0.5, 0.5)
-	rider.Size = UDim2.fromOffset(30, 30)
-	rider.BackgroundColor3 = Color3.fromHex("#ff5a1f")
-	rider.ZIndex = 20
-	Ui.corner(rider, 15)
-	Ui.stroke(rider, Color3.new(1, 1, 1), 3)
-	local icon = Ui.text(rider, if data.vehicle == "bike" then "🚲" else "🛵", 16, Color3.new(1, 1, 1), true, false)
-	icon.AnchorPoint = Vector2.new(0.5, 0.5)
-	icon.Position = UDim2.fromScale(0.5, 0.5)
-	icon.ZIndex = 21
-	rider.Parent = m.stage
-	local bar = Ui.progress(body, 0)
-	local fill = bar:FindFirstChildWhichIsA("Frame") :: Frame
-	local skip = Ui.button(body, "跳過  Skip", "plain", function()
-		api.act("skipRide")
-	end, 1)
-	skip.Name = "Skip"
-	skip.Visible = false
-	task.delay(1, function()
-		if skip.Parent then
-			skip.Visible = true
-		end
-	end)
-
-	-- animate along the polyline (ease in-out)
-	local P2 = m.points
-	local lens, total = {}, 0
-	for i = 2, #P2 do
-		local l = (P2[i] - P2[i - 1]).Magnitude
-		lens[i - 1] = l
-		total += l
-	end
-	local function at(d: number): Vector2
-		if #P2 < 2 or total == 0 then
-			return P2[1] or Vector2.zero
-		end
-		local acc = 0
-		for i, l in lens do
-			if acc + l >= d then
-				return P2[i]:Lerp(P2[i + 1], (d - acc) / l)
-			end
-			acc += l
-		end
-		return P2[#P2]
-	end
-	local t0 = os.clock()
-	local dur = math.max(0.9, data.seconds)
-	task.spawn(function()
-		while rider.Parent do
-			local t = math.min(1, (os.clock() - t0) / dur)
-			local e = if t < 0.5 then 2 * t * t else 1 - ((-2 * t + 2) ^ 2) / 2
-			local p = at(e * total)
-			rider.Position = m.pos(p.X, p.Y)
-			fill.Size = UDim2.new(t, 0, 1, 0)
-			clockL.Text = Ui.clock(data.startClock + data.minutes * t)
-			if t >= 1 then
-				break
-			end
-			task.wait()
-		end
-	end)
-end
-
-function Screens.rideEnd()
-	if rideClose then
-		local c = rideClose
-		rideClose = nil
-		c()
 	end
 end
 

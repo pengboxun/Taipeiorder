@@ -19,7 +19,7 @@ local charsData = Data.load("chars")
 local dict = charsData.chars :: { [string]: any }
 local words = (charsData.words or {}) :: { [string]: any }
 local notes = Data.load("notes").notes :: { any }
-local map = Data.load("addresses").map
+local CityMap = require(Shared.CityMap)
 
 local Test = {}
 
@@ -137,13 +137,17 @@ local function wordsForTier(t: any): { any }
 		end
 	end
 	for _, a in Orders.addresses do
-		addAll(a.segs)
+		for _, x in CityMap.addressSegs(a, true) do
+			add(x)
+		end
 	end
 	for _, n in notes do
 		addAll(n.segs)
 	end
-	for _, e in map.edges do
-		addAll(e.street)
+	for _, e in CityMap.data.entities do
+		if e.kind == "road" or e.kind == "street" then
+			add(CityMap.words[e.name] or S(e.name))
+		end
 	end
 	table.sort(order, function(a, b)
 		return a.w < b.w
@@ -186,16 +190,22 @@ local function readingItems(t: any, n: number, license: number): { any }
 				id = "t" .. t.id .. "-addr-floor-" .. a.id,
 				type = "address",
 				char = "樓",
-				prompt = Seg.asSegs(a.segs),
+				prompt = CityMap.addressSegs(a, true),
 				q = "Which floor do you deliver to?",
 				qZh = { S("幾樓"), P("？") },
 				options = options,
 				answer = f.id,
 			})
 		else
-			local num = tostring(a.number)
+			local num = tostring(a.no)
 			local opts, have = { num }, { [num] = true }
-			for _, d in shuffle(table.clone(a.doorsInAlley or {})) do
+			local neighbours = {}
+			for _, b in Orders.addresses do
+				if b.ent == a.ent and b.id ~= a.id then
+					table.insert(neighbours, b.no)
+				end
+			end
+			for _, d in shuffle(neighbours) do
 				if #opts >= 4 then
 					break
 				end
@@ -220,7 +230,7 @@ local function readingItems(t: any, n: number, license: number): { any }
 				id = "t" .. t.id .. "-addr-no-" .. a.id,
 				type = "address",
 				char = "號",
-				prompt = Seg.asSegs(a.segs),
+				prompt = CityMap.addressSegs(a, true),
 				q = "Which door number?",
 				qZh = { S("幾號"), P("？") },
 				options = options,
@@ -242,7 +252,13 @@ local function readingItems(t: any, n: number, license: number): { any }
 			break
 		end
 		local r = pick(rs)
-		local o = Orders.generate(r)
+		local branchesOf = {}
+		for _, b in CityMap.data.restaurants do
+			if b.brand == r.id then
+				table.insert(branchesOf, b)
+			end
+		end
+		local o = Orders.generate(r, pick(branchesOf))
 		local line = o.lines[1]
 		local segs = Orders.lineSegs(line, r)
 		local tc: string? = nil

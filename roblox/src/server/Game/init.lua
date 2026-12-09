@@ -1,6 +1,9 @@
 --!strict
--- The game loop, server-authoritative: offers -> accept -> ride -> pickup counter -> ride -> door ->
--- intercom floor -> handoff choice -> payout; sleep / rent; shop; tier tests. Port of js/game/main.js.
+-- The game loop, server-authoritative (city version, docs/DESIGN-CITY.md):
+--   offers -> accept (route to the restaurant) -> kiosk: build the cart, 下單 (no feedback)
+--   -> ride to the customer -> ring the right door -> pick the floor -> the customer checks the bag
+--   against the slip here on the server -> pay x verdict, glossed reaction that names the mistake.
+-- Plus sleep / rent, the shop, and tier tests. Riding is real (bicycle/scooter); no fast travel.
 --
 -- The client only *asks* (Remotes.Act) and shows what it is told (Remotes.Ui, Remotes.ProfileChanged).
 -- Money, the clock, ratings, licenses and every right/wrong judgement are decided here.
@@ -12,8 +15,9 @@ local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Config = require(Shared.Config)
 local Data = require(Shared.Data)
 local Remotes = require(Shared.Remotes)
-local Route = require(Shared.Route)
 local Seg = require(Shared.Seg)
+local CityMap = require(Shared.CityMap)
+local Navigation = require(Shared.Navigation)
 
 local PlayerData = require(script.Parent.PlayerData)
 local World = require(script.Parent.World)
@@ -30,12 +34,10 @@ local Game = {}
 
 -- ---------- per-player session (not saved) ----------
 type Session = {
-	busy: boolean, -- a ride / transition is running: ignore new requests
-	ride: { skip: boolean, started: number }?,
-	pickup: { bags: { any }, tried: { [string]: boolean }, t0: number }?,
-	intercom: { stage: string, right: string, tried: { [string]: boolean }, floorErrors: number }?,
+	busy: boolean,
+	intercom: { right: string, tried: { [string]: boolean } }?,
 	test: { tier: any, practice: boolean, items: { any }, i: number, answers: { any } }?,
-	location: string,
+	location: string, -- "street" | "apartment" | "learning-center"
 }
 local sessions: { [Player]: Session } = {}
 local function session(player: Player): Session
@@ -87,32 +89,36 @@ local function toast(player: Player, segs: { any }?, en: string, kind: string?)
 	Remotes.Ui:FireClient(player, "toast", { segs = segs, en = en, kind = kind or "" })
 end
 
-local function locLabel(loc: string): { any }
-	if loc == "apartment" then
-		return { S("回家") }
-	elseif loc == "learning-center" then
-		return { S("城南華語中心") }
-	elseif string.sub(loc, 1, 5) == "shop:" then
-		local r = Orders.restaurant(string.sub(loc, 6))
-		return if r then Seg.asSegs(r.name) else { S("目的地") }
+-- ---------- where is the player (for routes and offers) ----------
+local function worldPos(player: Player): Vector3?
+	local v = World.Vehicles.position(player)
+	if v and World.Vehicles.isRiding(player) then
+		return v
 	end
-	return { S("客人") }
+	local char = player.Character
+	local hrp = char and char:FindFirstChild("HumanoidRootPart") :: BasePart?
+	return hrp and hrp.Position
 end
 
--- Where the current order sends you next (for the map app).
-local function destination(prof: any): (string?, { any }?)
-	local o = prof.order
-	if not o then
-		return nil, nil
+-- A Navigation place for the player: indoors counts as the building's door.
+local function placeOf(player: Player): any
+	local s = session(player)
+	if s.location == "apartment" then
+		return CityMap.home
 	end
-	if o.phase == "accepted" or o.phase == "toRestaurant" or o.phase == "atRestaurant" then
-		local r = Orders.restaurant(o.restaurantId)
-		return "shop:" .. o.restaurantId, Seg.asSegs(r.name)
+	local pos = worldPos(player)
+	if not pos or s.location == "learning-center" then
+		local lc = World.spawnFor("learning-center-front")
+		pos = if s.location == "learning-center" and lc then lc.Position else pos
 	end
-	return "alley:" .. o.addressId, { S("客人") }
+	if not pos then
+		return CityMap.home
+	end
+	local x, y = CityMap.fromWorld(pos)
+	return (Navigation.snap(x, y))
 end
 
--- Everything the phone needs, as plain data.
+-- ---------- view ----------
 function Game.view(player: Player): any
 	local prof: any = PlayerData.get(player) or PlayerData.load(player)
 	local s = session(player)
@@ -143,9 +149,6 @@ function Game.view(player: Player): any
 			passed = p.passed,
 		})
 	end
-	local dest, destLabel = destination(prof)
-	local route = dest and Route.route(s.location, dest)
-	local v = vehicleOf(prof.vehicle)
 	base.day = prof.day
 	base.clock = prof.clock
 	base.rating = prof.rating
@@ -162,10 +165,6 @@ function Game.view(player: Player): any
 	base.locked = locked
 	base.tiers = tiers
 	base.location = s.location
-	base.dest = dest
-	base.destLabel = destLabel
-	base.destMinutes = route and Route.travelMinutes(route.length, v.speed) or nil
-	base.routeIds = route and route.ids or nil
 	base.testFee = Config.TestFee
 	base.rent = RENT
 	return base
@@ -179,7 +178,7 @@ end
 
 local function goto(player: Player, loc: string)
 	local s = session(player)
-	s.location = loc
+	s.location = if loc == "apartment" or loc == "learning-center" then loc else "street"
 	World.goto(player, loc)
 end
 
@@ -192,17 +191,10 @@ local function refreshOffers(player: Player, prof: any, manual: boolean)
 	if manual then
 		advance(prof, 5)
 	end
-	prof.offers = Orders.makeOffers(prof.license)
+	prof.offers = Orders.makeOffers(prof.license, placeOf(player))
 	for _, o in prof.offers do
-		Log.event(player, "order_offer", { orderId = o.id, restaurantId = o.restaurantId, addressId = o.addressId, noteId = o.noteId, base = o.base, manual = manual })
+		Log.event(player, "order_offer", { orderId = o.id, restaurantId = o.restaurantId, branchId = o.branchId, addressId = o.addressId, base = o.base, manual = manual })
 	end
-end
-
-local function expectedMinutes(prof: any, s: Session, o: any): number
-	local sp = vehicleOf(prof.vehicle).speed or 1
-	return Route.travelMinutes(Route.route(s.location, "shop:" .. o.restaurantId).length, sp)
-		+ Route.travelMinutes(Route.route("shop:" .. o.restaurantId, "alley:" .. o.addressId).length, sp)
-		+ 8
 end
 
 local function accept(player: Player, prof: any, offerId: any)
@@ -218,267 +210,129 @@ local function accept(player: Player, prof: any, offerId: any)
 	if not o then
 		return { ok = false }
 	end
-	local s = session(player)
-	o.phase = "accepted"
+	local top = World.Vehicles.topSpeed(prof.vehicle)
+	local toShop = Navigation.distance(placeOf(player), CityMap.restaurants[o.branchId])
+	o.toShop = math.round(toShop)
+	o.phase = "toRestaurant"
 	o.acceptedAt = prof.clock
-	o.expectedMin = expectedMinutes(prof, s, o)
+	o.acceptedT = os.time()
+	o.expectedS = math.round((toShop + o.dist) / top * 1.4 + 75) -- riding + ~75 s to order and hand over
 	prof.order = o
 	prof.offers = {}
-	Log.event(player, "order_accept", { orderId = o.id, number = o.number, expectedMin = o.expectedMin })
-	local r = Orders.restaurant(o.restaurantId)
-	toast(player, { S("接單"), P("！") }, o.number .. " accepted. Tap Go to ride to " .. r.nameEn .. ".", "ok")
+	Log.event(player, "order_accept", { orderId = o.id, number = o.number, expectedS = o.expectedS })
+	toast(player, { S("接單"), P("！") }, o.number .. " accepted. Follow the map to " .. CityMap.restaurants[o.branchId].nameEn .. ".", "ok")
+	Remotes.Ui:FireClient(player, "phone", { app = "map" })
 	return { ok = true }
 end
 
--- The ride: a route-map cutscene on the client stands in for driving. The server owns the clock.
-local function ride(player: Player, prof: any, from: string, to: string, title: { any })
-	local s = session(player)
-	local v = vehicleOf(prof.vehicle)
-	local speed = v.speed or 1
-	local r = Route.route(from, to)
-	local minutes = Route.travelMinutes(r.length, speed)
-	local seconds = math.max(0.9, tonumber(v.rideSeconds) or (4 / math.max(0.5, speed)))
-	local pts = {}
-	for _, p in r.points do
-		table.insert(pts, { p.X, p.Y })
-	end
-	s.ride = { skip = false, started = os.clock() }
-	Remotes.Ui:FireClient(player, "ride", {
-		points = pts,
-		from = from,
-		to = to,
-		title = title,
-		minutes = minutes,
-		seconds = seconds,
-		startClock = prof.clock,
-		vehicle = prof.vehicle,
-	})
-	local t0 = os.clock()
-	while os.clock() - t0 < seconds + 0.25 and player.Parent do
-		local rd = s.ride
-		if rd and rd.skip then
-			break
-		end
-		task.wait(0.05)
-	end
-	s.ride = nil
-	advance(prof, minutes)
-	local cost = tonumber(v.costPerRide) or 0
-	if cost > 0 then
-		if v.id == "e-scooter" then
-			addMoney(prof, -cost, "換電", "Battery swap")
-		else
-			addMoney(prof, -cost, "油錢", "Gas")
-		end
-	end
-	Remotes.Ui:FireClient(player, "rideEnd", {})
-end
-
-local function depart(player: Player, prof: any)
+-- ---------- at the restaurant: the kiosk ----------
+local function openKiosk(player: Player, prof: any, branchId: string)
 	local o = prof.order
-	local s = session(player)
-	if not o or s.busy then
-		return { ok = false }
+	local b = CityMap.restaurants[branchId]
+	if not b then
+		return
 	end
-	s.busy = true
-	local ok, err = pcall(function()
-		if o.phase == "accepted" or o.phase == "toRestaurant" then
-			local r = Orders.restaurant(o.restaurantId)
-			o.phase = "toRestaurant"
-			Game.push(player)
-			if s.location ~= "shop:" .. r.id then
-				ride(player, prof, s.location, "shop:" .. r.id, Seg.asSegs(r.name))
-			end
-			o.phase = "atRestaurant"
-			goto(player, "shop:" .. r.id)
-			toast(player, { S("櫃台") }, "Walk to the counter and press E to pick up.")
-		elseif o.phase == "pickedUp" or o.phase == "toCustomer" then
-			local a = Orders.address(o.addressId)
-			o.phase = "toCustomer"
-			Game.push(player)
-			local title = Seg.asSegs(a.laneSign)
-			ride(player, prof, s.location, "alley:" .. a.id, if #title > 0 then title else { S("客人") })
-			o.phase = "atAddress"
-			goto(player, "alley:" .. a.id)
-			toast(player, { S("地址") }, "Read the address on your phone and find the right door.")
-		end
-	end)
-	s.busy = false
-	if not ok then
-		warn("[Game] depart failed: " .. tostring(err))
-	end
-	return { ok = ok }
-end
-
-local TRAVEL_OK = { apartment = true, ["learning-center"] = true }
-local function travel(player: Player, prof: any, loc: any)
-	local s = session(player)
-	if typeof(loc) ~= "string" or not TRAVEL_OK[loc] or s.busy then
-		return { ok = false }
-	end
-	local o = prof.order
-	if o and (o.phase == "atAddress" or o.phase == "toCustomer" or o.phase == "toRestaurant") then
-		toast(player, nil, "Finish this delivery first.", "bad")
-		return { ok = false }
-	end
-	if s.location == loc or (loc == "learning-center" and s.location == "learning-center-front") then
-		return { ok = false }
-	end
-	s.busy = true
-	local ok = pcall(function()
-		ride(player, prof, s.location, loc, locLabel(loc))
-		goto(player, if loc == "learning-center" then "learning-center-front" else "apartment")
-	end)
-	s.busy = false
-	return { ok = ok }
-end
-
--- ---------- pickup counter ----------
-local function openPickup(player: Player, prof: any, rid: string)
-	local o = prof.order
 	if not o then
-		toast(player, { S("沒有"), S("訂單") }, "No order to pick up — check Orders on your phone.", "bad")
+		toast(player, { S("沒有"), S("訂單") }, "No order — take one in the 飯到了 app first.", "bad")
 		return
 	end
-	if o.restaurantId ~= rid then
-		local r = Orders.restaurant(o.restaurantId)
-		toast(player, { S("不是這家") }, "Wrong shop — your order is from " .. r.nameEn .. ".", "bad")
+	if o.phase ~= "toRestaurant" and o.phase ~= "ordering" then
+		toast(player, nil, "You already ordered this one. Take it to the customer.")
 		return
 	end
-	if o.phase ~= "accepted" and o.phase ~= "toRestaurant" and o.phase ~= "atRestaurant" then
-		toast(player, nil, "You already picked up this order.")
+	if o.branchId ~= branchId then
+		local want = CityMap.restaurants[o.branchId]
+		toast(player, Seg.concat({ S("這裡是") }, CityMap.branchSegs(b), { P("。"), S("不是這家"), P("！") }), "Wrong branch. Your order is at " .. want.nameEn .. ".", "bad")
+		Log.event(player, "wrong_branch", { orderId = o.id, at = branchId, want = o.branchId })
 		return
 	end
-	o.phase = "atRestaurant"
-	local s = session(player)
-	local r = Orders.restaurant(rid)
-	local bags = Orders.makeBags(o)
-	s.pickup = { bags = bags, tried = {}, t0 = os.clock() }
-	local slips = {}
-	for _, b in bags do
-		table.insert(slips, Orders.slipView(b, r))
-	end
-	Remotes.Ui:FireClient(player, "pickup", { order = Orders.view(o, prof.license), slips = slips })
+	o.phase = "ordering"
+	Log.event(player, "kiosk_open", { orderId = o.id })
+	Remotes.Ui:FireClient(player, "kiosk", {
+		branch = CityMap.branchSegs(b),
+		menu = Orders.menuView(o.restaurantId),
+		order = Orders.view(o, prof.license),
+	})
 end
 
-local function pickBag(player: Player, prof: any, bagId: any)
-	local s = session(player)
-	local pk = s.pickup
+-- 下單: store the cart as entered. No validation feedback: the customer finds out at the door.
+local function submitCart(player: Player, prof: any, cart: any)
 	local o = prof.order
-	if not pk or not o or typeof(bagId) ~= "string" or pk.tried[bagId] then
+	if not o or o.phase ~= "ordering" then
 		return { ok = false }
 	end
-	local bag
-	for _, b in pk.bags do
-		if b.id == bagId then
-			bag = b
-		end
+	local clean = Orders.sanitizeCart(o.restaurantId, cart)
+	if not clean or #clean.lines == 0 then
+		return { ok = false, empty = true }
 	end
-	if not bag then
-		return { ok = false }
-	end
-	pk.tried[bagId] = true
-	Log.event(player, "pickup_attempt", { orderId = o.id, correct = bag.correct, diff = bag.diff })
-	if bag.correct then
-		s.pickup = nil
-		o.phase = "pickedUp"
-		o.pickedAt = prof.clock
-		toast(player, { S("取餐"), P("！") }, "Got it. Phone → Go to deliver.", "ok")
-		return { ok = true, correct = true }
-	end
-	o.errors += 1
-	table.insert(o.errorKinds, "pickup")
-	advance(prof, 2)
-	nudgeRating(prof, -0.1)
-	return { ok = true, correct = false }
+	o.cart = clean
+	o.phase = "toCustomer"
+	o.orderedAt = prof.clock
+	Log.event(player, "cart_submit", { orderId = o.id, lines = #clean.lines })
+	toast(player, { S("下單"), P("！") }, "Ordered. The map now routes you to the customer.", "ok")
+	Remotes.Ui:FireClient(player, "phone", { app = "map" })
+	return { ok = true }
 end
 
--- ---------- door / intercom / handoff ----------
-local function ringDoor(player: Player, prof: any, n: number)
+-- ---------- at the customer's door ----------
+local function ringDoor(player: Player, prof: any, addressId: string)
 	local o = prof.order
 	local s = session(player)
-	if not o or o.phase ~= "atAddress" or s.location ~= "alley:" .. o.addressId or s.intercom then
+	if not o then
 		return
 	end
-	local a = Orders.address(o.addressId)
-	local ok = n == tonumber(a.number)
-	Log.event(player, "door_attempt", { orderId = o.id, correct = ok, number = n })
-	if not ok then
+	if o.phase == "toRestaurant" or o.phase == "ordering" then
+		toast(player, { S("先"), S("去"), S("餐廳") }, "Order the food at the restaurant first.", "bad")
+		return
+	end
+	if o.phase ~= "toCustomer" and o.phase ~= "atDoor" then
+		return
+	end
+	if addressId ~= o.addressId then
+		local a = CityMap.addresses[addressId]
 		o.errors += 1
 		table.insert(o.errorKinds, "door")
-		advance(prof, 1)
-		toast(player, { S("不是這裡") }, "Not here — that's No. " .. n .. ". (+1 min)", "bad")
-		Game.push(player)
+		Log.event(player, "door_attempt", { orderId = o.id, correct = false, at = addressId })
+		toast(player, Seg.concat({ S("不是這裡"), P("！") }, CityMap.addressSegs(a, false, false)), "Wrong door — read the plate and the address on the slip.", "bad")
 		return
 	end
+	Log.event(player, "door_attempt", { orderId = o.id, correct = true })
+	o.phase = "atDoor"
 	local plate, right, floors = Deliver.intercom(o)
-	s.intercom = { stage = "floor", right = right, tried = {}, floorErrors = 0 }
+	s.intercom = { right = right, tried = {} }
 	Remotes.Ui:FireClient(player, "intercom", { plate = plate, floors = floors })
 end
 
-local function pressFloor(player: Player, prof: any, id: any)
-	local s = session(player)
-	local ic = s.intercom
+-- The customer opens the bag: compare on the server, pay x verdict, say what was wrong.
+local function resolve(player: Player, prof: any): any
 	local o = prof.order
-	if not ic or ic.stage ~= "floor" or not o or typeof(id) ~= "string" or ic.tried[id] then
-		return { ok = false }
-	end
-	ic.tried[id] = true
-	local correct = id == ic.right
-	Log.event(player, "floor_attempt", { orderId = o.id, correct = correct, floor = id })
-	if not correct then
-		ic.floorErrors += 1
-		o.errors += 1
-		table.insert(o.errorKinds, "floor")
-		advance(prof, 1)
-		return { ok = true, correct = false, say = { S("喂"), P("？"), S("不是我喔"), P("。") }, en = '"Hello? Not me." (+1 min)' }
-	end
-	ic.stage = "handoff"
-	return {
-		ok = true,
-		correct = true,
-		say = { S("喂"), P("？"), S("來了"), P("！") },
-		en = '"Hello? Coming!"',
-		note = (function()
-			local n = Orders.note(o.noteId)
-			return n and Seg.asSegs(n.segs) or nil
-		end)(),
-		choices = Deliver.choices(),
-	}
-end
-
-local function handoff(player: Player, prof: any, choice: any)
-	local s = session(player)
-	local ic = s.intercom
-	local o = prof.order
-	if not ic or ic.stage ~= "handoff" or not o or typeof(choice) ~= "string" then
-		return { ok = false }
-	end
-	s.intercom = nil
-	local correct = Deliver.correctChoice(o)
-	local noteOk = choice == correct
-	Log.event(player, "note_action", { orderId = o.id, noteId = o.noteId, choice = choice, expected = correct, correct = noteOk })
-	-- payout
-	o.phase = "delivered"
-	local r = Orders.restaurant(o.restaurantId)
-	local pay = Orders.computePay(o, { noteOk = noteOk, deliveredAt = prof.clock, license = prof.license })
-	addMoney(prof, pay.total, Seg.text(r.name), "Delivery " .. o.number)
+	local worst, diffs = Orders.compare(o, o.cart)
+	local said, en = Orders.reaction(o, worst, diffs)
+	local took = os.time() - (o.acceptedT or os.time())
+	local pay = Orders.computePay(o, { verdict = worst, took = took, license = prof.license, clock = prof.clock })
+	local b = CityMap.restaurants[o.branchId]
+	addMoney(prof, pay.total, CityMap.segsText(CityMap.branchSegs(b)), "Delivery " .. o.number)
 	addRating(prof, pay.stars)
 	prof.deliveriesToday += 1
 	prof.totalDeliveries += 1
 	prof.earnedToday += pay.total
-	Log.event(player, "delivery_complete", { orderId = o.id, pay = pay.total, stars = pay.stars, errors = o.errors, noteOk = noteOk })
+	local kinds = {}
+	for _, d in diffs do
+		table.insert(kinds, d.kind .. ":" .. d.sev)
+	end
+	Log.event(player, "delivery_complete", { orderId = o.id, pay = pay.total, stars = pay.stars, verdict = worst, diffs = kinds, errors = o.errors, took = took })
 	local lic = Orders.licenseInfo(prof.license)
 	local result = {
-		ok = true,
-		correct = noteOk,
-		answer = correct,
+		verdict = worst,
+		say = said,
+		sayEn = en,
+		mistakes = #diffs,
+		slip = Orders.view(o, prof.license),
 		payout = {
-			restaurant = Seg.asSegs(r.name),
+			restaurant = CityMap.branchSegs(b),
 			number = o.number,
 			pay = pay,
 			errors = o.errors,
-			noteOk = noteOk,
 			licZh = lic.zh,
 			licEn = lic.en,
 			money = Seg.MONEY(pay.total),
@@ -488,11 +342,35 @@ local function handoff(player: Player, prof: any, choice: any)
 	refreshOffers(player, prof, false)
 	PlayerData.save(player)
 	if dayOver(prof) then
-		toast(player, { S("今天"), S("辛苦了") }, "That's " .. Config.OrdersPerDay .. " deliveries — head home and sleep.", "ok")
-	else
-		toast(player, { S("新訂單") }, "New orders in the app.")
+		toast(player, { S("今天"), S("辛苦了") }, "That's " .. Config.OrdersPerDay .. " deliveries — ride home and sleep.", "ok")
 	end
 	return result
+end
+
+local function pressFloor(player: Player, prof: any, id: any)
+	local s = session(player)
+	local ic = s.intercom
+	local o = prof.order
+	if not ic or not o or o.phase ~= "atDoor" or typeof(id) ~= "string" or ic.tried[id] then
+		return { ok = false }
+	end
+	ic.tried[id] = true
+	local correct = id == ic.right
+	Log.event(player, "floor_attempt", { orderId = o.id, correct = correct, floor = id })
+	if not correct then
+		o.errors += 1
+		table.insert(o.errorKinds, "floor")
+		advance(prof, 1)
+		return { ok = true, correct = false, say = { S("喂"), P("？"), S("不是我喔"), P("。") }, en = '"Hello? Not me."' }
+	end
+	s.intercom = nil
+	return {
+		ok = true,
+		correct = true,
+		say = { S("喂"), P("？"), S("來了"), P("！") },
+		en = '"Hello? Coming!"',
+		result = resolve(player, prof),
+	}
 end
 
 -- ---------- home ----------
@@ -687,18 +565,23 @@ local ACTIONS: { [string]: (Player, any, ...any) -> any } = {
 		refreshOffers(p, prof, true)
 		return { ok = true }
 	end,
-	depart = depart,
-	travel = travel,
-	skipRide = function(p)
-		local rd = session(p).ride
-		if rd and os.clock() - rd.started >= 1 then
-			rd.skip = true
+	submitCart = submitCart,
+	closeKiosk = function(_p, prof)
+		local o = prof.order
+		if o and o.phase == "ordering" then
+			o.phase = "toRestaurant"
 		end
 		return { ok = true }
 	end,
-	pickBag = pickBag,
 	floor = pressFloor,
-	handoff = handoff,
+	closeIntercom = function(p, prof)
+		local o = prof.order
+		session(p).intercom = nil
+		if o and o.phase == "atDoor" then
+			o.phase = "toCustomer"
+		end
+		return { ok = true }
+	end,
 	sleep = sleep,
 	buy = buy,
 	useVehicle = useVehicle,
@@ -719,7 +602,7 @@ Remotes.Act.OnServerInvoke = function(player: Player, action: any, ...: any)
 		return { ok = false }
 	end
 	local now = os.clock()
-	if action ~= "skipRide" and now - (lastAct[player] or 0) < 0.15 then
+	if now - (lastAct[player] or 0) < 0.15 then
 		return { ok = false, throttled = true }
 	end
 	lastAct[player] = now
@@ -737,7 +620,7 @@ Remotes.Act.OnServerInvoke = function(player: Player, action: any, ...: any)
 end
 
 -- ---------- world prompts ----------
-World.Interacted:Connect(function(player, id, _loc)
+local function onInteract(player: Player, id: string)
 	local prof = PlayerData.get(player)
 	local s = session(player)
 	if not prof or s.busy then
@@ -749,13 +632,11 @@ World.Interacted:Connect(function(player, id, _loc)
 		else
 			Remotes.Ui:FireClient(player, "confirmSleep", { day = prof.day, rent = RENT })
 		end
-	elseif id == "door" then -- apartment door
-		local o = prof.order
-		if o and (o.phase == "accepted" or o.phase == "pickedUp") then
-			task.spawn(depart, player, prof)
-		else
-			goto(player, "apartment-front")
-			Remotes.Ui:FireClient(player, "phone", { app = if o then "orders" else "orders" })
+	elseif id == "door" then -- apartment door: down the stairs to the lane, where the bike is parked
+		goto(player, "apartment-front")
+		World.ensureVehicleNearHome(player, prof.vehicle)
+		if not prof.order then
+			Remotes.Ui:FireClient(player, "phone", { app = "orders" })
 		end
 	elseif id == "home" then
 		goto(player, "apartment")
@@ -765,40 +646,88 @@ World.Interacted:Connect(function(player, id, _loc)
 		goto(player, "learning-center-front")
 	elseif id == "test-desk" then
 		Remotes.Ui:FireClient(player, "center", centerView(prof))
-	elseif string.sub(id, 1, 8) == "counter:" then
-		openPickup(player, prof, string.sub(id, 9))
+	elseif string.sub(id, 1, 6) == "kiosk:" then
+		openKiosk(player, prof, string.sub(id, 7))
 	elseif string.sub(id, 1, 5) == "door:" then
-		local n = tonumber(string.sub(id, 6))
-		if n then
-			ringDoor(player, prof, n)
-		end
+		ringDoor(player, prof, string.sub(id, 6))
 	end
 	Game.push(player)
+end
+World.Interacted:Connect(function(player, id, _loc)
+	onInteract(player, id)
+end)
+
+-- DEV ONLY (Studio): fire a world prompt from a test script, e.g. DevInteract:Invoke(player, "kiosk:<id>").
+-- Prompts can't be triggered from Studio's command tools. Remove with DevPassTier before publishing.
+if game:GetService("RunService"):IsStudio() then
+	local dev = Instance.new("BindableFunction")
+	dev.Name = "DevInteract"
+	dev.OnInvoke = function(player: Player, id: string)
+		if id == "?order" then -- read the live order (cart answers) for tests
+			local prof = PlayerData.get(player)
+			return prof and prof.order
+		end
+		onInteract(player, id)
+		return true
+	end
+	dev.Parent = game:GetService("ServerStorage")
+end
+
+-- ---------- the clock runs while you play ----------
+task.spawn(function()
+	while true do
+		task.wait(4)
+		for _, p in Players:GetPlayers() do
+			local prof = PlayerData.get(p)
+			local s = sessions[p]
+			if prof and s and s.location ~= "apartment" then
+				advance(prof, 4 * Config.GameMinutesPerSecond)
+			end
+		end
+	end
+end)
+-- a light push every 20 s keeps the phone clock moving without spamming the remote
+task.spawn(function()
+	while true do
+		task.wait(20)
+		for _, p in Players:GetPlayers() do
+			Game.push(p)
+		end
+	end
 end)
 
 -- ---------- lifecycle ----------
 local function onCharacter(player: Player, char: Model)
 	char:WaitForChild("HumanoidRootPart")
 	local prof: any = PlayerData.get(player) or PlayerData.load(player)
-	-- resume mid-flow phases safely (a ride or a screen was interrupted)
+	-- orders saved by the pre-city version can't be resumed (no branch / city address)
 	local o = prof.order
+	if o and (not o.branchId or not CityMap.restaurants[o.branchId] or not CityMap.addresses[o.addressId]) then
+		prof.order = nil
+		o = nil
+	end
+	local fresh = {}
+	for _, x in prof.offers do
+		if x.branchId and CityMap.restaurants[x.branchId] then
+			table.insert(fresh, x)
+		end
+	end
+	prof.offers = fresh
 	if o then
-		if o.phase == "toRestaurant" or o.phase == "atRestaurant" then
-			o.phase = "accepted"
-		elseif o.phase == "toCustomer" or o.phase == "atAddress" then
-			o.phase = "pickedUp"
-		elseif o.phase == "delivered" then
-			prof.order = nil
+		if o.phase == "ordering" then
+			o.phase = "toRestaurant"
+		elseif o.phase == "atDoor" then
+			o.phase = "toCustomer"
 		end
 	end
 	local s = session(player)
-	s.busy, s.pickup, s.intercom, s.test, s.ride = false, nil, nil, nil, nil
-	if #prof.offers == 0 and not prof.order then
-		refreshOffers(player, prof, false)
-	end
+	s.busy, s.intercom, s.test = false, nil, nil
 	applyWorld(player, prof)
 	task.wait()
 	goto(player, "apartment")
+	if #prof.offers == 0 and not prof.order then
+		refreshOffers(player, prof, false)
+	end
 	Game.push(player)
 end
 

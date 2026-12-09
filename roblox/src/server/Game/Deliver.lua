@@ -1,5 +1,5 @@
 --!strict
--- At the customer's alley: door check, intercom floor buttons, handoff choice.
+-- At the customer's building: intercom floor buttons (and the old handoff choices, unused for now).
 -- Port of js/game/deliver.js (rules only; the screens live on the client phone UI).
 
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -8,6 +8,7 @@ local Data = require(Shared.Data)
 local Seg = require(Shared.Seg)
 local Util = require(script.Parent.Util)
 local Orders = require(script.Parent.Orders)
+local CityMap = require(Shared.CityMap)
 
 local addrData = Data.load("addresses")
 local choicesData = Data.load("notes").choices :: { any }
@@ -47,11 +48,10 @@ function Deliver.intercom(order: any): (any, string, { any })
 		local b = Deliver.floorOf("B1")
 		table.insert(floors, { id = b.id, segs = b.segs })
 	end
-	local street = Seg.asSegs(a.streetSegs or a.street)
 	return {
-		number = a.number,
-		street = street,
-		address = Seg.asSegs(a.segs),
+		number = a.no,
+		street = CityMap.entSegs(a.ent, true, a.d),
+		address = CityMap.addressSegs(a, true),
 	}, right.id, floors
 end
 

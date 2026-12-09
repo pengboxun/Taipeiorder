@@ -19,6 +19,7 @@ local Props = require(script.Props)
 local CityWorld = require(script.CityWorld)
 local Apartment = require(script.Apartment)
 local Classroom = require(script.Classroom)
+local Vehicles = require(script.Vehicles)
 
 local World = {}
 
@@ -32,7 +33,6 @@ local homeSpots: any = nil
 local rooms: { [Player]: Apartment.Room } = {}
 local roomSlots: { [number]: Player } = {}
 local locations: { [Player]: string } = {}
-local vehicles: { [Player]: { id: string?, model: Model? } } = {}
 local built = false
 
 -- Interiors (per-player rooms, classroom) sit south of the city footprint, out of sight.
@@ -146,45 +146,22 @@ function World.setFurniture(player: Player, ids: { string })
 	roomFor(player).setFurniture(ids)
 end
 
--- ---------- cosmetic vehicle ----------
-local VEHICLE_LOOK = { bike = 0x2a6fa8, ["used-scooter"] = 0xc23b2a, ["e-scooter"] = 0x2aa8a0 }
+-- ---------- vehicle ----------
+World.Vehicles = Vehicles
 
-local function vehicleModel(id: string, at: CFrame): Model
-	local b = Build.new(root, at, "Vehicle")
-	if id == "bike" then
-		b:cyl(0x111111, 0.33, 0.04, -0.5, 0.33, 0, "z")
-		b:cyl(0x111111, 0.33, 0.04, 0.5, 0.33, 0, "z")
-		b:boxC(VEHICLE_LOOK.bike, 1.0, 0.05, 0.05, 0, 0.55, 0, 0, 0, 0.3)
-		b:box(0x222222, -0.3, 0.85, -0.1, -0.05, 0.9, 0.1)
-		b:box(0x333333, 0.42, 0.95, -0.28, 0.48, 1.0, 0.28)
-		b:box(0xe2452a, -0.75, 0.6, -0.18, -0.4, 0.95, 0.18) -- delivery box
-	else
-		Props.scooter(b, 0, 0, 0, VEHICLE_LOOK[id] or 0x2a2a2a)
-		b:box(0xe2452a, -0.95, 0.75, -0.22, -0.5, 1.2, 0.22) -- delivery box
-	end
-	return b.model
-end
-
+-- Make sure the player's vehicle exists as `id`; a new one is parked in front of home.
 function World.setVehicle(player: Player, id: string?)
-	local v = vehicles[player] or {}
-	vehicles[player] = v
-	v.id = id
-	if v.model then
-		v.model:Destroy()
-		v.model = nil
-	end
+	Vehicles.ensure(player, id or "bike", homeSpots.bike)
 end
 
-local function parkVehicle(player: Player, arrive: CFrame)
-	local v = vehicles[player]
-	if not v or not v.id then
-		return
+-- Coming down from the apartment: if the vehicle was left far away (or never built), it waits at the
+-- door, as if you had ridden home. Not while someone is riding it.
+function World.ensureVehicleNearHome(player: Player, id: string?)
+	Vehicles.ensure(player, id or "bike", homeSpots.bike)
+	local pos = Vehicles.position(player)
+	if pos and (pos - homeSpots.bike.Position).Magnitude > 60 * Build.M and not Vehicles.isRiding(player) then
+		Vehicles.park(player, homeSpots.bike)
 	end
-	if v.model then
-		v.model:Destroy()
-	end
-	-- park 2 m to the player's right, side-on
-	v.model = vehicleModel(v.id, arrive * CFrame.new(2 * Build.M, 0, 0) * CFrame.Angles(0, math.pi / 2, 0))
 end
 
 -- ---------- moving players ----------
@@ -225,6 +202,7 @@ function World.goto(player: Player, locationId: string, params: any?): boolean
 		return false
 	end
 	local dest = target :: CFrame
+	Vehicles.dismount(player)
 	Remotes.Fade:FireClient(player, true)
 	pcall(function()
 		player:RequestStreamAroundAsync(dest.Position, 5)
@@ -238,9 +216,6 @@ function World.goto(player: Player, locationId: string, params: any?): boolean
 		end
 	end
 	locations[player] = locationId
-	if locationId ~= "apartment" and locationId ~= "learning-center" then
-		parkVehicle(player, dest)
-	end
 	task.wait(0.1)
 	Remotes.Fade:FireClient(player, false)
 	return true
@@ -256,11 +231,6 @@ Players.PlayerRemoving:Connect(function(player)
 		r.model:Destroy()
 		rooms[player] = nil
 	end
-	local v = vehicles[player]
-	if v and v.model then
-		v.model:Destroy()
-	end
-	vehicles[player] = nil
 	locations[player] = nil
 end)
 

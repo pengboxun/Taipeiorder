@@ -10,7 +10,10 @@ local Seg = require(Shared.Seg)
 local ClientState = require(script.Parent.ClientState)
 local GlossText = require(script.Parent.GlossText)
 local MapView = require(script.Parent.MapView)
+local NavClient = require(script.Parent.NavClient)
+local Navigation = require(Shared.Navigation)
 local Ui = require(script.Parent.Ui)
+local RunService = game:GetService("RunService")
 
 local S, P = Seg.S, Seg.P
 local C = Ui.C
@@ -28,12 +31,10 @@ local APPS = {
 }
 
 local PHASE: { [string]: { string } } = {
-	accepted = { "Head to the restaurant", "Tap Go to ride there." },
-	toRestaurant = { "On the way to the restaurant", "" },
-	atRestaurant = { "At the restaurant", "Walk to the counter and press E to pick up." },
-	pickedUp = { "Picked up — deliver it", "Tap Go to ride to the customer." },
-	toCustomer = { "On the way to the customer", "" },
-	atAddress = { "Find the door", "Read the address: walk to the right door number and press E." },
+	toRestaurant = { "Ride to the restaurant", "Follow 地圖 (the map). At the shop, use the order kiosk (E)." },
+	ordering = { "Ordering at the kiosk", "Enter the customer's order and press 下單." },
+	toCustomer = { "Ride to the customer", "Follow the map, find the house number, ring the door (E)." },
+	atDoor = { "At the door", "Pick the floor on the intercom." },
 }
 
 export type Api = {
@@ -110,7 +111,11 @@ local function orderCard(parent: Instance, o: any, kind: string): Frame
 	end
 	local meta = Ui.row(card, 10)
 	Ui.text(meta, o.number, 13, C.accent, true, false)
-	Ui.text(meta, o.km .. " km", 12, C.muted, false, false)
+	if o.toShop then
+		Ui.text(meta, ("→店 %dm · →客 %dm"):format(o.toShop, o.toCustomer or 0), 12, C.muted, false, false)
+	else
+		Ui.text(meta, o.km .. " km", 12, C.muted, false, false)
+	end
 	if kind == "current" and PHASE[o.phase] then
 		Ui.text(meta, PHASE[o.phase][1], 12, C.good, true, false)
 	end
@@ -126,6 +131,7 @@ local function orderCard(parent: Instance, o: any, kind: string): Frame
 		g(f, { S(k) }, { ruby = false, hanSize = 12, color = C.muted })
 		g(f, segs, { hanSize = size or 18 })
 	end
+	field("餐廳", o.branchAddress or {}, 15)
 	field("地址", o.address)
 	field("客人", o.customer)
 	if o.note then
@@ -144,10 +150,9 @@ local function drawOrders(body: Instance)
 		if hint and hint ~= "" then
 			Ui.text(card, hint, 13, C.muted)
 		end
-		if o.phase == "accepted" or o.phase == "pickedUp" then
-			Ui.button(card, "出發  " .. (if o.phase == "accepted" then "Go to restaurant" else "Deliver to customer"), "primary", function()
-				Phone.close()
-				api.act("depart")
+		if o.phase == "toRestaurant" or o.phase == "toCustomer" then
+			Ui.button(card, "導航  Navigate", "primary", function()
+				Phone.show("map")
 			end, 1)
 		end
 		return
@@ -156,11 +161,7 @@ local function drawOrders(body: Instance)
 		local b = Ui.box(body, C.card, 12, 14)
 		Ui.list(b, 10)
 		g(b, { S("今天"), S("辛苦了"), P("！") }, { hanSize = 24 })
-		Ui.text(b, ("You've done %d deliveries today. Go home and sleep (rent %s is paid at night)."):format(prof.ordersPerDay, Ui.money(prof.rent)), 14, C.muted)
-		Ui.button(b, "回家  Go home", "primary", function()
-			Phone.close()
-			api.act("travel", "apartment")
-		end)
+		Ui.text(b, ("You've done %d deliveries today. Ride home and sleep (rent %s is paid at night)."):format(prof.ordersPerDay, Ui.money(prof.rent)), 14, C.muted)
 		return
 	end
 	local top = Ui.row(body, 8)
@@ -189,63 +190,74 @@ local function drawOrders(body: Instance)
 end
 
 -- ---------- 地圖 ----------
+local mapConn: RBXScriptConnection? = nil
+local function stopMap()
+	if mapConn then
+		mapConn:Disconnect()
+		mapConn = nil
+	end
+end
+
 local function drawMap(body: Instance)
-	local prof = ClientState.profile
+	stopMap()
+	local st = NavClient.state
+	-- next step, big, on top
+	local banner = Ui.box(body, Color3.fromHex("#1a73e8"), 12, 12)
+	Ui.list(banner, 4)
 	local holder = Ui.box(body)
 	holder.AutomaticSize = Enum.AutomaticSize.None
-	holder.Size = UDim2.new(1, 0, 0, 0)
-	local m = MapView.new(holder, {
-		routeIds = prof.routeIds,
-		from = prof.location,
-		to = prof.dest,
-		toLabel = prof.destLabel,
-		ctx = ctx,
-	})
-	-- square map that fills the width
+	holder.Size = UDim2.new(1, 0, 0, 300)
+	local m = MapView.new(holder, { ctx = ctx, view = 320, onWord = api.onWord })
 	local function fit()
-		holder.Size = UDim2.new(1, 0, 0, holder.AbsoluteSize.X)
+		holder.Size = UDim2.new(1, 0, 0, math.floor(holder.AbsoluteSize.X * 0.95))
 	end
 	holder:GetPropertyChangedSignal("AbsoluteSize"):Connect(fit)
 	task.defer(fit)
-	m.frame.Size = UDim2.fromScale(1, 1)
-	if prof.dest and prof.destMinutes then
-		local r = Ui.row(body, 6)
-		g(r, { S("目的地") }, { hanSize = 15, wrap = false })
-		g(r, prof.destLabel, { hanSize = 15, wrap = false })
-		Ui.text(r, ("· ~%d min"):format(prof.destMinutes), 13, C.muted, false, false)
-		local o = prof.order
-		if o and (o.phase == "accepted" or o.phase == "pickedUp") then
-			Ui.button(body, "出發  Go", "primary", function()
-				Phone.close()
-				api.act("depart")
-			end, 1)
+	local stepsBox = Ui.box(body, C.card, 10, 10)
+	Ui.list(stepsBox, 6)
+
+	local function drawSteps()
+		Ui.clear(banner)
+		Ui.list(banner, 4)
+		Ui.clear(stepsBox)
+		Ui.list(stepsBox, 6)
+		if not st.active or not st.steps then
+			g(banner, { S("你在這裡") }, { hanSize = 18, color = Color3.new(1, 1, 1) })
+			Ui.text(banner, "No route — accept an order in 飯到了 to get directions.", 13, Color3.new(1, 1, 1))
+			stepsBox.Visible = false
+			return
+		end
+		stepsBox.Visible = true
+		local steps = st.steps :: { any }
+		local cur = steps[st.stepIndex]
+		local dest = if st.targetKind == "restaurant" then "To the restaurant" else "To the customer"
+		if st.indoors then
+			Ui.text(banner, "Go outside to start the route.", 13, Color3.new(1, 1, 1))
+		end
+		g(banner, Navigation.stepSegs(cur, if cur.turn == "arrive" then nil else NavClient.shownDistance()), { hanSize = 22, color = Color3.new(1, 1, 1) })
+		Ui.text(banner, ("%s · %d m left"):format(dest, math.floor(st.left + 0.5)), 12, Color3.fromHex("#dbe8ff"))
+		for i, s in steps do
+			if i >= st.stepIndex then
+				local r = Ui.box(stepsBox)
+				Ui.list(r, 2)
+				g(r, Navigation.stepSegs(s), { hanSize = if i == st.stepIndex then 17 else 15, color = if i == st.stepIndex then C.text else C.muted })
+			end
 		end
 	end
-	local legend = Ui.row(body, 12)
-	for _, it in { { "#4ea3ff", "Home" }, { "#ffb020", "Restaurants" }, { "#b67cff", "Learning center" } } do
-		local t = Ui.text(legend, "● " .. it[2], 12, Color3.fromHex(it[1]), true, false)
-		t.TextColor3 = Color3.fromHex(it[1])
-	end
-	local o = prof.order
-	local busy = o and o.phase ~= "accepted" and o.phase ~= "pickedUp" and o.phase ~= "atRestaurant"
-	if not busy then
-		local tr = Ui.row(body, 8)
-		local home = Ui.button(tr, "回家 Home", "plain", function()
-			Phone.close()
-			api.act("travel", "apartment")
-		end)
-		home.Active = prof.location ~= "apartment"
-		home.AutoButtonColor = home.Active
-		home.TextTransparency = if home.Active then 0 else 0.5
-		local lcHere = prof.location == "learning-center-front" or prof.location == "learning-center"
-		local lc = Ui.button(tr, "城南華語中心 Learning center", "plain", function()
-			if not lcHere then
-				Phone.close()
-				api.act("travel", "learning-center")
-			end
-		end)
-		lc.TextTransparency = if lcHere then 0.5 else 0
-	end
+	drawSteps()
+	local unsub = NavClient.onChanged(function()
+		if body.Parent and current == "map" then
+			drawSteps()
+		end
+	end)
+	mapConn = RunService.RenderStepped:Connect(function()
+		if not body.Parent or current ~= "map" or not isOpen then
+			unsub()
+			stopMap()
+			return
+		end
+		m.update()
+	end)
 end
 
 -- ---------- 錢包 ----------
