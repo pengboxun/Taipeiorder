@@ -41,6 +41,10 @@ In Studio's command bar (server context, while playing):
 
 Tier 1 characters then show no reading; tapping a word shows `???` and a Peek button. The dev hook exists only when `RunService:IsStudio()`.
 
+## Big city version
+
+See `../docs/DESIGN-CITY.md` and `docs/HANDOFF-CITY.md`.
+
 ## Not ported yet
 
 Orders engine (`js/game/orders.js` makeBags etc.), pickup, delivery, cutscene, learning-center tests, shop, the 3D world, research logging. Order of work is in `docs/HANDOFF.md`.
