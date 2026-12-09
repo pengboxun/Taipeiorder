@@ -1,0 +1,1 @@
+"correctChoice is the handoff choice id at the door. \"floor\" (if set) means the note only fits an address on that floor. \"restaurants\" lists where the note makes sense (food-only notes skip Milkshack). Orders may also have no note (see orders.json noteChance)."

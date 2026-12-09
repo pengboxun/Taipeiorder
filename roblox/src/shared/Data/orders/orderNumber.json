@@ -1,0 +1,1 @@
+{"format":"#{letter}{n}","letters":["A","B","C"],"min":10,"max":99,"note":"Printed as a non-Chinese seg, e.g. {\"w\":\"#A17\"}."}

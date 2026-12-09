@@ -1,0 +1,1 @@
+"Furniture ids are passed to World.setFurniture(ids); vehicle ids to World.setVehicle(id). Prices in NT$."

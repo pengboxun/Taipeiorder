@@ -1,0 +1,1 @@
+{"base":"restaurant.payBase","perExtraLine":10,"perMapUnits":{"units":100,"ntd":5},"distanceFrom":"restaurant mapNode to address mapNode (shortest path over map edges)","min":60,"max":120,"multiplier":"license multiplier (applied after clamp)"}

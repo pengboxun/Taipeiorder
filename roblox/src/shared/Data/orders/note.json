@@ -1,0 +1,1 @@
+"Generator rules. SYSTEMS builds an order: pick restaurant (licenseRequired <= player license), address, note, items, options; then a printed slip; then 3-5 distractor slips that differ from the real slip by exactly ONE thing."
