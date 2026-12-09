@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[2]
 SRC = ROOT / "data"
 OUT = ROOT / "roblox" / "src" / "shared" / "Data"
 MAX_BYTES = 90_000          # target ceiling per generated file
-DATASETS = ["chars", "menu", "restaurants", "addresses", "orders", "notes", "shop"]
+DATASETS = ["chars", "menu", "restaurants", "addresses", "orders", "notes", "shop", "city"]
 
 def dump(p, v):
     p.parent.mkdir(parents=True, exist_ok=True)
@@ -68,6 +68,10 @@ def main():
         d = json.loads((SRC / f"{name}.json").read_text(encoding="utf-8"))
         if name == "chars":
             d = slim_chars(d)
+            nav = json.loads((SRC / "nav.json").read_text(encoding="utf-8"))   # tier 7: maps & directions
+            d["tiers"] = d["tiers"] + [nav["tier"]]
+            d["chars"].update(nav["chars"])
+            d["words"].update(nav["words"])
         for key, v in d.items():
             for fn, part in split_value(OUT, key, v):
                 dump(OUT / name / fn, part)
