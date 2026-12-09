@@ -10,7 +10,14 @@ local Data = require(Shared.Data)
 local Remotes = require(Shared.Remotes)
 local PlayerData = require(script.Parent.PlayerData)
 
+local World = require(script.Parent.World)
+
 local chars = Data.load("chars").chars :: { [string]: any }
+
+World.build()
+
+local Game = require(script.Parent.Game)
+Game.start()
 
 -- ---------- lifecycle ----------
 Players.PlayerAdded:Connect(function(player)
@@ -35,16 +42,13 @@ task.spawn(function()
 end)
 
 local function pushProfile(player: Player)
-	local prof = PlayerData.get(player)
-	if prof then
-		Remotes.ProfileChanged:FireClient(player, PlayerData.publicView(prof))
-	end
+	Game.push(player)
 end
 
 -- ---------- remotes ----------
 Remotes.GetProfile.OnServerInvoke = function(player)
-	local prof = PlayerData.get(player) or PlayerData.load(player)
-	return PlayerData.publicView(prof)
+	PlayerData.load(player)
+	return Game.view(player)
 end
 
 -- Client reports characters it displayed. Validate hard: unknown chars ignored, batch capped, rate-limited.

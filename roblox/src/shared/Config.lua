@@ -9,6 +9,15 @@ return {
 	LicenseMultipliers = { [0] = 1.0, 1.2, 1.5, 1.8, 2.2 },
 	StartingMoney = 300,
 	DailyRent = 150,
+	DayStart = 17 * 60, -- 17:00, the dinner rush (minutes after midnight)
+	OrdersPerDay = 8,
+	Licenses = {
+		{ level = 0, zh = "新手", en = "Rookie", mult = 1.0, perk = "Milkshack + Popcorn Chicken orders" },
+		{ level = 1, zh = "銅牌", en = "Bronze", mult = 1.2, perk = "Unlocks A-Ma Braised Pork Rice orders (higher pay)" },
+		{ level = 2, zh = "銀牌", en = "Silver", mult = 1.5, perk = "Night bonus after 21:00" },
+		{ level = 3, zh = "金牌", en = "Gold", mult = 1.8, perk = "Higher multiplier" },
+		{ level = 4, zh = "鑽石", en = "Diamond", mult = 2.2, perk = "Top multiplier" },
+	},
 
 	-- Tone colors (tones 1-4, 5 = neutral). Light = on dark panels, Dark = on light cards.
 	ToneColorsLight = {

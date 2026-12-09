@@ -60,15 +60,20 @@ def split_value(base, key, v):
         yield f"{key}.json", v
 
 def main():
-    if OUT.exists():
-        shutil.rmtree(OUT)
-    OUT.mkdir(parents=True)
+    # Clear only the generated dataset folders; Data/init.lua (the loader) is hand-written and lives here too.
+    OUT.mkdir(parents=True, exist_ok=True)
+    for name in DATASETS:
+        if (OUT / name).exists():
+            shutil.rmtree(OUT / name)
     report = []
     for name in DATASETS:
         d = json.loads((SRC / f"{name}.json").read_text(encoding="utf-8"))
         if name == "chars":
             d = slim_chars(d)
         for key, v in d.items():
+            if v is None:
+                # A ModuleScript returning nil makes require() throw; absent key reads as nil anyway.
+                continue
             for fn, part in split_value(OUT, key, v):
                 dump(OUT / name / fn, part)
                 report.append((f"{name}/{fn}", (OUT / name / fn).stat().st_size))

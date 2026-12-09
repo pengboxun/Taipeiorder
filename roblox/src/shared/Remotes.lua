@@ -4,8 +4,8 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 
 local NAMES = {
-	events = { "SeenChars", "ProfileChanged" },
-	functions = { "GetProfile", "Peek" },
+	events = { "SeenChars", "ProfileChanged", "Fade", "Ui" },
+	functions = { "GetProfile", "Peek", "Act" },
 }
 
 local folder: Folder
@@ -32,4 +32,7 @@ return {
 	ProfileChanged = folder:WaitForChild("ProfileChanged") :: RemoteEvent, -- server -> client: profile
 	GetProfile = folder:WaitForChild("GetProfile") :: RemoteFunction, -- client -> server: profile
 	Peek = folder:WaitForChild("Peek") :: RemoteFunction, -- client -> server: char -> ok, reading?
+	Fade = folder:WaitForChild("Fade") :: RemoteEvent, -- server -> client: true = fade to black, false = fade in
+	Ui = folder:WaitForChild("Ui") :: RemoteEvent, -- server -> client: (kind, data) open a screen / toast
+	Act = folder:WaitForChild("Act") :: RemoteFunction, -- client -> server: (action, ...) -> result table
 }

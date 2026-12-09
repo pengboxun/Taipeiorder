@@ -94,10 +94,11 @@ local function show(seg: any)
 		rl.FillDirection = Enum.FillDirection.Horizontal
 		rl.Padding = UDim.new(0, 10)
 		rl.VerticalAlignment = Enum.VerticalAlignment.Center
+		rl.SortOrder = Enum.SortOrder.LayoutOrder -- default sorts by Name, which put the Peek button first
 		rl.Parent = row
 
 		local reading = if locked then "???" elseif mode == "zhuyin" then ch.zy else ch.py
-		local t = text(row, ch.c .. "  " .. reading .. "  " .. (ch.en or ""), 16, ink, nil, 1)
+		local t = text(row, ch.c .. "  " .. (reading or "") .. "  " .. (ch.en or ""), 16, ink, nil, 1)
 		t.Size = UDim2.new(1, -90, 0, 0)
 
 		if locked then
@@ -145,4 +146,9 @@ local function show(seg: any)
 end
 
 GlossCard.show = show
+function GlossCard.hide()
+	if card then
+		(card :: Frame).Visible = false
+	end
+end
 return GlossCard
