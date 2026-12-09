@@ -2,7 +2,7 @@
 -- World: builds the Shida neighbourhood at server start and moves players between locations.
 -- Same API as CONTRACT-DELIVERY.md's window.World, made per-player for a multiplayer server:
 --   World.build()
---   World.goto(player, locationId, params?)   -- "apartment" | "shop:<id>" | "learning-center" | "alley:<addressId>"
+--   World.goto(player, locationId, params?)   -- "apartment" | "apartment-front" | "learning-center" | "learning-center-front" | "site:<addressId|restaurantId>"
 --   World.setFurniture(player, ids)            -- shop.json furniture ids
 --   World.setVehicle(player, id?)              -- cosmetic, parked next to you where you arrive
 --   World.Interacted:Connect(function(player, id, locationId) ... end)   -- ProximityPrompt triggers
@@ -16,10 +16,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Remotes = require(ReplicatedStorage.Shared.Remotes)
 local Build = require(script.Build)
 local Props = require(script.Props)
-local Layout = require(script.Layout)
-local City = require(script.City)
-local StreetBlock = require(script.StreetBlock)
-local Alley = require(script.Alley)
+local CityWorld = require(script.CityWorld)
 local Apartment = require(script.Apartment)
 local Classroom = require(script.Classroom)
 
@@ -30,14 +27,16 @@ World.Interacted = interacted.Event
 
 local root: Folder
 local spawns: { [string]: CFrame } = {}
-local alleyDoors: { [string]: { [number]: CFrame } } = {}
+local sites: { [string]: { door: CFrame, front: CFrame } } = {}
+local homeSpots: any = nil
 local rooms: { [Player]: Apartment.Room } = {}
 local roomSlots: { [number]: Player } = {}
 local locations: { [Player]: string } = {}
 local vehicles: { [Player]: { id: string?, model: Model? } } = {}
 local built = false
 
-local INTERIOR_ORIGIN = Vector3.new(3000, 200, 3000)
+-- Interiors (per-player rooms, classroom) sit south of the city footprint, out of sight.
+local INTERIOR_ORIGIN = Vector3.new(0, 300, 4200)
 
 local function tagPrompts(model: Instance, locationId: string, owner: Player?)
 	for _, d in model:GetDescendants() do
@@ -91,32 +90,15 @@ function World.build()
 	root.Name = "TaipeiWorld"
 	root.Parent = workspace
 
-	City.build(root)
-	task.wait()
-
-	local block = StreetBlock.build(root, Layout.shopBlock)
-	tagPrompts(block.model, "shop")
-	for id, cf in block.spawns do
-		if id == "learning-center" then
-			spawns["learning-center-front"] = cf
-		else
-			spawns["shop:" .. id] = cf
-		end
+	local city = CityWorld.build(root)
+	sites = city.sites
+	homeSpots = city.home
+	tagPrompts(root, "city")
+	spawns["apartment-front"] = city.home.front
+	spawns["learning-center-front"] = city.learning.door
+	for id, s in sites do
+		spawns["site:" .. id] = s.front
 	end
-
-	for i, site in Layout.alleys do
-		local a = Alley.build(root, site.frame, site.address)
-		local loc = "alley:" .. tostring(site.address.id)
-		tagPrompts(a.model, loc)
-		spawns[loc] = a.spawn
-		alleyDoors[tostring(site.address.id)] = a.doors
-		if i % 3 == 0 then
-			task.wait()
-		end
-	end
-
-	spawns["apartment-front"] = Apartment.buildFront(root, Layout.apartmentFront)
-	tagPrompts(root:FindFirstChild("ApartmentBuilding") :: Instance, "apartment-front")
 
 	local classroomSpawn = Classroom.build(root, CFrame.new(INTERIOR_ORIGIN + Vector3.new(-200, 0, 0)))
 	tagPrompts(root:FindFirstChild("Classroom") :: Instance, "learning-center")
@@ -128,7 +110,7 @@ function World.build()
 			parts += 1
 		end
 	end
-	print(("[World] built %d parts, %d alleys in %.2fs"):format(parts, #Layout.alleys, os.clock() - t0))
+	print(("[World] built %d parts in %.2fs"):format(parts, os.clock() - t0))
 
 	ProximityPromptService.PromptTriggered:Connect(function(prompt, player)
 		local id = prompt:GetAttribute("InteractId")
@@ -217,17 +199,20 @@ function World.location(player: Player): string?
 	return locations[player]
 end
 
-function World.doorSpot(addressId: string, number: number): CFrame?
-	local d = alleyDoors[addressId]
-	return d and d[number]
+-- Where a player stands to ring a door / use a restaurant: "site:<addressId|restaurantId>".
+function World.site(id: string): { door: CFrame, front: CFrame }?
+	return sites[id]
+end
+
+-- Home: { door, front, bike } (bike = parking spot on the lane, facing along it).
+function World.homeSpots(): any
+	return homeSpots
 end
 
 function World.goto(player: Player, locationId: string, params: any?): boolean
 	local target: CFrame?
 	if locationId == "apartment" then
 		target = roomFor(player).spawn
-	elseif string.sub(locationId, 1, 6) == "alley:" and params and params.address then
-		target = spawns["alley:" .. tostring(params.address.id)]
 	else
 		target = spawns[locationId]
 	end
