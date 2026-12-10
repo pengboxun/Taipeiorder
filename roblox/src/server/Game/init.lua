@@ -25,6 +25,9 @@ local Orders = require(script.Orders)
 local Deliver = require(script.Deliver)
 local Test = require(script.Test)
 local Log = require(script.Log)
+local Learn = require(script.Learn)
+local Mastery = require(script.Mastery)
+local Progression = require(Shared.Progression)
 
 local S, P = Seg.S, Seg.P
 local shop = Data.load("shop")
@@ -132,31 +135,11 @@ function Game.view(player: Player): any
 	for _, o in prof.offers do
 		table.insert(offers, Orders.view(o, prof.license))
 	end
-	local locked = {}
-	for _, r in Orders.restaurants do
-		if (tonumber(r.licenseRequired) or 0) > prof.license then
-			table.insert(locked, { name = Seg.asSegs(r.name), need = Orders.licenseInfo(r.licenseRequired).en, tier = r.licenseRequired })
-		end
-	end
-	local tiers = {}
-	for _, t in Test.tiers do
-		local p = Test.progress(prof, t)
-		table.insert(tiers, {
-			id = t.id,
-			name = t.name,
-			nameEn = t.nameEn,
-			chars = t.chars,
-			total = p.total,
-			ready = p.ready,
-			pct = p.pct,
-			eligible = p.eligible,
-			passed = p.passed,
-		})
-	end
 	base.day = prof.day
 	base.clock = prof.clock
 	base.rating = prof.rating
 	base.deliveriesToday = prof.deliveriesToday
+	base.totalDeliveries = prof.totalDeliveries
 	base.ordersPerDay = Config.OrdersPerDay
 	base.earnedToday = prof.earnedToday
 	base.licenseInfo = lic
@@ -166,10 +149,12 @@ function Game.view(player: Player): any
 	base.tx = prof.tx
 	base.order = prof.order and Orders.view(prof.order, prof.license) or nil
 	base.offers = offers
-	base.locked = locked
-	base.tiers = tiers
+	base.learn = Learn.view(prof)
+	base.stage = base.learn.stage
+	base.prefs = prof.prefs
+	base.placement = prof.placement
+	base.glossTaps = prof.glossTaps
 	base.location = s.location
-	base.testFee = Config.TestFee
 	base.rent = RENT
 	return base
 end
@@ -195,7 +180,13 @@ local function refreshOffers(player: Player, prof: any, manual: boolean)
 	if manual then
 		advance(prof, 5)
 	end
-	prof.offers = Orders.makeOffers(prof.license, placeOf(player))
+	Learn.ensure(prof)
+	local pol = Orders.policy(Learn.stage(prof))
+	local script = if prof.totalDeliveries < #Orders.SCRIPT then Orders.SCRIPT[prof.totalDeliveries + 1] else nil
+	prof.offers = Orders.makeOffers(pol, placeOf(player), nil, function(o)
+		local ok, unknown, pull = Learn.slipScore(prof, Orders.slipWords(o))
+		return (if ok then 0 else 10) + unknown * 5 - pull
+	end, script)
 	for _, o in prof.offers do
 		Log.event(player, "order_offer", { orderId = o.id, restaurantId = o.restaurantId, branchId = o.branchId, addressId = o.addressId, base = o.base, manual = manual })
 	end
@@ -244,6 +235,10 @@ local function openKiosk(player: Player, prof: any, branchId: string)
 		toast(player, nil, "You already ordered this one. Take it to the customer.")
 		return
 	end
+	if not o.branchRead then
+		o.branchRead = true
+		Learn.markSegs(o, CityMap.branchSegs(CityMap.restaurants[o.branchId]), o.branchId == branchId)
+	end
 	if o.branchId ~= branchId then
 		local want = CityMap.restaurants[o.branchId]
 		toast(player, Seg.concat({ S("這裡是") }, CityMap.branchSegs(b), { P("。"), S("不是這家"), P("！") }), "Wrong branch. Your order is at " .. want.nameEn .. ".", "bad")
@@ -270,6 +265,9 @@ local function submitCart(player: Player, prof: any, cart: any)
 		return { ok = false, empty = true }
 	end
 	o.cart = clean
+	for _, u in Orders.readingUses(o, clean) do
+		Learn.mark(o, u.words, u.correct)
+	end
 	o.phase = "toCustomer"
 	o.orderedAt = prof.clock
 	Log.event(player, "cart_submit", { orderId = o.id, lines = #clean.lines })
@@ -292,6 +290,10 @@ local function ringDoor(player: Player, prof: any, addressId: string)
 	if o.phase ~= "toCustomer" and o.phase ~= "atDoor" then
 		return
 	end
+	if not o.doorRead then
+		o.doorRead = true
+		Learn.markSegs(o, CityMap.addressSegs(CityMap.addresses[o.addressId], true), addressId == o.addressId)
+	end
 	if addressId ~= o.addressId then
 		local a = CityMap.addresses[addressId]
 		o.errors += 1
@@ -313,7 +315,10 @@ local function resolve(player: Player, prof: any): any
 	local worst, diffs = Orders.compare(o, o.cart)
 	local said, en = Orders.reaction(o, worst, diffs)
 	local took = os.time() - (o.acceptedT or os.time())
-	local pay = Orders.computePay(o, { verdict = worst, took = took, license = prof.license, clock = prof.clock })
+	local lk = o.lookups or {}
+	local prefs = prof.prefs or {}
+	local clean = { noPinyin = not lk.py and not prefs.ruby, noEnglish = not lk.en }
+	local pay = Orders.computePay(o, { verdict = worst, took = took, license = prof.license, clock = prof.clock, clean = clean })
 	local b = CityMap.restaurants[o.branchId]
 	addMoney(prof, pay.total, CityMap.segsText(CityMap.branchSegs(b)), "Delivery " .. o.number)
 	addRating(prof, pay.stars)
@@ -325,8 +330,29 @@ local function resolve(player: Player, prof: any): any
 		table.insert(kinds, d.kind .. ":" .. d.sev)
 	end
 	Log.event(player, "delivery_complete", { orderId = o.id, pay = pay.total, stars = pay.stars, verdict = worst, diffs = kinds, errors = o.errors, took = took })
+	local opened, used = Learn.apply(prof, o)
+	for _, u in used do
+		if not u.correct then
+			Log.event(player, "cart_error", { orderId = o.id, key = u.key })
+		end
+	end
+	local stageUp = nil
+	if #opened > 0 then
+		local last = opened[#opened]
+		local st = Progression.stage(last.stage)
+		local chars = {}
+		for _, w in opened do
+			for _, c in w.chars do
+				table.insert(chars, c)
+			end
+		end
+		stageUp = { stage = last.stage, en = st and st.en, skill = st and st.skill, newChars = chars, newStage = last.index == 1 }
+		Log.event(player, "wave_unlock", { stage = last.stage, wave = last.index, waves = prof.waves })
+	end
 	local lic = Orders.licenseInfo(prof.license)
 	local result = {
+		stageUp = stageUp,
+		missed = if #diffs > 0 then Orders.missedView(o, diffs) else nil,
 		verdict = worst,
 		say = said,
 		sayEn = en,
@@ -360,6 +386,10 @@ local function pressFloor(player: Player, prof: any, id: any)
 	end
 	ic.tried[id] = true
 	local correct = id == ic.right
+	if not o.floorRead then
+		o.floorRead = true
+		Learn.mark(o, { "樓" }, correct)
+	end
 	Log.event(player, "floor_attempt", { orderId = o.id, correct = correct, floor = id })
 	if not correct then
 		o.errors += 1
@@ -455,35 +485,44 @@ local function useVehicle(player: Player, prof: any, id: any)
 	return { ok = true }
 end
 
--- ---------- learning center ----------
+-- ---------- learning center: the optional licence exam ----------
+-- Available for a stage once 75% of its characters are hidden (Mastery.examReady). Built from words the
+-- player has actually used; free; failing costs nothing; passing upgrades the licence (pay multiplier).
 local function centerView(prof: any): any
-	local out = {}
-	for _, t in Test.tiers do
-		local p = Test.progress(prof, t)
-		table.insert(out, { id = t.id, name = t.name, nameEn = t.nameEn, total = p.total, ready = p.ready, pct = p.pct, eligible = p.eligible, passed = p.passed })
-	end
+	local lv = Learn.view(prof)
 	local lic = Orders.licenseInfo(prof.license)
-	return { tiers = out, fee = Config.TestFee, money = prof.money, licZh = lic.zh, licEn = lic.en, mult = lic.mult }
+	return { stages = lv.stages, stage = lv.stage, money = prof.money, licZh = lic.zh, licEn = lic.en, mult = lic.mult }
 end
 
-local function testStart(player: Player, prof: any, tierId: any, practice: any)
+local function usedChars(prof: any, stageId: number): { string }
+	local out = {}
+	for _, c in Progression.stageChars(stageId) do
+		if Mastery.strength(prof, c) > 0 or (prof.mastery[c] ~= nil) then
+			table.insert(out, c)
+		end
+	end
+	return out
+end
+
+local function testStart(player: Player, prof: any, stageId: any, _practice: any)
 	local s = session(player)
-	local t = typeof(tierId) == "number" and Test.tier(tierId)
-	if not t or s.test then
+	Learn.ensure(prof)
+	if typeof(stageId) ~= "number" or s.test or stageId > Learn.stage(prof) then
 		return { ok = false }
 	end
-	local isPractice = practice == true
-	if not isPractice then
-		local p = Test.progress(prof, t)
-		if not p.eligible or p.passed or prof.money < Config.TestFee then
-			return { ok = false }
-		end
-		addMoney(prof, -Config.TestFee, "報名費", "Test fee T" .. t.id)
+	if (prof.examsPassed or {})[tostring(stageId)] then
+		return { ok = false }
 	end
-	local items = Test.buildItems(t, prof.license, 18)
-	s.test = { tier = t, practice = isPractice, items = items, i = 1, answers = {} }
-	Log.event(player, "test_start", { tier = t.id, practice = isPractice, items = #items })
-	return { ok = true, practice = isPractice, tier = t.id, item = Test.itemView(items[1], 1, #items) }
+	if not Mastery.examReady(prof, Progression.stageChars(stageId)) then
+		return { ok = false }
+	end
+	local chars = usedChars(prof, stageId)
+	local st = Progression.stage(stageId)
+	local t = { id = stageId, name = { S("考試") }, nameEn = st and st.en or "Exam", chars = chars }
+	local items = Test.buildItems(t, prof.license, 14)
+	s.test = { tier = t, practice = false, items = items, i = 1, answers = {} }
+	Log.event(player, "test_start", { stage = stageId, items = #items })
+	return { ok = true, practice = false, tier = stageId, item = Test.itemView(items[1], 1, #items) }
 end
 
 local function testFinish(player: Player, prof: any, s: Session): any
@@ -500,10 +539,11 @@ local function testFinish(player: Player, prof: any, s: Session): any
 	local t = st.tier
 	Log.event(player, "test_result", { tier = t.id, practice = st.practice, score = score, correct = correct, total = #st.answers, passed = passed and not st.practice })
 	local newLevel = nil
-	if passed and not st.practice and not prof.passedTiers[tostring(t.id)] then
-		prof.passedTiers[tostring(t.id)] = true
+	prof.examsPassed = prof.examsPassed or {}
+	if passed and not st.practice and not prof.examsPassed[tostring(t.id)] then
+		prof.examsPassed[tostring(t.id)] = true
 		local n = 0
-		for _ in prof.passedTiers do
+		for _ in prof.examsPassed do
 			n += 1
 		end
 		prof.license = math.min(#Config.Licenses - 1, n)
@@ -532,7 +572,7 @@ local function testFinish(player: Player, prof: any, s: Session): any
 		passed = passed,
 		practice = st.practice,
 		newLevel = newLevel,
-		lockedChars = if newLevel then t.chars else nil,
+		lockedChars = nil,
 		wrong = wrong,
 	}
 end
@@ -594,6 +634,51 @@ local ACTIONS: { [string]: (Player, any, ...any) -> any } = {
 	end,
 	testStart = testStart,
 	testAnswer = testAnswer,
+	-- the shop assistant reads the cart back before it is placed (stages 0-4)
+	readBack = function(_p, prof, cart)
+		local o = prof.order
+		if not o or o.phase ~= "ordering" then
+			return { ok = false }
+		end
+		local clean = Orders.sanitizeCart(o.restaurantId, cart)
+		if not clean or #clean.lines == 0 then
+			return { ok = false }
+		end
+		return { ok = true, lines = Orders.readBack(o.restaurantId, clean) }
+	end,
+	-- first-run placement (docs/PROGRESSION.md "Placement"): sets the starting scaffold
+	placement = function(p, prof, ans)
+		if typeof(ans) ~= "table" then
+			return { ok = false }
+		end
+		local reads = if ans.reads == "yes" or ans.reads == "some" or ans.reads == "no" then ans.reads else "no"
+		local script = if ans.script == "zhuyin" or ans.script == "pinyin" or ans.script == "none" then ans.script else "none"
+		local heritage = ans.heritage == true
+		prof.placement = { reads = reads, script = script, heritage = heritage, t = os.time() }
+		prof.prefs = prof.prefs or {}
+		prof.prefs.script = if script == "zhuyin" then "zhuyin" else "pinyin"
+		prof.prefs.heritage = heritage
+		Log.event(p, "placement", { reads = reads, script = script, heritage = heritage })
+		return { ok = true }
+	end,
+	-- reading-aid toggles (settings, the one-time tone-colour offer)
+	prefs = function(p, prof, change)
+		if typeof(change) ~= "table" then
+			return { ok = false }
+		end
+		prof.prefs = prof.prefs or {}
+		for _, k in { "ruby", "tones", "toneOffered", "heritage" } do
+			if typeof(change[k]) == "boolean" and prof.prefs[k] ~= change[k] then
+				prof.prefs[k] = change[k]
+				Log.event(p, "layer_toggle", { layer = k, on = change[k] })
+			end
+		end
+		if change.script == "pinyin" or change.script == "zhuyin" then
+			prof.prefs.script = change.script
+			Log.event(p, "layer_toggle", { layer = "script", value = change.script })
+		end
+		return { ok = true }
+	end,
 	testQuit = function(p)
 		session(p).test = nil -- the fee is not refunded (same as closing the tab on the web)
 		return { ok = true }
@@ -622,6 +707,35 @@ Remotes.Act.OnServerInvoke = function(player: Player, action: any, ...: any)
 	Game.push(player)
 	return res
 end
+
+-- Gloss taps and look-ups: free, logged, and they forfeit the clean-read bonus for the current job.
+local lastLookup: { [Player]: { t: number, n: number } } = {}
+Remotes.Lookup.OnServerEvent:Connect(function(player: Player, w: any, kind: any)
+	local prof = PlayerData.get(player)
+	if not prof or typeof(w) ~= "string" or #w > 40 or (kind ~= "en" and kind ~= "py") then
+		return
+	end
+	-- budget of 20 look-ups per 5 s (a card sends "en" and "py" together, so no per-call gap)
+	local now = os.clock()
+	local b = lastLookup[player]
+	if not b or now - b.t > 5 then
+		b = { t = now, n = 0 }
+		lastLookup[player] = b
+	end
+	b.n += 1
+	if b.n > 20 then
+		return
+	end
+	if kind == "en" then
+		prof.glossTaps = (prof.glossTaps or 0) + 1
+	end
+	local o = prof.order
+	if o then
+		o.lookups = o.lookups or {}
+		o.lookups[kind] = true
+	end
+	Log.event(player, if kind == "en" then "gloss_tap" else "lookup", { w = w, orderId = o and o.id })
+end)
 
 -- ---------- world prompts ----------
 local function onInteract(player: Player, id: string)
@@ -662,7 +776,7 @@ World.Interacted:Connect(function(player, id, _loc)
 end)
 
 -- DEV ONLY (Studio): fire a world prompt from a test script, e.g. DevInteract:Invoke(player, "kiosk:<id>").
--- Prompts can't be triggered from Studio's command tools. Remove with DevPassTier before publishing.
+-- Prompts can't be triggered from Studio's command tools. Remove with DevSetStage before publishing.
 if game:GetService("RunService"):IsStudio() then
 	local dev = Instance.new("BindableFunction")
 	dev.Name = "DevInteract"
@@ -675,6 +789,39 @@ if game:GetService("RunService"):IsStudio() then
 		return true
 	end
 	dev.Parent = game:GetService("ServerStorage")
+
+	-- DEV ONLY (Studio): jump to a stage. Every earlier wave's characters get strength 2 (enough to have
+	-- unlocked the next wave) and the scripted first jobs are skipped. DevSetStage:Invoke(player, 2)
+	local setStage = Instance.new("BindableFunction")
+	setStage.Name = "DevSetStage"
+	setStage.OnInvoke = function(player: Player, stage: number)
+		local prof = PlayerData.get(player)
+		if not prof or typeof(stage) ~= "number" then
+			return false
+		end
+		Learn.ensure(prof)
+		local target = 1
+		for i, w in Progression.waves do
+			if w.stage == stage and w.index == 1 then
+				target = i
+			end
+		end
+		for i = 1, target - 1 do
+			for _, c in Progression.waves[i].chars do
+				local r = prof.mastery[c] or { s = 0, d = {}, at = 0 }
+				r.s = math.max(r.s, 2)
+				prof.mastery[c] = r
+			end
+		end
+		prof.waves = target
+		prof.totalDeliveries = math.max(prof.totalDeliveries, #Orders.SCRIPT)
+		if not prof.order then
+			refreshOffers(player, prof, false)
+		end
+		Game.push(player)
+		return Learn.stage(prof)
+	end
+	setStage.Parent = game:GetService("ServerStorage")
 end
 
 -- ---------- the clock runs while you play ----------

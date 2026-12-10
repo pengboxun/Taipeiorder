@@ -9,6 +9,7 @@ local Config = require(Shared.Config)
 local Data = require(Shared.Data)
 local Remotes = require(Shared.Remotes)
 local PlayerData = require(script.Parent.PlayerData)
+local Log = require(script.Parent.Game.Log)
 
 local World = require(script.Parent.World)
 
@@ -26,7 +27,13 @@ end)
 for _, p in Players:GetPlayers() do
 	task.spawn(PlayerData.load, p)
 end
-Players.PlayerRemoving:Connect(PlayerData.release)
+Players.PlayerRemoving:Connect(function(player)
+	local prof = PlayerData.get(player)
+	if prof then -- orders-to-dropout
+		Log.event(player, "session_end", { orders = prof.totalDeliveries, orderSeq = prof.orderSeq, waves = prof.waves })
+	end
+	PlayerData.release(player)
+end)
 game:BindToClose(function()
 	for _, p in Players:GetPlayers() do
 		PlayerData.save(p)
@@ -73,48 +80,12 @@ Remotes.SeenChars.OnServerEvent:Connect(function(player, list)
 			break
 		end
 		if typeof(c) == "string" and chars[c] then
+			if not prof.seen[c] then
+				Log.event(player, "first_exposure", { char = c })
+			end
 			prof.seen[c] = (prof.seen[c] or 0) + 1
 		end
 	end
 end)
-
--- Peek: pay NT$5, get the reading of a *passed* character once.
-Remotes.Peek.OnServerInvoke = function(player, c)
-	if typeof(c) ~= "string" or not chars[c] then
-		return false, nil
-	end
-	local prof = PlayerData.get(player)
-	if not prof then
-		return false, nil
-	end
-	if prof.peeked[c] then
-		return true, chars[c]
-	end
-	if prof.money < Config.PeekCost then
-		return false, nil
-	end
-	prof.money -= Config.PeekCost
-	prof.peeked[c] = true
-	pushProfile(player)
-	return true, chars[c]
-end
-
--- DEV ONLY: pretend a tier is passed so the pinyin-lock UI can be tested without the real test.
--- Remove before publishing. Studio-only guard below.
-local RunService = game:GetService("RunService")
-if RunService:IsStudio() then
-	local dev = Instance.new("BindableFunction")
-	dev.Name = "DevPassTier"
-	dev.Parent = script
-	dev.OnInvoke = function(player: Player, tier: number)
-		local prof = PlayerData.get(player)
-		if prof then
-			prof.passedTiers[tostring(tier)] = true
-			prof.license = math.min(4, prof.license + 1)
-			pushProfile(player)
-		end
-	end
-	print("[Main] Dev tools on (Studio only).")
-end
 
 print("[Main] Taipei Order server ready")

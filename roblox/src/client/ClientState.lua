@@ -1,16 +1,16 @@
 --!strict
--- Mirrors the server view (Game.view) on the client and answers "should this character show a reading?".
+-- Mirrors the server view (Game.view) on the client and answers "how should this character be shown?".
+-- Reading layers come from the server's mastery table (profile.learn.layers: key -> "faint" | "hidden").
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
-local Data = require(Shared.Data)
 local Remotes = require(Shared.Remotes)
-
-local chars = Data.load("chars").chars :: { [string]: any }
+local Progression = require(Shared.Progression)
 
 local State = {
-	profile = { money = 0, license = 0, seen = {}, passedTiers = {}, peeked = {}, consented = false, offers = {}, tx = {}, tiers = {} } :: any,
-	mode = "pinyin" :: string, -- "pinyin" | "zhuyin" | "off"
-	tones = true, -- tone colors on/off
+	profile = { money = 0, license = 0, seen = {}, consented = false, offers = {}, tx = {}, learn = { stage = 0, layers = {}, strength = {}, stages = {} }, prefs = {} } :: any,
+	mode = "pinyin" :: string, -- "pinyin" | "zhuyin" (from prefs.script)
+	ruby = false, -- readings above characters (a setting from Stage 2; off at the start)
+	loaded = false,
 }
 local listeners: { [number]: () -> () } = {}
 local nextId = 0
@@ -31,26 +31,60 @@ local function fire()
 	end
 end
 
-function State.setMode(m: string)
-	State.mode = m
-	fire()
+local function absorb(prof: any)
+	State.profile = prof
+	local prefs = prof.prefs or {}
+	State.mode = if prefs.script == "zhuyin" then "zhuyin" else "pinyin"
+	State.ruby = prefs.ruby == true
+	State.loaded = true
 end
 
-function State.setTones(on: boolean)
-	State.tones = on
-	fire()
+function State.stage(): number
+	local l = State.profile.learn
+	return (l and l.stage) or 0
 end
 
--- Passed characters hide their reading, unless peeked this session.
-function State.isLocked(c: string): boolean
-	local info = chars[c]
-	if not info then
-		return false
+function State.prefs(): any
+	return State.profile.prefs or {}
+end
+
+-- "full" | "faint" | "hidden" for character c of word w.
+function State.layer(w: string, c: string): string
+	local l = State.profile.learn
+	local layers = (l and l.layers) or {}
+	return layers[Progression.layerKey(w, c)] or "full"
+end
+
+-- Is every character of this word in an unlocked stage wave?
+function State.knowsChars(w: string): boolean
+	local unlocked = Progression.unlocked((State.profile.learn and State.profile.learn.waves) or 1)
+	for _, c in Progression.hanChars(w) do
+		if not unlocked[c] then
+			return false
+		end
 	end
-	if State.profile.peeked[c] then
-		return false
+	return true
+end
+
+-- Change reading aids on the server (it logs the toggle) and redraw now.
+function State.setPrefs(change: { [string]: any })
+	local prefs = table.clone(State.profile.prefs or {})
+	for k, v in change do
+		prefs[k] = v
 	end
-	return State.profile.passedTiers[tostring(info.tier)] == true
+	State.profile.prefs = prefs
+	absorb(State.profile)
+	fire()
+	task.spawn(function()
+		pcall(function()
+			Remotes.Act:InvokeServer("prefs", change)
+		end)
+	end)
+end
+
+-- Tell the server a word was looked up ("en" = card opened, "py" = reading shown). Free; logged.
+function State.lookup(w: string, kind: string)
+	Remotes.Lookup:FireServer(w, kind)
 end
 
 function State.refresh()
@@ -58,13 +92,13 @@ function State.refresh()
 		return Remotes.GetProfile:InvokeServer()
 	end)
 	if ok and prof then
-		State.profile = prof
+		absorb(prof)
 		fire()
 	end
 end
 
 Remotes.ProfileChanged.OnClientEvent:Connect(function(prof)
-	State.profile = prof
+	absorb(prof)
 	fire()
 end)
 

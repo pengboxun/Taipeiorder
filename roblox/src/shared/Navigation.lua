@@ -259,6 +259,41 @@ function Navigation.stepSegs(s: Step, dist: number?): { any }
 	return out
 end
 
+-- English versions for the stages before directions are taught (docs/PROGRESSION.md: Stage 5 teaches
+-- 左轉 / 直走 / 公尺). Street names stay as tappable Chinese name chunks.
+local VERB_EN = { left = "turn left", right = "turn right", uturn = "make a U-turn", straight = "go straight" }
+
+function Navigation.stepEn(s: Step, dist: number?): { any }
+	local n = dist or s.dist
+	if s.turn == "arrive" then
+		return { Seg.P("Arrive") }
+	end
+	if s.turn == "start" then
+		return { Seg.P(("Go %d m"):format(n)) }
+	end
+	local out = { Seg.P(VERB_EN[s.turn] and (string.upper(string.sub(VERB_EN[s.turn], 1, 1)) .. string.sub(VERB_EN[s.turn], 2)) or "Go") , Seg.P(" onto ") }
+	for _, x in CityMap.entSegs(s.ent :: string, false) do
+		table.insert(out, x)
+	end
+	table.insert(out, Seg.P((", %d m"):format(n)))
+	return out
+end
+
+function Navigation.bannerEn(steps: { Step }, i: number, dist: number): { any }
+	local cur, nxt = steps[i], steps[i + 1]
+	if not cur or cur.turn == "arrive" or not nxt then
+		return Navigation.stepEn(cur or steps[#steps], dist)
+	end
+	if nxt.turn == "arrive" then
+		return { Seg.P(("In %d m, arrive"):format(dist)) }
+	end
+	local out = { Seg.P(("In %d m, %s onto "):format(dist, VERB_EN[nxt.turn] or "go")) }
+	for _, x in CityMap.entSegs(nxt.ent :: string, false) do
+		table.insert(out, x)
+	end
+	return out
+end
+
 -- Live banner text, the way a phone reads it while you ride: how far to go on this street, then the
 -- next manoeuvre. "直走190公尺，然後右轉進入泰順街" / "直走40公尺，然後抵達目的地".
 -- `dist` is the live distance left on the current step. Falls back to stepSegs at the destination.

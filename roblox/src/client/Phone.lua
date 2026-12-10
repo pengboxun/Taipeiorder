@@ -18,6 +18,7 @@ local GlossText = require(script.Parent.GlossText)
 local MapView = require(script.Parent.MapView)
 local NavClient = require(script.Parent.NavClient)
 local Navigation = require(Shared.Navigation)
+local Progression = require(Shared.Progression)
 local Ui = require(script.Parent.Ui)
 
 local S, P = Seg.S, Seg.P
@@ -34,15 +35,23 @@ local COL = {
 	blueDark = Color3.fromHex("#1253b5"),
 }
 
+-- stage: when the app appears (docs/PROGRESSION.md: the first screen is stripped to orders + map);
+-- zhStage: when its label switches from English to Chinese (app chrome stays English until then).
 local APPS = {
-	{ id = "orders", zh = "飯到了", en = "Orders", color = Color3.fromHex("#ff6a2b"), glyph = "飯" },
-	{ id = "map", zh = "地圖", en = "Map", color = Color3.fromHex("#2f9e6b"), glyph = "圖" },
-	{ id = "wallet", zh = "錢包", en = "Wallet", color = Color3.fromHex("#d49a1f"), glyph = "錢" },
-	{ id = "chars", zh = "漢字", en = "Characters", color = Color3.fromHex("#c0392b"), glyph = "字" },
-	{ id = "license", zh = "執照", en = "License", color = Color3.fromHex("#3a6fd8"), glyph = "照" },
-	{ id = "shop", zh = "購物", en = "Shop", color = Color3.fromHex("#8e44ad"), glyph = "買" },
-	{ id = "settings", zh = "設定", en = "Settings", color = Color3.fromHex("#5d6778"), glyph = "設" },
+	{ id = "orders", zh = "飯到了", en = "Orders", color = Color3.fromHex("#ff6a2b"), glyph = "飯", icon = "O", stage = 0, zhStage = 5 },
+	{ id = "map", zh = "地圖", en = "Map", color = Color3.fromHex("#2f9e6b"), glyph = "圖", icon = "M", stage = 0, zhStage = 4 },
+	{ id = "wallet", zh = "錢包", en = "Wallet", color = Color3.fromHex("#d49a1f"), glyph = "錢", icon = "$", stage = 1, zhStage = 3 },
+	{ id = "chars", zh = "漢字", en = "Progress", color = Color3.fromHex("#c0392b"), glyph = "字", icon = "字", stage = 2, zhStage = 3 },
+	{ id = "license", zh = "執照", en = "License", color = Color3.fromHex("#3a6fd8"), glyph = "照", icon = "★", stage = 3, zhStage = 4 },
+	{ id = "shop", zh = "購物", en = "Shop", color = Color3.fromHex("#8e44ad"), glyph = "買", icon = "⌂", stage = 3, zhStage = 4 },
+	{ id = "settings", zh = "設定", en = "Settings", color = Color3.fromHex("#5d6778"), glyph = "設", icon = "設", stage = 2, zhStage = 3 },
 }
+local function appOpen(a: any): boolean
+	return ClientState.stage() >= a.stage
+end
+local function appZh(a: any): boolean
+	return ClientState.stage() >= a.zhStage
+end
 
 local PHASE: { [string]: { string } } = {
 	toRestaurant = { "Ride to the restaurant", "Follow 地圖 (the map). At the shop, use the order kiosk (E)." },
@@ -420,9 +429,10 @@ local function orderCard(parent: Instance, o: any, kind: string): Frame
 	-- pills: number · distances · phase
 	local meta = wrapRow(cardF, 6)
 	pill(meta, o.number, COL.inset, C.accent)
+	local early = ClientState.stage() < 3 -- docs/PROGRESSION.md: strip the first screens
 	if o.toShop then
-		pill(meta, ("店 %d m"):format(o.toShop), COL.inset, C.text)
-		pill(meta, ("客 %d m"):format(o.toCustomer or 0), COL.inset, C.text)
+		pill(meta, (if early then "shop %d m" else "店 %d m"):format(o.toShop), COL.inset, C.text)
+		pill(meta, (if early then "customer %d m" else "客 %d m"):format(o.toCustomer or 0), COL.inset, C.text)
 	else
 		pill(meta, o.km .. " km", COL.inset, C.text)
 	end
@@ -439,10 +449,14 @@ local function orderCard(parent: Instance, o: any, kind: string): Frame
 	stroke(items, WHITE, 1, 0.94)
 	Ui.list(items, 6)
 	for _, l in o.lines do
-		g(items, l, { hanSize = 19 })
+		g(items, l, { hanSize = 19, highlight = o.tapHint })
 	end
 	if o.opts then
 		g(items, o.opts, { hanSize = 17 })
+	end
+	if o.tapHint then
+		local h = Ui.text(cardF, "New word! Tap the glowing word to hear it and see what it means.", 13, C.gold, true)
+		h.LayoutOrder = Ui.nextOrder()
 	end
 
 	local function field(k: string, segs: { any }, size: number?)
@@ -458,9 +472,16 @@ local function orderCard(parent: Instance, o: any, kind: string): Frame
 		g(kr, { S(k) }, { ruby = false, hanSize = 12, color = C.muted, wrap = false })
 		g(f, segs, { hanSize = size or 18 })
 	end
-	field("餐廳", o.branchAddress or {}, 15)
-	field("地址", o.address)
-	field("客人", o.customer)
+	if early then
+		local f = Ui.box(cardF)
+		Ui.list(f, 3)
+		Ui.text(f, "Deliver to", 12, C.muted, true)
+		g(f, o.address, { hanSize = 18 })
+	else
+		field("餐廳", o.branchAddress or {}, 15)
+		field("地址", o.address)
+		field("客人", o.customer)
+	end
 	if o.note then
 		field("備註", o.note)
 	end
@@ -499,12 +520,15 @@ local function drawOrders(body: Instance)
 	top.Size = UDim2.new(1, 0, 0, 0)
 	local left = Ui.row(top, 8)
 	Ui.pad(left, 8, 4, 0, 4)
-	g(left, { S("新訂單") }, { hanSize = 16, wrap = false })
+	if ClientState.stage() >= 3 then
+		g(left, { S("新訂單") }, { hanSize = 16, wrap = false })
+	end
 	Ui.text(left, "NEW ORDERS", 11, C.muted, true, false)
 	local refresh = Ui.button(top, "換一批 +5 min", "plain", function()
 		ctx = GlossText.newView("phone:orders")
 		api.act("refresh")
 	end)
+	refresh.Visible = ClientState.stage() >= 1 and (prof.totalDeliveries or 0) >= 3
 	refresh.AnchorPoint = Vector2.new(1, 0)
 	refresh.Position = UDim2.new(1, 0, 0, 2)
 	refresh.Size = UDim2.fromOffset(0, 32)
@@ -522,14 +546,6 @@ local function drawOrders(body: Instance)
 		primary(cardF, "接單  Accept", function()
 			api.act("accept", off.id)
 		end)
-	end
-	for _, l in prof.locked or {} do
-		local b = card(body, COL.card, 14, 6)
-		b.BackgroundTransparency = 0.45
-		local r = Ui.row(b, 8)
-		pill(r, "LOCKED", COL.inset, C.muted, 11)
-		g(r, l.name, { hanSize = 17, wrap = false })
-		Ui.text(b, ("Needs a %s license (pass tier %d at the learning center)."):format(l.need, l.tier), 13, C.muted)
 	end
 end
 
@@ -585,7 +601,8 @@ local function drawMap(body: Instance)
 		if st.indoors then
 			Ui.text(right, "Go outside to start the route.", 12, Color3.fromHex("#dbe8ff"))
 		end
-		g(right, if cur.turn == "arrive" then Navigation.stepSegs(cur) else Navigation.bannerSegs(steps, st.stepIndex, NavClient.shownDistance()), { hanSize = 21, color = WHITE })
+		local en = ClientState.stage() < 5
+		g(right, if cur.turn == "arrive" then (if en then Navigation.stepEn(cur) else Navigation.stepSegs(cur)) elseif en then Navigation.bannerEn(steps, st.stepIndex, NavClient.shownDistance()) else Navigation.bannerSegs(steps, st.stepIndex, NavClient.shownDistance()), { hanSize = 21, color = WHITE })
 		Ui.text(right, ("%s · %d m left"):format(dest, math.floor(st.left + 0.5)), 12, Color3.fromHex("#dbe8ff"))
 		for i, s in steps do
 			if i >= st.stepIndex then
@@ -601,7 +618,7 @@ local function drawMap(body: Instance)
 				Ui.corner(ic, 14)
 				local tb = Ui.box(rr)
 				tb.Size = UDim2.new(1, -40, 0, 0)
-				g(tb, Navigation.stepSegs(s), { hanSize = if isCur then 17 else 15, color = if isCur then C.text else C.muted })
+				g(tb, if ClientState.stage() < 5 then Navigation.stepEn(s) else Navigation.stepSegs(s), { hanSize = if isCur then 17 else 15, color = if isCur then C.text else C.muted })
 			end
 		end
 	end
@@ -664,60 +681,59 @@ local TILE = {
 }
 local function drawChars(body: Instance)
 	local prof = ClientState.profile
-	local seen, passed = 0, 0
-	for _, n in prof.seen or {} do
-		if n > 0 then
-			seen += 1
-		end
+	local learn = prof.learn or {}
+	local strength = learn.strength or {}
+	local unlocked = Progression.unlocked(learn.waves or 1)
+	local known, hidden = 0, 0
+	for _, st in learn.stages or {} do
+		known += st.known
+		hidden += st.hidden
 	end
-	for _, t in prof.tiers or {} do
-		if t.passed then
-			passed += #t.chars
-		end
-	end
-	statTiles(body, { { seen, "seen", C.text }, { passed, "passed", C.good } })
+	statTiles(body, { { known, "known", C.text }, { hidden, "mastered", C.good } })
+	Ui.text(body, "Characters grow stronger when you read them right in real jobs. Mastered ones lose their reading (tap a word to see it again, free).", 12, C.muted)
 	local legend = wrapRow(body, 6)
-	for _, it in { { TILE.new, "new" }, { TILE.once, "seen 1×" }, { TILE.twice, "seen 2×+" }, { TILE.passed, "passed" } } do
+	for _, it in { { TILE.new, "new" }, { TILE.once, "learning" }, { TILE.twice, "known" }, { TILE.passed, "mastered" } } do
 		pill(legend, it[2], it[1], C.text, 11)
 	end
-	for _, t in prof.tiers or {} do
+	for _, st in learn.stages or {} do
+		if not st.unlocked then
+			continue
+		end
 		local sec = card(body, COL.card, 14, 8)
 		local hr = Ui.row(sec, 8)
-		pill(hr, "T" .. t.id, Color3.fromHex("#3a1d12"), C.accent, 12)
-		g(hr, t.name, { ruby = false, hanSize = 15, wrap = false })
-		if t.passed then
-			pill(hr, "已通過", Color3.fromHex("#183a2a"), C.good, 11)
-		elseif t.eligible then
-			pill(hr, "Test ready", Color3.fromHex("#183a2a"), C.good, 11)
-		else
-			Ui.text(hr, ("%d%%"):format(math.round(t.pct * 100)), 12, C.muted, true, false)
+		pill(hr, "Stage " .. st.id, Color3.fromHex("#3a1d12"), C.accent, 12)
+		Ui.text(hr, st.en, 14, C.text, true, false)
+		if st.passed then
+			pill(hr, "exam passed", Color3.fromHex("#183a2a"), C.good, 11)
+		elseif st.examReady then
+			pill(hr, "Exam ready", Color3.fromHex("#183a2a"), C.good, 11)
 		end
-		progress(sec, t.pct, 0.75)
+		Ui.text(sec, st.skill, 12, C.muted)
+		progress(sec, if st.total > 0 then st.hidden / st.total else 0, 0.75)
 		local grid = Ui.box(sec)
 		local gl = Instance.new("UIGridLayout")
 		gl.CellSize = UDim2.fromOffset(40, 48)
 		gl.CellPadding = UDim2.fromOffset(5, 5)
 		gl.SortOrder = Enum.SortOrder.LayoutOrder
 		gl.Parent = grid
-		for i, c in t.chars do
-			local n = (prof.seen or {})[c] or 0
-			local col = if t.passed then TILE.passed elseif n >= 2 then TILE.twice elseif n > 0 then TILE.once else TILE.new
+		for i, c in Progression.stageChars(st.id) do
+			if not unlocked[c] then
+				continue
+			end
+			local n = strength[c] or 0
+			local layer = ClientState.layer(c, c)
+			local col = if layer == "hidden" then TILE.passed elseif n >= 2 then TILE.twice elseif n > 0 then TILE.once else TILE.new
 			local tile = Instance.new("TextButton")
 			tile.Text = ""
 			tile.AutoButtonColor = true
 			tile.BackgroundColor3 = col
 			tile.LayoutOrder = i
 			Ui.corner(tile, 9)
-			stroke(tile, WHITE, 1, if n > 0 or t.passed then 0.82 else 0.92)
+			stroke(tile, WHITE, 1, if n > 0 then 0.82 else 0.92)
 			local l = Ui.text(tile, c, 22, C.text, false, false)
 			l.Font = Enum.Font.GothamMedium
 			l.AnchorPoint = Vector2.new(0.5, 0.5)
 			l.Position = UDim2.fromScale(0.5, 0.45)
-			if n > 0 then
-				local cnt = Ui.text(tile, tostring(math.min(99, n)), 9, C.muted, true, false)
-				cnt.AnchorPoint = Vector2.new(1, 1)
-				cnt.Position = UDim2.new(1, -4, 1, -2)
-			end
 			tile.Activated:Connect(function()
 				local d = charsDict[c] or {}
 				api.onWord({ w = c, py = d.py, zy = d.zy, en = d.en, chars = { { c = c, py = d.py, zy = d.zy, tone = d.tone, en = d.en } } })
@@ -760,27 +776,19 @@ local function drawLicense(body: Instance)
 		local p = Ui.text(row, l.perk, 12, if l.level <= lic.level then C.text else C.muted, false, false)
 		p.TextWrapped = true
 	end
-	h3(body, nil, "Next test")
-	local nextTier
-	for _, t in prof.tiers or {} do
-		if not t.passed then
-			nextTier = t
+	h3(body, nil, "Licence exam")
+	local b = card(body, COL.card, 14, 8)
+	local ready
+	for _, st in (prof.learn and prof.learn.stages) or {} do
+		if st.examReady and not st.passed then
+			ready = st
 			break
 		end
 	end
-	if not nextTier then
-		local b = card(body)
-		Ui.text(b, "All tiers passed!", 14, C.good, true)
+	if ready then
+		Ui.text(b, ("Stage %d (%s) is ready: take the free exam at the learning center on 龍泉街. Passing upgrades your licence; failing costs nothing."):format(ready.id, ready.en), 13, C.good)
 	else
-		local b = card(body, COL.card, 14, 8)
-		local hr = Ui.row(b, 8)
-		pill(hr, "T" .. nextTier.id, Color3.fromHex("#3a1d12"), C.accent, 12)
-		g(hr, nextTier.name, { ruby = false, hanSize = 15, wrap = false })
-		Ui.text(hr, nextTier.nameEn, 12, C.muted, false, false)
-		progress(b, nextTier.pct, 0.75)
-		Ui.text(b, if nextTier.eligible
-			then ("Eligible! Take it at the learning center (龍泉街). Fee %s."):format(Ui.money(prof.testFee or 100))
-			else ("%d/%d characters seen 2+ times — need 75%% (%d)."):format(nextTier.ready, nextTier.total, math.ceil(nextTier.total * 0.75)), 13, C.muted)
+		Ui.text(b, "An exam opens for a stage once you have mastered three quarters of its characters in real jobs. It is free and optional.", 13, C.muted)
 	end
 end
 
@@ -880,24 +888,31 @@ local function segmented(parent: Instance, items: { { string } }, selected: stri
 end
 
 local function drawSettings(body: Instance)
+	local prefs = ClientState.prefs()
 	h3(body, nil, "Reading aids")
 	local b = card(body)
-	zhEn(b, { S("拼音"), P(" / "), S("注音") }, "Reading shown above text", 15)
-	segmented(b, { { "pinyin", "Pinyin" }, { "zhuyin", "注音" }, { "off", "Off" } }, ClientState.mode, function(id)
-		ClientState.setMode(id)
+	Ui.text(b, "Reading system (one at a time)", 14, C.text, true)
+	segmented(b, { { "pinyin", "Pinyin" }, { "zhuyin", "注音 Zhuyin" } }, ClientState.mode, function(id)
+		ClientState.setPrefs({ script = id })
 	end, "Mode_")
-	local t = card(body)
-	zhEn(t, { S("聲調"), S("顏色") }, "Tone colors: 1 red · 2 green · 3 blue · 4 purple", 15)
-	g(t, { S("媽"), S("麻"), S("馬"), S("罵") }, { hanSize = 26, count = false })
-	local tb = Ui.button(t, if ClientState.tones then "On" else "Off", if ClientState.tones then "primary" else "plain", function()
-		ClientState.setTones(not ClientState.tones)
-	end)
-	tb.Name = "Tones"
-	tb.Size = UDim2.fromOffset(0, 34)
-	Ui.corner(tb, 17)
+	local function toggle(title: string, sub: string, key: string, name: string)
+		local t = card(body)
+		Ui.text(t, title, 14, C.text, true)
+		Ui.text(t, sub, 12, C.muted)
+		local on = prefs[key] == true
+		local tb = Ui.button(t, if on then "On" else "Off", if on then "primary" else "plain", function()
+			ClientState.setPrefs({ [key] = not on })
+		end)
+		tb.Name = name
+		tb.Size = UDim2.fromOffset(0, 34)
+		Ui.corner(tb, 17)
+	end
+	toggle("Readings above words", "Shows the reading over every character; mastered words fade. Turning it on skips the clean-read bonus (+10%).", "ruby", "Ruby")
+	toggle("Tone colours", "Only on the word you tap, never the whole screen. 1 red · 2 green · 3 blue · 4 purple.", "tones", "Tones")
+	toggle("Audio first", "For speakers who can't read yet: the word card hides the reading until you ask.", "heritage", "Heritage")
 	h3(body, { S("研究"), S("資料") }, "Research data")
 	local r = card(body, COL.card, 14, 6)
-	Ui.text(r, "Research logging is off in this build. It needs a consent screen and IRB sign-off before real players (HANDOFF Step 4).", 12, C.muted)
+	Ui.text(r, "Research logging is off in this build. It needs a consent screen and IRB sign-off before real players.", 12, C.muted)
 	Ui.text(r, "Fan Dao Le, the restaurants and the learning center are fictional. Street names are real Taipei streets.", 11, C.muted)
 end
 
@@ -915,6 +930,7 @@ local DRAW: { [string]: (Instance) -> () } = {
 local function statusBar()
 	local prof = ClientState.profile
 	statusClock.Text = Ui.clock(prof.clock or Config.DayStart)
+	statusClock.Visible = ClientState.stage() >= 1 -- no clock during the first jobs
 	statusMoney.Text = Ui.money(prof.money or 0)
 end
 
@@ -927,6 +943,7 @@ local function drawHome()
 	-- lock-screen style clock
 	local clockBox = Ui.box(body)
 	Ui.list(clockBox, 0, false, Enum.HorizontalAlignment.Center)
+	clockBox.Visible = ClientState.stage() >= 1 -- no clock (no timer) during the first jobs
 	local big = Ui.text(clockBox, Ui.clock(prof.clock or Config.DayStart), 52, WHITE, true, false)
 	big.TextTransparency = 0.05
 	local dayRow = Ui.box(clockBox)
@@ -942,7 +959,9 @@ local function drawHome()
 	local r2 = Ui.row(w, 10)
 	Ui.text(r2, string.format("★ %.1f", prof.rating or 5), 15, C.gold, true, false)
 	Ui.text(r2, ("%d/%d today"):format(prof.deliveriesToday or 0, prof.ordersPerDay or 8), 14, C.text, false, false)
-	badge(r2, lic.level, lic.zh)
+	if ClientState.stage() >= 3 then
+		badge(r2, lic.level, lic.zh)
+	end
 	local o = prof.order
 	local obj = if o then (PHASE[o.phase] and PHASE[o.phase][1] or "Order in progress")
 		elseif (prof.deliveriesToday or 0) >= (prof.ordersPerDay or 8) then "Day done — go home and sleep"
@@ -964,6 +983,9 @@ local function drawHome()
 	gl.SortOrder = Enum.SortOrder.LayoutOrder
 	gl.Parent = grid
 	for i, a in APPS do
+		if not appOpen(a) then
+			continue
+		end
 		local b = Instance.new("TextButton")
 		b.Name = "App_" .. a.id
 		b.Text = ""
@@ -976,7 +998,7 @@ local function drawHome()
 		paint(icon, shade(a.color, 0.18), shade(a.color, -0.22))
 		Ui.corner(icon, 16)
 		stroke(icon, WHITE, 1, 0.78)
-		local gl2 = Ui.text(icon, a.glyph, 28, WHITE, true, false)
+		local gl2 = Ui.text(icon, if appZh(a) then a.glyph else a.icon, 28, WHITE, true, false)
 		gl2.AnchorPoint = Vector2.new(0.5, 0.5)
 		gl2.Position = UDim2.fromScale(0.5, 0.5)
 		if a.id == "orders" and (o or ((prof.deliveriesToday or 0) < (prof.ordersPerDay or 8) and #(prof.offers or {}) > 0)) then
@@ -992,11 +1014,16 @@ local function drawHome()
 			stroke(bd, Color3.fromHex("#1b1030"), 2, 0)
 		end
 		icon.Parent = b
-		local lab = GlossText.render(b, { S(a.zh) }, { ruby = false, hanSize = 13, wrap = false, ctx = ctx, count = true, color = WHITE })
-		lab.LayoutOrder = 2
-		local en = Ui.text(b, a.en, 10, Color3.fromHex("#e7dcef"), false, false)
-		en.TextTransparency = 0.25
-		en.LayoutOrder = 3
+		if appZh(a) then
+			local lab = GlossText.render(b, { S(a.zh) }, { ruby = false, hanSize = 13, wrap = false, ctx = ctx, count = true, color = WHITE })
+			lab.LayoutOrder = 2
+			local en = Ui.text(b, a.en, 10, Color3.fromHex("#e7dcef"), false, false)
+			en.TextTransparency = 0.25
+			en.LayoutOrder = 3
+		else
+			local en = Ui.text(b, a.en, 13, WHITE, true, false)
+			en.LayoutOrder = 2
+		end
 		b.Activated:Connect(function()
 			Phone.show(a.id)
 		end)
@@ -1052,9 +1079,13 @@ local function draw()
 	tl.Position = UDim2.fromOffset(56, 0)
 	tl.Size = UDim2.new(1, -64, 1, 0)
 	tl.AutomaticSize = Enum.AutomaticSize.None
-	GlossText.render(tl, { S(app.zh) }, { ruby = false, hanSize = 20, wrap = false, ctx = ctx, color = WHITE, onWord = api.onWord })
-	local en = Ui.text(tl, app.en, 13, WHITE, true, false)
-	en.TextTransparency = 0.25
+	if appZh(app) then
+		GlossText.render(tl, { S(app.zh) }, { ruby = false, hanSize = 20, wrap = false, ctx = ctx, color = WHITE, onWord = api.onWord })
+		local en = Ui.text(tl, app.en, 13, WHITE, true, false)
+		en.TextTransparency = 0.25
+	else
+		Ui.text(tl, app.en, 18, WHITE, true, false)
+	end
 	local body = Ui.scroll(screen, 12)
 	body.Name = "AppBody"
 	body.Position = UDim2.fromOffset(0, 54)

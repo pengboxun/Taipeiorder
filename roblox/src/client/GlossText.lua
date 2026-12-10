@@ -3,6 +3,11 @@
 -- character (a hand-built ruby, because Roblox TextLabels have no ruby support).
 --
 --   seg = { w = "數字", py = "shùzì", zy = "...", en = "numbers", chars = { {c,py,zy,tone,en}, ... } }
+--
+-- Progression (docs/PROGRESSION.md): readings above characters are OFF until the player turns them on
+-- (Settings, from Stage 2); then they follow the mastery layer: full, faint, hidden. Tone colours never
+-- colour a whole screen (only the gloss card, opt-in). `highlight` marks the one word a new player is
+-- led to tap.
 --   non-Chinese seg = { w = "NT$85" }  (no chars)
 --
 -- "Seen" counting follows the web build: a character counts once per view (opts.ctx), however often
@@ -10,7 +15,6 @@
 
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
-local Config = require(Shared.Config)
 local Remotes = require(Shared.Remotes)
 local ClientState = require(script.Parent.ClientState)
 
@@ -26,6 +30,7 @@ export type Options = {
 	color: Color3?, -- override text color (no tone colors)
 	onWord: ((seg: any) -> ())?,
 	wrap: boolean?, -- default true
+	highlight: string?, -- pulse an outline round this word (onboarding: "tap me")
 }
 
 local FONT_HAN = Enum.Font.GothamMedium
@@ -75,11 +80,6 @@ local function report(ctx: string, c: string)
 end
 
 -- ---------- drawing ----------
-local function toneColor(theme: string, tone: number?): Color3
-	local set = if theme == "light" then Config.ToneColorsDark else Config.ToneColorsLight
-	return set[math.clamp(tone or 5, 1, 5)]
-end
-
 local function label(text: string, size: number, font: Enum.Font, color: Color3): TextLabel
 	local t = Instance.new("TextLabel")
 	t.BackgroundTransparency = 1
@@ -93,7 +93,7 @@ local function label(text: string, size: number, font: Enum.Font, color: Color3)
 	return t
 end
 
-local function column(parent: Instance, readingText: string?, han: string, color: Color3, o: Options)
+local function column(parent: Instance, readingText: string?, han: string, color: Color3, o: Options, faint: boolean?)
 	local hanSize = o.hanSize or 28
 	local readSize = o.readingSize or math.max(10, math.floor(hanSize * 0.46))
 	local col = Instance.new("Frame")
@@ -108,6 +108,7 @@ local function column(parent: Instance, readingText: string?, han: string, color
 		-- An empty reading still occupies one line so words stay baseline-aligned.
 		local r = label(if readingText == "" then " " else readingText, readSize, FONT_READING, color)
 		r.LayoutOrder = 1
+		r.TextTransparency = if faint then 0.6 else 0
 		r.Parent = col
 	end
 	local h = label(han, hanSize, FONT_HAN, color)
@@ -121,6 +122,7 @@ function GlossText.render(parent: Instance, segs: { any }?, opts: Options?): Fra
 	local o: Options = opts or {}
 	local theme = o.theme or "dark"
 	local ruby = o.ruby ~= false
+	local neutral = if theme == "light" then Color3.fromHex("#1d2430") else Color3.fromHex("#e9edf3")
 	local list = segs or {}
 
 	local holder = Instance.new("Frame")
@@ -128,6 +130,7 @@ function GlossText.render(parent: Instance, segs: { any }?, opts: Options?): Fra
 	holder.BackgroundTransparency = 1
 	holder.AutomaticSize = if o.wrap == false then Enum.AutomaticSize.XY else Enum.AutomaticSize.Y
 	holder.Size = if o.wrap == false then UDim2.fromOffset(0, 0) else UDim2.new(1, 0, 0, 0)
+	local showRuby = false
 	local flow = Instance.new("UIListLayout")
 	flow.FillDirection = Enum.FillDirection.Horizontal
 	flow.Wraps = o.wrap ~= false
@@ -137,6 +140,9 @@ function GlossText.render(parent: Instance, segs: { any }?, opts: Options?): Fra
 	flow.Parent = holder
 
 	local function build()
+		-- readings take a row only when the player has turned them on
+		showRuby = ruby and ClientState.ruby
+		flow.Padding = UDim.new(0, if showRuby then 6 else 3)
 		for _, ch in holder:GetChildren() do
 			if ch:IsA("GuiObject") then
 				ch:Destroy()
@@ -168,17 +174,43 @@ function GlossText.render(parent: Instance, segs: { any }?, opts: Options?): Fra
 			if seg.chars and #seg.chars > 0 then
 				for _, ch in seg.chars do
 					local reading: string? = nil
-					if ruby then
+					local faint = false
+					if showRuby then
+						local layer = ClientState.layer(seg.w or ch.c, ch.c)
 						reading = ""
-						if ClientState.mode ~= "off" and not ClientState.isLocked(ch.c) then
+						if layer ~= "hidden" then
 							reading = (if ClientState.mode == "zhuyin" then ch.zy else ch.py) or ""
+							faint = layer == "faint"
 						end
 					end
-					local color = o.color or (if ClientState.tones then toneColor(theme, ch.tone) else toneColor(theme, 5))
-					column(word, reading, ch.c, color, o)
+					local color = o.color or neutral
+					column(word, reading, ch.c, color, o, faint)
 					if o.count ~= false then
 						report(o.ctx or "default", ch.c)
 					end
+				end
+				if o.highlight and seg.w == o.highlight and word:IsA("TextButton") then
+					local ring = Instance.new("UIStroke")
+					ring.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+					ring.Color = Color3.fromHex("#ffb020")
+					ring.Thickness = 3
+					ring.Parent = word
+					local c = Instance.new("UICorner")
+					c.CornerRadius = UDim.new(0, 8)
+					c.Parent = word
+					local pad = Instance.new("UIPadding")
+					pad.PaddingLeft, pad.PaddingRight = UDim.new(0, 4), UDim.new(0, 4)
+					pad.PaddingTop, pad.PaddingBottom = UDim.new(0, 2), UDim.new(0, 2)
+					pad.Parent = word
+					word.BackgroundTransparency = 0.8
+					word.BackgroundColor3 = Color3.fromHex("#ffb020")
+					task.spawn(function()
+						local t = 0
+						while ring.Parent do
+							t += task.wait()
+							ring.Transparency = 0.5 - 0.5 * math.cos(t * 4)
+						end
+					end)
 				end
 				if word:IsA("TextButton") then
 					word.Activated:Connect(function()
@@ -190,7 +222,7 @@ function GlossText.render(parent: Instance, segs: { any }?, opts: Options?): Fra
 			else
 				-- punctuation, digits, Latin: no reading
 				local color = o.color or (if theme == "light" then Color3.fromHex("#1d2430") else Color3.fromHex("#e9edf3"))
-				column(word, if ruby then "" else nil, seg.w or "", color, o)
+				column(word, if showRuby then "" else nil, seg.w or "", color, o)
 			end
 			word.Parent = holder
 		end

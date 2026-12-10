@@ -89,10 +89,13 @@ Ui.stroke(phoneBtn, Color3.new(1, 1, 1), 2)
 phoneBtn.Activated:Connect(togglePhone)
 phoneBtn.Parent = gui
 
+-- the app's name stays English until its characters are taught (docs/PROGRESSION.md)
 local function keyLabel()
 	local pref = UserInputService.PreferredInput
-	phoneBtn.Text = if pref == Enum.PreferredInput.KeyboardAndMouse then "飯到了\n(P)" elseif pref == Enum.PreferredInput.Gamepad then "飯到了\n(Y)" else "飯到了"
+	local name = if ClientState.stage() >= 5 then "飯到了" else "Phone"
+	phoneBtn.Text = if pref == Enum.PreferredInput.KeyboardAndMouse then name .. "\n(P)" elseif pref == Enum.PreferredInput.Gamepad then name .. "\n(Y)" else name
 end
+ClientState.onChanged(keyLabel)
 pcall(function()
 	UserInputService:GetPropertyChangedSignal("PreferredInput"):Connect(keyLabel)
 	keyLabel()
@@ -150,6 +153,11 @@ Remotes.Ui.OnClientEvent:Connect(function(kind: string, data: any)
 end)
 
 ClientState.refresh()
-task.delay(2, function()
-	Screens.toast(nil, "Press P (or tap 飯到了) to open your phone and take an order.", "ok")
-end)
+local function hint()
+	Screens.toast(nil, "Press P (or tap Phone) to open your phone and take an order.", "ok")
+end
+if ClientState.loaded and ClientState.profile.placement == nil then
+	Screens.placement(hint) -- first run: 30-second placement, then the first job
+else
+	task.delay(2, hint)
+end

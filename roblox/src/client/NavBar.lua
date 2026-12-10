@@ -8,6 +8,7 @@ local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Navigation = require(Shared.Navigation)
 local Seg = require(Shared.Seg)
 local GlossText = require(script.Parent.GlossText)
+local ClientState = require(script.Parent.ClientState)
 local NavClient = require(script.Parent.NavClient)
 local Ui = require(script.Parent.Ui)
 
@@ -87,7 +88,7 @@ function NavBar.mount(parent: ScreenGui, onWord: (any) -> (), hidden: () -> bool
 			end
 		end
 		shownOnce = true
-		local segs = if st.indoors then { Seg.S("出門") } else (if arrive then Navigation.stepSegs(cur) else Navigation.bannerSegs(steps, st.stepIndex, NavClient.shownDistance()))
+		local segs = if st.indoors then { Seg.S("出門") } else (if ClientState.stage() < 5 then (if arrive then Navigation.stepEn(cur) else Navigation.bannerEn(steps, st.stepIndex, NavClient.shownDistance())) elseif arrive then Navigation.stepSegs(cur) else Navigation.bannerSegs(steps, st.stepIndex, NavClient.shownDistance()))
 		local f = GlossText.render(right, segs, { hanSize = 21, ctx = ctx, color = Color3.new(1, 1, 1), onWord = onWord })
 		f.LayoutOrder = 1
 		local subRow = Ui.row(right, 6)

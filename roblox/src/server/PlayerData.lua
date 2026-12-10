@@ -1,5 +1,5 @@
 --!strict
--- Server-authoritative profile: money, license, seen counts, passed tiers.
+-- Server-authoritative profile: money, license, seen counts, mastery, stage, reading prefs.
 -- Saved to a DataStore (needs "Enable Studio Access to API Services" while testing in Studio).
 
 local DataStoreService = game:GetService("DataStoreService")
@@ -11,8 +11,14 @@ export type Profile = {
 	money: number,
 	license: number, -- 0..4
 	seen: { [string]: number }, -- character -> times seen
-	passedTiers: { [string]: boolean }, -- "1", "2", ... (string keys: DataStore-safe)
-	peeked: { [string]: boolean }, -- characters peeked this session (not saved)
+	-- mastery by use (Game/Mastery.lua, docs/PROGRESSION.md)
+	mastery: { [string]: any }, -- key -> { s = strength 0..5, d = { real days correct }, at = order index }
+	orderSeq: number, -- orders completed (review spacing)
+	waves: number, -- stage waves unlocked (1 = the first)
+	examsPassed: { [string]: boolean }, -- stage id -> licence exam passed
+	placement: any?, -- first-run answers { reads, script, heritage }
+	prefs: any, -- { script = "pinyin"|"zhuyin", ruby, tones, toneOffered, heritage }
+	glossTaps: number,
 	consented: boolean, -- research-logging consent
 	-- game loop (see Game/init.lua)
 	day: number,
@@ -34,6 +40,7 @@ export type Profile = {
 local GAME_KEYS = {
 	"day", "clock", "rating", "ratingCount", "deliveriesToday", "totalDeliveries", "earnedToday",
 	"vehicle", "ownedVehicles", "furniture", "tx", "order", "offers",
+	"mastery", "orderSeq", "waves", "examsPassed", "placement", "prefs", "glossTaps",
 }
 
 local STORE_NAME = "TaipeiOrderProfile_v1"
@@ -58,8 +65,13 @@ local function defaults(): Profile
 		money = Config.StartingMoney,
 		license = 0,
 		seen = {},
-		passedTiers = {},
-		peeked = {},
+		mastery = {},
+		orderSeq = 0,
+		waves = 1,
+		examsPassed = {},
+		placement = nil,
+		prefs = { script = "pinyin", ruby = false, tones = false, toneOffered = false, heritage = false },
+		glossTaps = 0,
 		consented = false,
 		day = 1,
 		clock = Config.DayStart,
@@ -101,7 +113,6 @@ function PlayerData.load(player: Player): Profile
 			profile.money = tonumber(saved.money) or profile.money
 			profile.license = math.clamp(tonumber(saved.license) or 0, 0, 4)
 			profile.seen = typeof(saved.seen) == "table" and saved.seen or {}
-			profile.passedTiers = typeof(saved.passedTiers) == "table" and saved.passedTiers or {}
 			profile.consented = saved.consented == true
 			local p = profile :: any
 			for _, k in GAME_KEYS do
@@ -137,7 +148,6 @@ function PlayerData.save(player: Player)
 		money = p.money,
 		license = p.license,
 		seen = p.seen,
-		passedTiers = p.passedTiers,
 		consented = p.consented,
 	}
 	for _, k in GAME_KEYS do
@@ -163,8 +173,6 @@ function PlayerData.publicView(p: Profile)
 		money = p.money,
 		license = p.license,
 		seen = p.seen,
-		passedTiers = p.passedTiers,
-		peeked = p.peeked,
 		consented = p.consented,
 	}
 end

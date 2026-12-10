@@ -1,11 +1,9 @@
 --!strict
 -- Game constants shared by client and server (ported from data/shop.json + CONTRACT-DELIVERY.md).
 return {
-	PeekCost = 5, -- NT$ to reveal a passed character's reading once
-	TestFee = 100, -- NT$ to sit a tier test
-	TestPassScore = 0.80,
-	TierEligibleSeen = 2, -- a character counts once seen this many times...
-	TierEligibleRatio = 0.75, -- ...and 75% of a tier's characters must qualify
+	TestPassScore = 0.80, -- licence exam (free; available per stage when Mastery.examReady)
+	TierEligibleSeen = 2, -- legacy tier progress (Test.progress), no longer a gate
+	TierEligibleRatio = 0.75,
 	LicenseMultipliers = { [0] = 1.0, 1.2, 1.5, 1.8, 2.2 },
 	StartingMoney = 300,
 	DailyRent = 150,

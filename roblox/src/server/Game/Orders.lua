@@ -132,10 +132,14 @@ local function iceAllowed(r: any, item: any): { string }
 	return out
 end
 
-local function makeLine(r: any, item: any): any
+local function makeLine(r: any, item: any, pol: any?): any
 	local rl = rules(r)
 	local opts: { [string]: string } = {}
+	local allowedKinds = pol and pol.kinds
 	for _, k in lineKinds(r) do
+		if allowedKinds and not allowedKinds[k] then
+			continue
+		end
 		if k == "size" then
 			local s = sizesOf(item)
 			local ok = {}
@@ -145,7 +149,7 @@ local function makeLine(r: any, item: any): any
 				end
 			end
 			if #ok > 0 then
-				opts.size = pick(ok)
+				opts.size = if pol and pol.size and table.find(ok, pol.size) then pol.size else pick(ok)
 			end
 		elseif k == "sugar" then
 			opts.sugar = wpick(rl.sugarWeights, optIds(r, "sugar"))
@@ -159,13 +163,50 @@ local function makeLine(r: any, item: any): any
 		end
 	end
 	local qty = 1
-	if rl.lineQty then
+	if pol and pol.qtyFixed then
+		qty = pol.qtyFixed
+	elseif pol and pol.qty then
+		qty = tonumber(wpick(pol.qty)) or 1
+	elseif rl.lineQty then
 		qty = tonumber(wpick(rl.lineQty)) or 1
 	elseif chance(0.25) then
 		qty = 2
 	end
 	return { itemId = item.id, qty = qty, opts = opts }
 end
+
+-- ---------- stage policy (docs/PROGRESSION.md "Difficulty curve" and "The city grows with the stages") ----------
+-- brands: which shops send jobs; maxLines: slip lines; kinds: per-line options on the slip;
+-- dMin/dMax: customer leg in metres by route; depth: 0 = street only, 1 = + lanes (巷), 2 = + alleys (弄);
+-- street: restaurant branches only on this street (龍泉街 = "lq").
+local POLICY: { [number]: any } = {
+	[0] = { brands = { milkshack = true }, maxLines = 1, kinds = { size = true }, qty = { ["1"] = 5, ["3"] = 2, ["4"] = 1 },
+		dMin = 60, dMax = 300, depth = 0, street = "lq", qtyStyle = "zh", customer = false, perOrder = false },
+	[1] = { brands = { milkshack = true }, maxLines = 2, kinds = { size = true }, qty = { ["1"] = 4, ["2"] = 3, ["3"] = 2 },
+		dMin = 60, dMax = 300, depth = 0, street = "lq", qtyStyle = "zh", customer = false, perOrder = false },
+	[2] = { brands = { milkshack = true }, maxLines = 2, kinds = { size = true, sugar = true, ice = true },
+		dMin = 60, dMax = 300, depth = 0, street = "lq", qtyStyle = "zh", customer = false, perOrder = false },
+	[3] = { maxLines = 2, dMin = 100, dMax = 500, depth = 0, street = "lq", customer = true },
+	[4] = { maxLines = 3, dMin = 200, dMax = 800, depth = 1, customer = true },
+	[5] = { depth = 2, customer = true },
+}
+function Orders.policy(stage: number): any
+	return table.clone(POLICY[math.clamp(stage, 0, 5)])
+end
+
+-- First three jobs (docs/PROGRESSION.md): scripted single-item orders, the nearest shop, a short ride.
+Orders.SCRIPT = {
+	{ brand = "milkshack", itemId = "pearl-milk", qtyFixed = 1, tapHint = "珍珠" },
+	{ brand = "milkshack", itemId = "winter-melon-qingcha", qtyFixed = 3 },
+	{ brand = "milkshack", itemId = "pearl-black-latte", qtyFixed = 1, size = "L" },
+}
+
+-- How deep in the lane system an address is: "lq" street 0, "xh.119" lane 1, "ts.40.12" alley 2.
+local function depthOf(ent: string?): number
+	local _, n = string.gsub(ent or "", "%.", "")
+	return n
+end
+Orders.depthOf = depthOf
 
 -- ---------- generation ----------
 local seq = 0
@@ -176,10 +217,10 @@ local function orderNumber(): string
 	return "#" .. pick(letters) .. tostring(mn + rnd(mx - mn + 1))
 end
 
-function Orders.eligibleRestaurants(license: number): { any }
+function Orders.eligibleRestaurants(pol: any): { any }
 	local out = {}
 	for _, r in restaurants do
-		if (tonumber(r.licenseRequired) or 0) <= license and #r.items > 0 then
+		if (not pol.brands or pol.brands[r.id]) and #r.items > 0 then
 			table.insert(out, r)
 		end
 	end
@@ -232,11 +273,15 @@ end
 
 local distCache: { [string]: { [string]: number } } = {} -- branch -> address -> route metres
 
-function Orders.generate(r: any, branch: any, usedAddr: { [string]: boolean }?): any
+-- pol: the stage policy (Orders.policy), optionally with a scripted job's fields (itemId, qtyFixed,
+-- size, tapHint, nearest = pick the closest qualifying address).
+function Orders.generate(r: any, branch: any, usedAddr: { [string]: boolean }?, pol: any?): any
 	local used = usedAddr or {}
+	local P_ = pol or Orders.policy(5)
 	local rl = rules(r)
 	local mn = tonumber(rl.itemsMin) or 1
-	local mx = math.min(tonumber(rl.itemsMax) or 2, #r.items)
+	local mx = math.min(tonumber(rl.itemsMax) or 2, #r.items, P_.maxLines or 99)
+	mn = math.min(mn, mx)
 	local allowed = {}
 	for _, k in { "1", "2", "3" } do
 		if tonumber(k) :: number <= mx then
@@ -245,7 +290,14 @@ function Orders.generate(r: any, branch: any, usedAddr: { [string]: boolean }?):
 	end
 	local nLines = math.max(mn, math.min(mx, tonumber(wpick({ ["1"] = 5, ["2"] = 3.5, ["3"] = 1.5 }, allowed)) or 1))
 	local chosen = {}
-	if typeof(rl.mustInclude) == "table" and #rl.mustInclude > 0 then
+	if P_.itemId then
+		local it = itemOf(r, P_.itemId)
+		if it then
+			table.insert(chosen, it)
+			nLines = 1
+		end
+	end
+	if #chosen == 0 and typeof(rl.mustInclude) == "table" and #rl.mustInclude > 0 then
 		local must = {}
 		for _, it in r.items do
 			if table.find(rl.mustInclude, it.id) then
@@ -266,7 +318,7 @@ function Orders.generate(r: any, branch: any, usedAddr: { [string]: boolean }?):
 	end
 	local lines = {}
 	for _, it in chosen do
-		table.insert(lines, makeLine(r, it))
+		table.insert(lines, makeLine(r, it, P_))
 	end
 	if rl.maxCups then
 		local tot = 0
@@ -281,7 +333,7 @@ function Orders.generate(r: any, branch: any, usedAddr: { [string]: boolean }?):
 		end
 	end
 	local orderOpts: any = { addons = {} }
-	if typeof(rl.perOrder) == "table" then
+	if typeof(rl.perOrder) == "table" and P_.perOrder ~= false then
 		for _, k in rl.perOrder do
 			if k == "spice" then
 				local l = optIds(r, "spice")
@@ -298,8 +350,11 @@ function Orders.generate(r: any, branch: any, usedAddr: { [string]: boolean }?):
 			end
 		end
 	end
-	-- customer: a city address 400-1,100 m from the branch by route (docs/DESIGN-CITY.md)
+	-- customer: a city address at a stage-appropriate route distance and lane depth from the branch
 	local br = branch
+	local dMin = P_.dMin or Config.CustomerMinM
+	local dMax = P_.dMax or Config.CustomerMaxM
+	local maxDepth = P_.depth or 2
 	local near, any = {}, {}
 	local cache = distCache[br.id]
 	if not cache then
@@ -307,19 +362,45 @@ function Orders.generate(r: any, branch: any, usedAddr: { [string]: boolean }?):
 		distCache[br.id] = cache
 	end
 	for _, a in addresses do
-		if not used[a.id] then
+		if not used[a.id] and depthOf(a.ent) <= maxDepth then
 			local d = cache[a.id] or Navigation.distance(br, a)
 			cache[a.id] = d
-			table.insert(any, { a = a, d = d })
-			if d >= Config.CustomerMinM and d <= Config.CustomerMaxM then
+			if d >= 40 then
+				table.insert(any, { a = a, d = d })
+			end
+			if d >= dMin and d <= dMax then
 				table.insert(near, { a = a, d = d })
 			end
 		end
 	end
-	local choice = if #near > 0 then pick(near) else any[1]
-	for _, c in any do
-		if #near == 0 and math.abs(c.d - 700) < math.abs(choice.d - 700) then
-			choice = c
+	if #any == 0 then -- every address used: ignore the depth rule rather than fail
+		for _, a in addresses do
+			local d = cache[a.id] or Navigation.distance(br, a)
+			cache[a.id] = d
+			table.insert(any, { a = a, d = d })
+		end
+	end
+	local choice
+	if P_.nearest then
+		table.sort(any, function(x, y)
+			return x.d < y.d
+		end)
+		for _, c in any do
+			if c.d >= dMin then
+				choice = c
+				break
+			end
+		end
+		choice = choice or any[1]
+	elseif #near > 0 then
+		choice = pick(near)
+	else
+		local mid = (dMin + dMax) / 2
+		choice = any[1]
+		for _, c in any do
+			if math.abs(c.d - mid) < math.abs(choice.d - mid) then
+				choice = c
+			end
 		end
 	end
 	local a = choice.a
@@ -328,6 +409,12 @@ function Orders.generate(r: any, branch: any, usedAddr: { [string]: boolean }?):
 	local custChance = if slipCfg.customerChance ~= nil then tonumber(slipCfg.customerChance) or 0.6 else 0.6
 	local qs = O.quantityStyle or { zh = 0.6, x = 0.4 }
 	local zh, x = tonumber(qs.zh) or 0.6, tonumber(qs.x) or 0.4
+	local kinds = {}
+	for _, k in lineKinds(r) do
+		if not P_.kinds or P_.kinds[k] then
+			table.insert(kinds, k)
+		end
+	end
 	seq += 1
 	return {
 		id = string.format("o%x%x", os.time(), seq),
@@ -341,20 +428,30 @@ function Orders.generate(r: any, branch: any, usedAddr: { [string]: boolean }?):
 		noteId = nil, -- door notes are off in the city version for now (n is unused)
 		lines = lines,
 		orderOpts = orderOpts,
-		qtyStyle = if chance(zh / (zh + x)) then "zh" else "x",
-		showCustomer = chance(custChance),
+		kinds = kinds, -- per-line options this slip uses (the kiosk shows only these)
+		perOrder = P_.perOrder ~= false,
+		qtyStyle = P_.qtyStyle or (if chance(zh / (zh + x)) then "zh" else "x"),
+		showCustomer = P_.customer ~= false and chance(custChance),
+		tapHint = P_.tapHint,
 		base = Orders.payFor(r, #lines, dist),
 		dist = dist,
 		phase = "offer",
 		errors = 0,
 		errorKinds = {},
+		uses = {},
+		lookups = {},
 	}
 end
 
--- `from`: where the player is (a Navigation place), so offers can show the ride to the restaurant.
-function Orders.makeOffers(license: number, from: any?, count: number?): { any }
-	local n = count or tonumber(O.offersPerRefresh) or 3
-	local rs = Orders.eligibleRestaurants(license)
+-- Offers for a stage. `from`: where the player is (a Navigation place). `score(order)` (lower is better)
+-- lets the caller steer word load and review words: each offer keeps the best of a few candidates.
+-- `script`: a scripted first job (one offer, the nearest branch, the nearest address).
+function Orders.makeOffers(pol: any, from: any?, count: number?, score: ((any) -> number)?, script: any?): { any }
+	local n = if script then 1 else (count or tonumber(O.offersPerRefresh) or 3)
+	local rs = Orders.eligibleRestaurants(pol)
+	if script then
+		rs = { byRestaurant[script.brand] }
+	end
 	if #rs == 0 or #addresses == 0 then
 		return {}
 	end
@@ -367,25 +464,50 @@ function Orders.makeOffers(license: number, from: any?, count: number?): { any }
 	for _ = 1, n do
 		local id = wpick(O.restaurantWeights, ids)
 		local r = (id and byRestaurant[id]) or pick(rs)
-		local opts = {}
+		local opts, all = {}, {}
 		for _, b in branches do
-			if b.brand == r.id and not usedBranch[b.id] then
+			if b.brand == r.id and not usedBranch[b.id] and (not pol.street or b.ent == pol.street) then
 				local d = if from then Navigation.distance(from, b) else 0
+				table.insert(all, { b = b, d = d })
 				if d <= Config.RestaurantMaxM then
 					table.insert(opts, b)
 				end
 			end
 		end
-		if #opts == 0 then
+		if #all == 0 then
 			for _, b in branches do
 				if b.brand == r.id then
-					table.insert(opts, b)
+					table.insert(all, { b = b, d = if from then Navigation.distance(from, b) else 0 })
 				end
 			end
 		end
-		local b = pick(opts)
+		local b
+		if script or #opts == 0 then
+			table.sort(all, function(x, y)
+				return x.d < y.d
+			end)
+			b = all[1].b
+		else
+			b = pick(opts)
+		end
 		usedBranch[b.id] = true
-		local o = Orders.generate(r, b, used)
+		local p2 = table.clone(pol)
+		if script then
+			for k, v in script do
+				p2[k] = v
+			end
+			p2.nearest = true
+			p2.dMax = 250
+		end
+		local best, bestScore = nil, math.huge
+		for _ = 1, if score and not script then 6 else 1 do
+			local o = Orders.generate(r, b, used, p2)
+			local sc = if score then score(o) else 0
+			if sc < bestScore then
+				best, bestScore = o, sc
+			end
+		end
+		local o = best :: any
 		o.toShop = if from then math.round(Navigation.distance(from, b)) else nil
 		used[o.addressId] = true
 		table.insert(out, o)
@@ -597,7 +719,7 @@ function Orders.compare(order: any, cart: any): (string, { Diff })
 			end
 			for _, k in kinds do
 				local want, got = (sl.opts or {})[k], (cl.opts or {})[k]
-				if want ~= got then
+				if want ~= nil and want ~= got then
 					table.insert(diffs, { kind = k, sev = LINE_SEV[k] or "minor", item = sl.itemId, want = want, got = got })
 				end
 			end
@@ -993,6 +1115,152 @@ function Orders.makeBags(order: any): { any }
 	return bags
 end
 
+-- ---------- words on the slip (mastery) ----------
+-- Every glossed word the slip shows, for the word-load check.
+function Orders.slipWords(order: any): { string }
+	local r = byRestaurant[order.restaurantId]
+	local out = {}
+	local function add(segs: { any }?)
+		for _, sg in segs or {} do
+			if typeof(sg) == "table" and sg.chars and #sg.chars > 0 then
+				table.insert(out, sg.w)
+			end
+		end
+	end
+	for _, l in order.lines do
+		add(Orders.lineSegs(l, r, order.qtyStyle))
+	end
+	add(Orders.orderOptSegs(order, r))
+	return out
+end
+
+local function wordsOf(segs: { any }?): { string }
+	local out = {}
+	for _, sg in segs or {} do
+		if typeof(sg) == "table" and sg.chars and #sg.chars > 0 then
+			table.insert(out, sg.w)
+		end
+	end
+	return out
+end
+
+-- What the cart shows about reading the slip, word by word: { { words = {...}, correct = bool }, ... }.
+-- The item name counts as read when the right item is in the cart; quantity and options per line.
+function Orders.readingUses(order: any, cart: any): { any }
+	local r = byRestaurant[order.restaurantId]
+	local out = {}
+	local cartLines = (cart and cart.lines) or {}
+	local usedCart: { [number]: boolean } = {}
+	for _, sl in order.lines do
+		local item = itemOf(r, sl.itemId)
+		local best, bestScore = nil, math.huge
+		for j, cl in cartLines do
+			if not usedCart[j] and cl.itemId == sl.itemId then
+				local sc = (if cl.qty ~= sl.qty then 1 else 0)
+				for k, v in sl.opts or {} do
+					if (cl.opts or {})[k] ~= v then
+						sc += 1
+					end
+				end
+				if sc < bestScore then
+					best, bestScore = j, sc
+				end
+			end
+		end
+		local nameSegs = Seg.asSegs(if order.restaurantId == "ama" and item and item.slip then item.slip else item and item.name)
+		if not best then
+			table.insert(out, { words = wordsOf(nameSegs), correct = false })
+		else
+			usedCart[best] = true
+			local cl = cartLines[best]
+			table.insert(out, { words = wordsOf(nameSegs), correct = true })
+			if order.qtyStyle == "zh" and item then
+				table.insert(out, { words = wordsOf(qtySegs(item, sl.qty, "zh")), correct = cl.qty == sl.qty })
+			end
+			for k, v in sl.opts or {} do
+				local o = optBy(r, k, v)
+				if o then
+					table.insert(out, { words = wordsOf(o.label), correct = (cl.opts or {})[k] == v })
+				end
+			end
+		end
+	end
+	local so, co = order.orderOpts or {}, (cart and cart.orderOpts) or {}
+	for k, want in so do
+		if k ~= "addons" then
+			local o = optBy(r, k, want)
+			if o then
+				table.insert(out, { words = wordsOf(o.label), correct = co[k] == want })
+			end
+		end
+	end
+	for _, id in so.addons or {} do
+		local o = optBy(r, "addons", id)
+		if o then
+			table.insert(out, { words = wordsOf(o.label), correct = table.find(co.addons or {}, id) ~= nil })
+		end
+	end
+	return out
+end
+
+-- "What did I miss?": one row per mistake, the slip's words next to what was in the bag.
+function Orders.missedView(order: any, diffs: { Diff }): { any }
+	local r = byRestaurant[order.restaurantId]
+	local function itemSegs(id: string?): { any }
+		local it = id and itemOf(r, id)
+		return if it then Seg.asSegs(it.name) else {}
+	end
+	local function optSegs(kind: string, id: string?): { any }
+		local o = id and optBy(r, kind, id)
+		return if o then o.label else { S("沒有") }
+	end
+	local function q(id: string?, n: number?): { any }
+		local it = id and itemOf(r, id)
+		return if it then qtySegs(it, n or 1, "zh") else { P(tostring(n or 1)) }
+	end
+	local KIND_EN = { size = "Size", sugar = "Sugar", ice = "Ice", spice = "Spice", qty = "Quantity", item = "Item",
+		missing = "Missing item", extra = "Not ordered", addonMissing = "Add-on missing", addonExtra = "Add-on not ordered" }
+	local out = {}
+	for _, d in diffs do
+		local slip, got
+		if d.kind == "item" then
+			slip, got = itemSegs(d.want), itemSegs(d.got)
+		elseif d.kind == "qty" then
+			slip, got = Seg.concat(itemSegs(d.item), { P(" ") }, q(d.item, d.wantQty)), Seg.concat(itemSegs(d.item), { P(" ") }, q(d.item, d.gotQty))
+		elseif d.kind == "missing" then
+			slip, got = Seg.concat(itemSegs(d.item), { P(" ") }, q(d.item, d.wantQty)), { S("沒有") }
+		elseif d.kind == "extra" then
+			slip, got = { S("沒有") }, Seg.concat(itemSegs(d.item), { P(" ") }, q(d.item, d.gotQty))
+		elseif d.kind == "addonMissing" then
+			slip, got = optSegs("addons", d.want), { S("沒有") }
+		elseif d.kind == "addonExtra" then
+			slip, got = { S("沒有") }, optSegs("addons", d.got)
+		else
+			local head = if d.item then Seg.concat(itemSegs(d.item), { P(" ") }) else {}
+			slip, got = Seg.concat(head, optSegs(d.kind, d.want)), Seg.concat(head, optSegs(d.kind, d.got))
+		end
+		table.insert(out, { kind = d.kind, en = KIND_EN[d.kind] or d.kind, sev = d.sev, slip = slip, got = got })
+	end
+	return out
+end
+
+-- The shop assistant reads the order back (stages 0-4): the cart as glossed lines.
+function Orders.readBack(brandId: string, cart: any): { any }
+	local r = byRestaurant[brandId]
+	local out = {}
+	if not r or not cart then
+		return out
+	end
+	for _, l in cart.lines or {} do
+		table.insert(out, Orders.lineSegs(l, r, "zh"))
+	end
+	local opt = Orders.orderOptSegs(cart, r)
+	if opt then
+		table.insert(out, opt)
+	end
+	return out
+end
+
 -- ---------- pay ----------
 function Orders.licenseInfo(level: number): any
 	return Config.Licenses[math.clamp(level, 0, #Config.Licenses - 1) + 1]
@@ -1018,6 +1286,10 @@ function Orders.computePay(order: any, ctx: any): any
 	local errPenalty = 5 * order.errors
 	local tip = math.max(0, speedTip + custTip - errPenalty)
 	local night = if ctx.license >= 2 and Orders.isNight(ctx.clock or 0) then 20 else 0
+	-- clean-read bonus (docs/PROGRESSION.md): read the job without looking anything up
+	local clean = ctx.clean or {}
+	local cleanPct = if perfect then (if clean.noPinyin then 0.10 else 0) + (if clean.noEnglish then 0.05 else 0) else 0
+	local cleanBonus = math.round(basePay * cleanPct)
 	local stars = 5 - (Orders.SEVERITY[ctx.verdict] or 0) - math.min(1, order.errors) - (if took > expected * 1.5 then 1 else 0)
 	stars = math.clamp(stars, 1, 5)
 	return {
@@ -1031,7 +1303,10 @@ function Orders.computePay(order: any, ctx: any): any
 		errPenalty = errPenalty,
 		tip = tip,
 		night = night,
-		total = basePay + tip + night,
+		cleanBonus = cleanBonus,
+		cleanPinyin = perfect and clean.noPinyin == true,
+		cleanEnglish = perfect and clean.noEnglish == true,
+		total = basePay + tip + night + cleanBonus,
 		stars = stars,
 		took = math.round(took),
 		expected = math.round(expected),
@@ -1060,6 +1335,9 @@ function Orders.view(order: any, license: number): any
 		branchAddress = CityMap.addressSegs(b, false, false),
 		lines = lines,
 		opts = Orders.orderOptSegs(order, r),
+		kinds = order.kinds,
+		perOrder = order.perOrder ~= false,
+		tapHint = order.tapHint,
 		address = CityMap.addressSegs(a, true),
 		customer = Orders.customerSegs(order),
 		pay = math.round(order.base * lic.mult),

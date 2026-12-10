@@ -313,12 +313,18 @@ local function drawHud()
 	local prof = ClientState.profile
 	Ui.clear(hud)
 	local main = pill(hud, 1)
-	GlossText.render(main, { S("第"), P(tostring(prof.day or 1)), S("天") }, { ruby = false, hanSize = 16, wrap = false, ctx = "hud", count = false, onWord = api.onWord })
-	vbar(main)
-	Ui.text(main, Ui.clock(prof.clock or Config.DayStart), 17, C.text, true, false)
-	vbar(main)
+	local stage = ClientState.stage()
+	-- docs/PROGRESSION.md: the first jobs show only the money counter (no day, clock, rating or licence)
+	if stage >= 1 then
+		GlossText.render(main, { S("第"), P(tostring(prof.day or 1)), S("天") }, { ruby = false, hanSize = 16, wrap = false, ctx = "hud", count = false, onWord = api.onWord })
+		vbar(main)
+		Ui.text(main, Ui.clock(prof.clock or Config.DayStart), 17, C.text, true, false)
+		vbar(main)
+	end
 	Ui.text(main, Ui.money(prof.money or 0), 17, C.gold, true, false)
-	Ui.text(main, string.format("★ %.1f", prof.rating or 5), 14, C.gold, true, false)
+	if stage >= 1 then
+		Ui.text(main, string.format("★ %.1f", prof.rating or 5), 14, C.gold, true, false)
+	end
 	local lic = prof.licenseInfo or Config.Licenses[1]
 	local b = Instance.new("Frame")
 	b.BackgroundColor3 = Ui.LIC[lic.level] or Ui.LIC[0]
@@ -329,7 +335,7 @@ local function drawHud()
 	Ui.sheen(b, 0.2)
 	GlossText.render(b, { S(lic.zh) }, { ruby = false, hanSize = 13, wrap = false, ctx = "hud", count = false, color = Color3.fromHex("#10141c") })
 	b.LayoutOrder = Ui.nextOrder()
-	b.Parent = main
+	b.Parent = if stage >= 3 then main else nil
 
 	local o = prof.order
 	local key = if o then o.phase elseif (prof.deliveriesToday or 0) >= (prof.ordersPerDay or 8) then "dayOver" else "none"
@@ -386,7 +392,7 @@ local function flowRow(parent: Instance): Frame
 end
 
 -- The customer's slip as a paper receipt.
-local function slipPaper(parent: Instance, number: string?, lines: { any }, opts: { any }?, ctx: string): Frame
+local function slipPaper(parent: Instance, number: string?, lines: { any }, opts: { any }?, ctx: string, highlight: string?): Frame
 	local paper = Ui.box(parent, C.paper, 12, 14)
 	local st = Ui.stroke(paper, C.ink, 1)
 	st.Transparency = 0.85
@@ -398,7 +404,7 @@ local function slipPaper(parent: Instance, number: string?, lines: { any }, opts
 	end
 	Ui.divider(paper, C.ink, 0.88)
 	for _, l in lines do
-		g(paper, l, ctx, { theme = "light", hanSize = 18, color = C.ink })
+		g(paper, l, ctx, { theme = "light", hanSize = 18, color = C.ink, highlight = highlight })
 	end
 	if opts then
 		g(paper, opts, ctx, { theme = "light", hanSize = 17, color = C.ink })
@@ -427,9 +433,12 @@ function Screens.kiosk(data: any)
 	end
 	kicker(body, { S("點餐") }, "Order kiosk", ctx)
 	title(body, data.branch, nil, ctx)
-	Ui.text(body, "Enter exactly what the customer ordered. The kiosk won't check it — the customer will.", 13, C.muted)
+	Ui.text(body, "Enter exactly what the customer ordered. Tap any word to see what it means.", 13, C.muted)
 
-	slipPaper(body, data.order.number, data.order.lines, data.order.opts, ctx)
+	slipPaper(body, data.order.number, data.order.lines, data.order.opts, ctx, data.order.tapHint)
+	-- early slips leave some options off (e.g. no sugar / ice yet): the kiosk only asks for what is on it
+	local perLine = data.order.kinds or menu.perLine
+	local perOrder = if data.order.perOrder == false then {} else menu.perOrder
 
 	local cart: { lines: { any }, orderOpts: any } = { lines = {}, orderOpts = { addons = {} } }
 	local optLabel: { [string]: { [string]: any } } = {}
@@ -488,7 +497,7 @@ function Screens.kiosk(data: any)
 		editor.Visible = true
 		local it = itemById[draft.itemId]
 		g(editor, it.name, ctx, { hanSize = 24 })
-		for _, kind in menu.perLine do
+		for _, kind in perLine do
 			local list = menu.options[kind] or {}
 			kindLabel(editor, kind)
 			local row = flowRow(editor)
@@ -537,10 +546,10 @@ function Screens.kiosk(data: any)
 
 	function drawOrderOpts()
 		Ui.clear(orderBox)
-		local has = #menu.perOrder > 0
+		local has = #perOrder > 0
 		orderBox.Visible = has
 		orderHead.Visible = has
-		for _, kind in menu.perOrder do
+		for _, kind in perOrder do
 			kindLabel(orderBox, kind)
 			local row = flowRow(orderBox)
 			for _, o in menu.options[kind] or {} do
@@ -596,7 +605,7 @@ function Screens.kiosk(data: any)
 			Ui.chip(r, "×" .. l.qty, C.card2, C.text, 14)
 			local it = itemById[l.itemId]
 			local segs = table.clone(it.name)
-			for _, kind in menu.perLine do
+			for _, kind in perLine do
 				local o = optLabel[kind] and optLabel[kind][l.opts[kind] or ""]
 				if o then
 					table.insert(segs, P(" "))
@@ -627,17 +636,108 @@ function Screens.kiosk(data: any)
 			return
 		end
 		submitted = true
-		local r = api.act("submitCart", cart)
-		if not r or not r.ok then
-			submitted = false
-			return
+		local function place()
+			local r = api.act("submitCart", cart)
+			if not r or not r.ok then
+				submitted = false
+				return
+			end
+			close()
 		end
-		close()
+		-- Stages 0-4: the shop assistant reads the order back in Chinese before it is placed
+		if ClientState.stage() <= 4 then
+			local rb = api.act("readBack", cart)
+			if rb and rb.ok then
+				Screens.readBack(rb.lines, place, function()
+					submitted = false
+				end)
+				return
+			end
+		end
+		place()
 	end)
 	drawItems()
 	drawEditor()
 	drawOrderOpts()
 	drawCart()
+end
+
+-- The assistant's read-back: listening practice that lets you catch a mistake before it is made.
+function Screens.readBack(lines: { any }, onYes: () -> (), onNo: () -> ())
+	local ctx = GlossText.newView("readback")
+	local _panel, body, close, footer = openModal("ReadBack", 520)
+	kicker(body, { S("店員") }, "The shop assistant reads your order back", ctx)
+	local bubble = Ui.box(body, C.card2, 16, 16)
+	Ui.list(bubble, 8)
+	g(bubble, { S("您"), S("點"), S("的"), S("是"), P("：") }, ctx, { hanSize = 18 })
+	for _, l in lines do
+		g(bubble, l, ctx, { hanSize = 24 })
+	end
+	g(bubble, { S("對"), S("嗎"), P("？") }, ctx, { hanSize = 18 })
+	local listen = Ui.button(body, "Listen (audio soon)", "plain", function() end)
+	listen.Name = "Listen"
+	Ui.text(body, "Check it against the slip. Is it right?", 13, C.muted)
+	local no = Ui.button(footer, "不對  Fix it", "plain", function()
+		close()
+		onNo()
+	end)
+	no.Name = "Fix"
+	local yes = Ui.button(footer, "對  Yes, place it", "primary", function()
+		close()
+		onYes()
+	end)
+	yes.Name = "Confirm"
+end
+
+-- First run: 30 seconds, three questions, sets the starting reading aids (changeable in Settings).
+function Screens.placement(onDone: () -> ())
+	local ctx = GlossText.newView("placement")
+	local _panel, body, close, footer = openModal("Placement", 520)
+	local answers: any = {}
+	local step = 1
+	local function draw()
+		Ui.clear(body)
+		Ui.text(body, ("Before you start (%d/3)"):format(step), 13, C.muted, true)
+		local function choices(list: { { string } }, key: string, value: (string) -> any)
+			for _, c in list do
+				local b = Ui.button(body, c[2], "plain", function()
+					answers[key] = value(c[1])
+					step += 1
+					if step > 3 then
+						api.act("placement", answers)
+						close()
+						onDone()
+					else
+						draw()
+					end
+				end)
+				b.Name = "Pick_" .. c[1]
+				b.Size = UDim2.new(1, 0, 0, 48)
+			end
+		end
+		if step == 1 then
+			Ui.text(body, "Can you read these?", 20, C.text, true)
+			local big = Ui.box(body, C.card2, 16, 16)
+			g(big, { S("一"), P(" "), S("二"), P(" "), S("三"), P("   "), S("大"), P(" "), S("小") }, ctx, { hanSize = 44, wrap = false, onWord = false, count = false })
+			choices({ { "yes", "Yes, all of them" }, { "some", "Some of them" }, { "no", "Not yet" } }, "reads", function(v)
+				return v
+			end)
+		elseif step == 2 then
+			Ui.text(body, "Do you read a Chinese spelling system?", 20, C.text, true)
+			Ui.text(body, "You'll see one of them when you tap a word, never both.", 13, C.muted)
+			choices({ { "pinyin", "Pinyin (zhōng)" }, { "zhuyin", "Zhuyin (ㄓㄨㄥ)" }, { "none", "Neither" } }, "script", function(v)
+				return v
+			end)
+		else
+			Ui.text(body, "Can you speak Chinese, but not read it?", 20, C.text, true)
+			Ui.text(body, "If so, words start with audio, not spelling.", 13, C.muted)
+			choices({ { "yes", "Yes" }, { "no", "No" } }, "heritage", function(v)
+				return v == "yes"
+			end)
+		end
+	end
+	draw()
+	local _ = footer
 end
 
 -- ---------- intercom + verdict + payout ----------
@@ -702,10 +802,29 @@ local function payout(p: any)
 	if pay.night > 0 then
 		row({ S("夜間獎金") }, "Night bonus", "+" .. pay.night)
 	end
+	if (pay.cleanBonus or 0) > 0 then
+		local what = if pay.cleanPinyin and pay.cleanEnglish then "no look-ups" elseif pay.cleanPinyin then "no readings" else "no English"
+		row({ S("獎金") }, "Clean read (" .. what .. ")", "+" .. pay.cleanBonus, C.good)
+	end
 	Ui.divider(tbl, C.edge, 0.8)
 	row({ S("總共") }, "Total", "NT$" .. pay.total, C.gold, true)
 	local words = Ui.box(body, C.okBg, 12, 12)
 	g(words, { p.money }, ctx, { hanSize = 20 })
+	if p.stageUp then
+		local su = p.stageUp
+		local b = Ui.card(body, Color3.fromHex("#1b2a4a"), 16, 16)
+		Ui.list(b, 6)
+		Ui.text(b, if su.newStage then ("New stage: %s"):format(su.en or "") else "New characters", 18, C.gold, true)
+		if su.newStage and su.skill then
+			Ui.text(b, su.skill, 13, C.muted)
+		end
+		local chars = {}
+		for _, c in su.newChars or {} do
+			table.insert(chars, S(c))
+		end
+		g(b, chars, ctx, { hanSize = 26 })
+		Ui.text(b, "They will start showing up in your jobs. Tap any of them to hear and read it.", 12, C.muted)
+	end
 	Ui.button(footer, "好  OK", "primary", close, 160)
 end
 
@@ -823,6 +942,26 @@ function Screens.intercom(data: any)
 			Ui.text(vb, "Compare with the slip:", 13, C.muted)
 			slipPaper(vb, nil, res.slip.lines, res.slip.opts, vctx)
 		end
+		res.payout.stageUp = res.stageUp
+		if res.missed and #res.missed > 0 then
+			local missBox = Ui.box(vb)
+			Ui.list(missBox, 8)
+			local mb = Ui.button(missBox, "What did I miss?", "plain", function()
+				Ui.clear(missBox)
+				for _, m in res.missed do
+					local c = Ui.card(missBox, C.card, 12, 12)
+					Ui.list(c, 4)
+					Ui.text(c, m.en, 12, C.muted, true)
+					local r1 = Ui.row(c, 8)
+					Ui.chip(r1, "Slip", C.good, C.ink, 11)
+					g(r1, m.slip, vctx, { hanSize = 18, wrap = false })
+					local r2 = Ui.row(c, 8)
+					Ui.chip(r2, "You", C.bad, Color3.new(1, 1, 1), 11)
+					g(r2, m.got, vctx, { hanSize = 18, wrap = false })
+				end
+			end)
+			mb.Name = "WhatDidIMiss"
+		end
 		Ui.button(vfoot, "好  OK", "primary", function()
 			vclose()
 			payout(res.payout)
@@ -905,21 +1044,7 @@ local function testResult(res: any, onDone: () -> ())
 		g(lr, { S(res.newLevel.zh) }, ctx, { hanSize = 24, wrap = false })
 		Ui.chip(lr, ("%s · ×%s"):format(res.newLevel.en, tostring(res.newLevel.mult)), C.gold, C.ink, 13)
 		Ui.text(b, res.newLevel.perk, 12, C.muted)
-		section(body, { S("鎖定") }, "Locked", ctx)
-		Ui.text(body, ("%d characters lose their readings in the game (peek costs NT$%d)."):format(#res.lockedChars, Config.PeekCost), 13, C.muted)
-		local grid = Ui.box(body)
-		local gl = Instance.new("UIGridLayout")
-		gl.CellSize = UDim2.fromOffset(40, 40)
-		gl.CellPadding = UDim2.fromOffset(6, 6)
-		gl.Parent = grid
-		for _, c in res.lockedChars do
-			local t = Ui.text(grid, c, 22, Color3.fromHex("#fff3cf"), false, false)
-			t.BackgroundTransparency = 0
-			t.BackgroundColor3 = Color3.fromHex("#6b5a1e")
-			t.TextXAlignment = Enum.TextXAlignment.Center
-			Ui.corner(t, 8)
-			Ui.sheen(t, 0.25)
-		end
+		Ui.text(body, "Your licence multiplier is higher from your next job.", 13, C.muted)
 	end
 	if #res.wrong > 0 then
 		section(body, { S("再試一次") }, "Review", ctx)
@@ -948,7 +1073,7 @@ local function runTest(first: any, practice: boolean, tierId: number, onDone: ()
 		Ui.clear(body)
 		local head = Ui.row(body, 8)
 		Ui.chip(head, if practice then "練習 PRACTICE" else "考試 TEST", if practice then C.card2 else C.accent, Color3.new(1, 1, 1), 12)
-		Ui.text(head, ("T%d · question %d / %d"):format(tierId, it.index, it.total), 13, C.muted, true, false)
+		Ui.text(head, ("Stage %d · question %d / %d"):format(tierId, it.index, it.total), 13, C.muted, true, false)
 		Ui.progress(body, (it.index - 1) / it.total)
 		local q = Ui.row(body, 6)
 		if it.qZh then
@@ -1016,38 +1141,39 @@ function Screens.center(data: any)
 	Ui.button(footer, "離開  Leave", "plain", close)
 	local function draw(d: any)
 		Ui.clear(body)
-		kicker(body, { S("考試"), P(" · "), S("練習") }, "Tests · practice", ctx)
+		kicker(body, { S("考試") }, "Licence exams", ctx)
 		local t = Ui.row(body, 10)
 		g(t, { S("城南華語中心") }, ctx, { hanSize = 26, wrap = false })
 		Ui.chip(t, ("%s ×%s"):format(d.licEn, tostring(d.mult)), C.gold, C.ink, 13)
-		Ui.text(body, ("Pass a tier test (80%%+) to lock its characters: readings disappear in the game (peek costs NT$%d) and your license goes up — higher pay. Practice is free and never locks anything."):format(Config.PeekCost), 13, C.muted)
-		for _, tier in d.tiers do
-			local card = Ui.box(body, if tier.passed then Color3.fromHex("#2a2717") elseif tier.eligible then C.okBg else C.card, 16, 14)
-			local cs = Ui.stroke(card, if tier.passed then C.gold elseif tier.eligible then C.good else C.edge, 1)
-			cs.Transparency = if tier.passed or tier.eligible then 0.55 else 0.9
-			Ui.sheen(card, 0.1)
+		Ui.text(body, "Optional and free. An exam opens when you have mastered 75% of a stage's characters in real jobs; it asks only words you have used. Pass to upgrade your licence (higher pay). Failing costs nothing.", 13, C.muted)
+		for _, st in d.stages or {} do
+			if not st.unlocked then
+				continue
+			end
+			local pct = if st.total > 0 then st.hidden / st.total else 0
+			local card = Ui.box(body, if st.passed then Color3.fromHex("#2a2717") elseif st.examReady then C.okBg else C.card, 16, 14)
+			local cs = Ui.stroke(card, if st.passed then C.gold elseif st.examReady then C.good else C.edge, 1)
+			cs.Transparency = if st.passed or st.examReady then 0.55 else 0.9
 			Ui.list(card, 8)
 			local hr = Ui.row(card, 8)
-			Ui.chip(hr, "T" .. tier.id, C.accent, Color3.new(1, 1, 1), 13)
-			g(hr, tier.name, ctx, { hanSize = 17, wrap = false })
-			Ui.text(hr, tier.nameEn, 12, C.muted, false, false)
-			if tier.passed then
-				Ui.chip(hr, "已通過 Passed", C.gold, C.ink, 11)
-			elseif tier.eligible then
+			Ui.chip(hr, "Stage " .. st.id, C.accent, Color3.new(1, 1, 1), 13)
+			Ui.text(hr, st.en, 15, C.text, true, false)
+			if st.passed then
+				Ui.chip(hr, "Passed", C.gold, C.ink, 11)
+			elseif st.examReady then
 				Ui.chip(hr, "Ready", C.good, C.ink, 11)
 			end
-			Ui.progress(card, tier.pct, 0.75)
-			Ui.text(card, ("%d of %d characters seen 2+ times%s — %s"):format(tier.ready, tier.total, if not tier.eligible and not tier.passed then " (keep delivering to see more)" else "", if tier.passed then "passed" elseif tier.eligible then "ready for the test" else ("%d%% / 75%%"):format(math.round(tier.pct * 100))), 12, C.muted)
-			local br = Ui.row(card, 8)
-			local canTest = tier.eligible and not tier.passed and d.money >= d.fee
-			local tb = Ui.button(br, ("考試 Test NT$%d"):format(d.fee), if canTest then "primary" else "plain", function()
-				if not canTest then
+			Ui.progress(card, pct, 0.75)
+			Ui.text(card, ("%d of %d characters mastered (need 75%%)"):format(st.hidden, st.total), 12, C.muted)
+			local can = st.examReady and not st.passed
+			local tb = Ui.button(card, "考試 Take the exam (free)", if can then "primary" else "plain", function()
+				if not can then
 					return
 				end
-				local r = api.act("testStart", tier.id, false)
+				local r = api.act("testStart", st.id, false)
 				if r and r.ok then
 					close()
-					runTest(r.item, false, tier.id, function()
+					runTest(r.item, false, st.id, function()
 						local c = api.act("center")
 						if c and c.ok then
 							Screens.center(c.center)
@@ -1055,21 +1181,8 @@ function Screens.center(data: any)
 					end)
 				end
 			end)
-			tb.Name = "Test" .. tier.id
-			tb.TextTransparency = if canTest then 0 else 0.5
-			local pb = Ui.button(br, "練習 Practice (free)", "plain", function()
-				local r = api.act("testStart", tier.id, true)
-				if r and r.ok then
-					close()
-					runTest(r.item, true, tier.id, function()
-						local c = api.act("center")
-						if c and c.ok then
-							Screens.center(c.center)
-						end
-					end)
-				end
-			end)
-			pb.Name = "Practice" .. tier.id
+			tb.Name = "Exam" .. st.id
+			tb.TextTransparency = if can then 0 else 0.5
 		end
 	end
 	draw(data)

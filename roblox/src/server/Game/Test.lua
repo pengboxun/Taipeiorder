@@ -20,6 +20,7 @@ local dict = charsData.chars :: { [string]: any }
 local words = (charsData.words or {}) :: { [string]: any }
 local notes = Data.load("notes").notes :: { any }
 local CityMap = require(Shared.CityMap)
+local Progression = require(Shared.Progression)
 
 local Test = {}
 
@@ -101,6 +102,9 @@ local function wordsForTier(t: any): { any }
 	local function add(s: any)
 		if typeof(s) ~= "table" or not s.en or not s.w then
 			return
+		end
+		if Progression.isName(s.w) or not Progression.breakdownAllowed(s.w) and #Progression.hanChars(s.w) > 1 and Progression.opaque[s.w] == nil then
+			return -- names and long-tail words are recognition only: never in tests
 		end
 		local han = {}
 		for _, c in Seg.chars(s.w) do
@@ -239,7 +243,7 @@ local function readingItems(t: any, n: number, license: number): { any }
 		end
 	end
 	-- slip item: which English line matches the printed slip line
-	local rs = Orders.eligibleRestaurants(license)
+	local rs = Orders.eligibleRestaurants(Orders.policy(5))
 	if #rs == 0 then
 		rs = Orders.restaurants
 	end
