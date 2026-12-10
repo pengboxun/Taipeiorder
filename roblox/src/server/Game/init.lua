@@ -75,9 +75,13 @@ local function nudgeRating(prof: any, delta: number)
 	prof.rating = math.clamp(math.round((prof.rating + delta) * 100) / 100, 1, 5)
 end
 
+-- Running average with a cushion of RATING_PRIOR five-star ratings, so one bad job early on costs
+-- about a quarter star instead of dragging a new rider from 5.0 to 3.5. Over many jobs it settles at
+-- the rider's true average.
+local RATING_PRIOR = 10
 local function addRating(prof: any, stars: number)
-	local n = prof.ratingCount
-	prof.rating = math.round(((prof.rating * math.max(n, 1) + stars) / (math.max(n, 1) + 1)) * 100) / 100
+	local n = prof.ratingCount + RATING_PRIOR
+	prof.rating = math.round(((prof.rating * n + stars) / (n + 1)) * 100) / 100
 	prof.ratingCount = n + 1
 end
 

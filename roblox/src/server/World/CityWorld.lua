@@ -181,7 +181,7 @@ end
 -- ---------- chunked output ----------
 local root: Model
 local chunks: { [number]: Model } = {}
-local counts = { buildings = 0, sites = 0, lamps = 0, signs = 0 }
+local counts = { buildings = 0, sites = 0, lamps = 0, signs = 0, trees = 0, signals = 0 }
 
 local function chunkAt(x: number, y: number): Model
 	local i, j = math.floor(x / CHUNK), math.floor(y / CHUNK)
@@ -429,6 +429,62 @@ local function lamp(c: Instance, x: number, y: number, toRoadX: number, toRoadY:
 	counts.lamps += 1
 end
 
+-- Street tree (行道樹) in a tree pit at the curb edge: trunk plus two leafy balls, canopy non-colliding.
+local LEAF = { 0x3f6b3a, 0x4a7a3c, 0x365f34, 0x557f41 }
+local function tree(c: Instance, x: number, y: number, rng: Random)
+	local p = CityMap.toWorld(x, y)
+	local g = CURB * M
+	part(c, 0x3a332c, Vector3.new(1.1 * M, 0.04 * M, 1.1 * M), CFrame.new(p.X, g + 0.02 * M, p.Z), Enum.Material.Ground, "TreePit").CanCollide = false
+	local trunkH = rng:NextNumber(2.6, 3.4)
+	local trunk = part(c, 0x5a4636, Vector3.new(0.26 * M, trunkH * M, 0.26 * M), CFrame.new(p.X, g + trunkH / 2 * M, p.Z), Enum.Material.Wood, "Trunk")
+	trunk.CastShadow = false
+	local leaf = LEAF[rng:NextInteger(1, #LEAF)]
+	local r1 = rng:NextNumber(2.4, 3.2)
+	for i, sz in { r1, r1 * 0.72 } do
+		local ball = Instance.new("Part")
+		ball.Shape = Enum.PartType.Ball
+		ball.Anchored = true
+		ball.CanCollide = false
+		ball.CanTouch = false
+		ball.CanQuery = false
+		ball.CastShadow = false
+		ball.Material = Enum.Material.LeafyGrass
+		ball.Color = Build.hex(leaf):Lerp(Color3.new(0, 0, 0), (i - 1) * 0.12)
+		ball.Size = Vector3.one * sz * M
+		local ox, oz = rng:NextNumber(-0.4, 0.4), rng:NextNumber(-0.4, 0.4)
+		ball.CFrame = CFrame.new(p.X + ox * M, g + (trunkH + sz * 0.3 + (i - 1) * 0.7) * M, p.Z + oz * M)
+		ball.Name = "Canopy"
+		ball.Parent = c
+	end
+	counts.trees += 1
+end
+
+-- Traffic signal on a corner: pole, an arm reaching over the road, and a 3-lamp head (one lit).
+local function signal(c: Instance, x: number, y: number, armX: number, armY: number, reach: number, lit: number)
+	local p = CityMap.toWorld(x, y)
+	local g = CURB * M
+	local poleH = 5.6
+	local pole = part(c, 0x5d636b, Vector3.new(0.2 * M, poleH * M, 0.2 * M), CFrame.new(p.X, g + poleH / 2 * M, p.Z), Enum.Material.Metal, "SignalPole")
+	pole.CastShadow = false
+	local ex, ez = p.X + armX * reach * M, p.Z + armY * reach * M
+	local arm = part(c, 0x5d636b, Vector3.new(math.max(math.abs(armX) * reach, 0.14) * M, 0.14 * M, math.max(math.abs(armY) * reach, 0.14) * M), CFrame.new((p.X + ex) / 2, g + (poleH - 0.2) * M, (p.Z + ez) / 2), Enum.Material.Metal, "SignalArm")
+	arm.CanCollide = false
+	arm.CastShadow = false
+	-- the head faces along the arm's road (traffic approaching), lamps in a horizontal row
+	local along = Vector3.new(armX, 0, armY)
+	local head = part(c, 0x22252a, Vector3.new(0.42 * M, 0.42 * M, 1.3 * M), CFrame.lookAt(Vector3.new(ex, g + (poleH - 0.55) * M, ez), Vector3.new(ex, g + (poleH - 0.55) * M, ez) + along) * CFrame.Angles(0, math.pi / 2, 0), Enum.Material.Metal, "SignalHead")
+	head.CanCollide = false
+	head.CastShadow = false
+	local colors = { 0xff3b2f, 0xffc21a, 0x2fe06a }
+	for i, col in colors do
+		local on = i == lit
+		local l = part(c, if on then col else 0x2b2d30, Vector3.new(0.3 * M, 0.3 * M, 0.06 * M), head.CFrame * CFrame.new(0, 0, (i - 2) * 0.4 * M) * CFrame.new(0.22 * M, 0, 0) * CFrame.Angles(0, math.pi / 2, 0), if on then Enum.Material.Neon else Enum.Material.SmoothPlastic, "SignalLamp")
+		l.CanCollide = false
+		l.CastShadow = false
+	end
+	counts.signals += 1
+end
+
 -- Red (express) and green (ordinary) postboxes side by side on the sidewalk.
 local function postboxes(c: Instance, x: number, y: number, dx: number, dy: number)
 	for i, col in { 0xc8261e, 0x2b7a3a } do
@@ -481,6 +537,7 @@ local function streetSign(c: Instance, x: number, y: number, labels: { { text: s
 end
 
 local function buildFurniture()
+	local treeRng = Random.new(20261210)
 	-- lamps on roads and streets every ~32 m, alternating sides
 	for _, ent in CityMap.data.entities do
 		if ent.kind == "road" or ent.kind == "street" then
@@ -502,6 +559,15 @@ local function buildFurniture()
 					if n % 5 == 2 then
 						postboxes(chunkAt(x, y), x + dx * 1.6, y + dy * 1.6, dx, dy)
 					end
+					-- trees halfway to the next lamp, both sides, where the street goes on that far
+					local tt = t + 16
+					if tt < e.len - math.max(lb, rb) - 6 then
+						for _, ts in { "L", "R" } do
+							local tnx, tny = sideNormal(dx, dy, ts)
+							local tx, ty = a.x + dx * tt + tnx * (w / 2 + 0.7), a.y + dy * tt + tny * (w / 2 + 0.7)
+							tree(chunkAt(tx, ty), tx, ty, treeRng)
+						end
+					end
 					t += 32
 				end
 			end
@@ -521,6 +587,30 @@ local function buildFurniture()
 			count += 1
 			local ent = CityMap.ents[entId]
 			table.insert(named, { text = CityMap.entLabel(entId), alongX = not isNS(e), blue = ent.kind == "lane" or ent.kind == "alley" })
+		end
+		-- traffic signals where two roads/streets cross (not where a lane joins)
+		local mains = 0
+		for entId in byEnt do
+			local k = CityMap.ents[entId].kind
+			if k == "road" or k == "street" then
+				mains += 1
+			end
+		end
+		if mains >= 2 and #list >= 3 then
+			local hx, hy = 0, 0 -- half-widths of the carriageways crossing here
+			for _, e in list do
+				local hw = CityMap.width(CityMap.kindOf(e)) / 2
+				if isNS(e) then
+					hx = math.max(hx, hw)
+				else
+					hy = math.max(hy, hw)
+				end
+			end
+			-- two diagonal corners; each arm reaches over the street running past it
+			local cx1, cy1 = n.x - hx - 0.8, n.y - hy - 0.8
+			signal(chunkAt(cx1, cy1), cx1, cy1, 1, 0, hx * 0.9, 1)
+			local cx2, cy2 = n.x + hx + 0.8, n.y + hy + 0.8
+			signal(chunkAt(cx2, cy2), cx2, cy2, 0, -1, hy * 0.9, 3)
 		end
 		if count >= 2 then
 			-- put the pole on the corner of the widest crossing
@@ -703,6 +793,42 @@ local function upperFloors(b: Build.Builder, wall: BasePart, wy0: number, wy1: n
 	end
 end
 
+-- Windows on a building's side walls (Left and Right faces of `wall`), for the end buildings of a
+-- frontage whose sides face a cross street or lane; otherwise those walls are bare tile from street
+-- level. The rows are symmetric, so the face's left/right orientation doesn't matter.
+local function sideWindows(wall: BasePart, D: number, wy0: number, wy1: number, floors: number, litChance: number, rng: Random)
+	for _, face in { Enum.NormalId.Left, Enum.NormalId.Right } do
+		local cv: Canvas = { gui = faceGui(wall, 5, 300, face), x0 = 0, x1 = D, y0 = wy0, y1 = wy1 }
+		local n = math.clamp(math.floor((D - 1.5) / 3.2), 1, 4)
+		local slot = (D - 1.5) / n
+		for f = 1, floors - 1 do
+			local base = f * FLOOR
+			if base + 2.3 > wy1 then
+				break
+			end
+			if base > wy0 then
+				rect(cv, Color3.new(0, 0, 0), 0, base - 0.02, D, base + 0.16, 0.72)
+			end
+			local spans, cols = {}, {}
+			for i = 1, n do
+				table.insert(spans, { (0.75 + (i - 1) * slot + 0.5) / D, (0.75 + i * slot - 0.5) / D })
+				local lit = rng:NextNumber() < litChance
+				table.insert(cols, if lit then GLASS_LIT[rng:NextInteger(1, #GLASS_LIT)] else GLASS_DARK[rng:NextInteger(1, #GLASS_DARK)])
+			end
+			local gy0, gy1 = base + 0.85, base + 2.1
+			if gy0 > wy0 then
+				stripes(rect(cv, Color3.new(1, 1, 1), 0, gy0, D, gy1), spans, cols)
+			end
+		end
+		-- ground floor: a grimy plinth and a high, barred bathroom window or two
+		if wy0 <= 0.01 then
+			rect(cv, Color3.new(0, 0, 0), 0, 0, D, 1.0, 0.82)
+			local w = rect(cv, Color3.fromRGB(40, 44, 50), D * 0.3, 1.9, D * 0.3 + 0.9, 2.5)
+			stripes(w, { { 0.05, 0.3 }, { 0.37, 0.63 }, { 0.7, 0.95 } })
+		end
+	end
+end
+
 -- Rooftop clutter: a water tank, sometimes a tin add-on (頂樓加蓋) with a blue or grey roof.
 local function rooftop(b: Build.Builder, x0: number, x1: number, D: number, h: number, rng: Random)
 	local w = x1 - x0
@@ -849,7 +975,7 @@ local function wallFinish(rng: Random): (number, string)
 	return pick(WALLS, rng), "Concrete"
 end
 
-local function filler(e: any, side: string, ta: number, tb: number, rng: Random, ent: any)
+local function filler(e: any, side: string, ta: number, tb: number, rng: Random, ent: any, atEnd: boolean?)
 	local width = tb - ta
 	local main = ent.kind == "road" or ent.kind == "street"
 	local floors = if main then rng:NextInteger(4, 7) elseif ent.kind == "lane" then rng:NextInteger(3, 5) else rng:NextInteger(3, 4)
@@ -955,6 +1081,9 @@ local function filler(e: any, side: string, ta: number, tb: number, rng: Random,
 		acChance = 0.45,
 		litChance = 0.38,
 	}, rng)
+	if atEnd then
+		sideWindows(body, D, if arcade then 3.4 else 0, h, floors, 0.38, rng)
+	end
 	rooftop(b, x0, x1, D, h, rng)
 	-- vertical blade signs on main streets
 	if main and not narrow and rng:NextNumber() < 0.35 then
@@ -982,7 +1111,7 @@ local function fillFrontage(e: any, side: string, t0: number, t1: number, rng: R
 		if w > 22 then
 			w = (t1 - t) / 2
 		end
-		filler(e, side, t, t + w, rng, ent)
+		filler(e, side, t, t + w, rng, ent, t == t0 or t + w >= t1 - 3)
 		t += w
 	end
 end
@@ -1356,14 +1485,14 @@ function CityWorld.build(parent: Instance): any
 			parts += 1
 		end
 	end
-	print(("[CityWorld] %d parts, %d chunks, %d façades, %d sites, %d lamps, %d signs in %.2fs"):format(
+	print(("[CityWorld] %d parts, %d chunks, %d façades, %d sites, %d lamps, %d signs, %d trees, %d signals in %.2fs"):format(
 		parts, (function()
 			local n = 0
 			for _ in chunks do
 				n += 1
 			end
 			return n
-		end)(), counts.buildings, counts.sites, counts.lamps, counts.signs, os.clock() - t0))
+		end)(), counts.buildings, counts.sites, counts.lamps, counts.signs, counts.trees, counts.signals, os.clock() - t0))
 	return { sites = sites, home = home, learning = learning }
 end
 

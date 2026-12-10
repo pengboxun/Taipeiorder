@@ -57,19 +57,72 @@ end
 local function visuals(b: Build.Builder, kind: string)
 	-- local frame: x along the vehicle (front = +x), y up from the ground, z sideways
 	if kind == "bike" then
-		b:cyl(0x111111, 0.34, 0.05, -0.52, 0.34, 0, "z")
-		b:cyl(0x111111, 0.34, 0.05, 0.52, 0.34, 0, "z")
-		b:cyl(0xb8bcc2, 0.06, 0.07, -0.52, 0.34, 0, "z")
-		b:cyl(0xb8bcc2, 0.06, 0.07, 0.52, 0.34, 0, "z")
-		b:boxC(0x2a6fa8, 0.75, 0.05, 0.05, 0, 0.58, 0, 0, 0, math.rad(8)) -- top tube
-		b:boxC(0x2a6fa8, 0.62, 0.05, 0.05, -0.1, 0.45, 0, 0, 0, math.rad(-38)) -- down tube
-		b:boxC(0x2a6fa8, 0.05, 0.5, 0.05, -0.28, 0.58, 0, 0, 0, math.rad(-12)) -- seat tube
-		b:boxC(0x2a6fa8, 0.05, 0.45, 0.05, 0.47, 0.55, 0, 0, 0, math.rad(18)) -- fork
-		b:box(0x222222, -0.42, 0.82, -0.09, -0.18, 0.88, 0.09) -- saddle
-		b:box(0x333333, 0.4, 0.86, -0.3, 0.46, 0.9, 0.3) -- handlebar
-		b:box(0xd9d9d9, 0.55, 0.62, -0.17, 0.82, 0.74, 0.17, { mat = "Metal" }) -- front basket
-		b:box(0xe2452a, -0.95, 0.62, -0.22, -0.5, 1.02, 0.22) -- delivery box
-		b:box(0xffffff, -0.96, 0.75, -0.12, -0.95, 0.9, 0.12, { glow = true })
+		local FRAME = 0x2a6fa8
+		-- wheels: tyre, grey rim, hub
+		for _, wx in { -0.52, 0.52 } do
+			b:cyl(0x141414, 0.34, 0.05, wx, 0.34, 0, "z")
+			b:cyl(0x9aa0a8, 0.28, 0.055, wx, 0.34, 0, "z", { mat = "Metal" })
+			b:cyl(0x1d1f22, 0.24, 0.06, wx, 0.34, 0, "z")
+			b:cyl(0xc9ccd0, 0.05, 0.08, wx, 0.34, 0, "z", { mat = "Metal" })
+		end
+		-- mudguards
+		b:boxC(0xd8d8d2, 0.42, 0.025, 0.08, -0.56, 0.71, 0, 0, 0, math.rad(-12))
+		b:boxC(0xd8d8d2, 0.36, 0.025, 0.08, 0.56, 0.71, 0, 0, 0, math.rad(14))
+		-- frame (step-through city bike)
+		b:boxC(FRAME, 0.66, 0.055, 0.055, 0.08, 0.5, 0, 0, 0, math.rad(-30)) -- down tube
+		b:boxC(FRAME, 0.055, 0.52, 0.055, -0.27, 0.58, 0, 0, 0, math.rad(-14)) -- seat tube
+		b:boxC(FRAME, 0.5, 0.045, 0.045, -0.4, 0.36, 0.05, 0, 0, 0) -- chain stay
+		b:boxC(FRAME, 0.42, 0.045, 0.045, -0.42, 0.54, 0.05, 0, 0, math.rad(32)) -- seat stay
+		b:boxC(FRAME, 0.055, 0.5, 0.055, 0.46, 0.56, 0, 0, 0, math.rad(18)) -- fork
+		b:boxC(0x3a3d42, 0.045, 0.22, 0.045, 0.4, 0.86, 0, 0, 0, math.rad(18), { mat = "Metal" }) -- stem
+		-- drivetrain: chainring, chain guard, cranks and pedals
+		b:cyl(0x55595f, 0.1, 0.03, -0.14, 0.34, 0.07, "z", { mat = "Metal" })
+		b:boxC(0x2b2d31, 0.4, 0.06, 0.02, -0.33, 0.36, 0.09, 0, 0, 0) -- chain guard
+		b:boxC(0x3a3d42, 0.03, 0.22, 0.03, -0.14, 0.34, 0.12, 0, 0, math.rad(35), { mat = "Metal" })
+		b:boxC(0x3a3d42, 0.03, 0.22, 0.03, -0.14, 0.34, -0.12, 0, 0, math.rad(35), { mat = "Metal" })
+		b:box(0x1b1b1b, -0.25, 0.22, 0.13, -0.15, 0.25, 0.22)
+		b:box(0x1b1b1b, -0.13, 0.44, -0.22, -0.03, 0.47, -0.13)
+		-- kickstand
+		b:boxC(0x3a3d42, 0.025, 0.3, 0.025, -0.2, 0.18, -0.1, math.rad(20), 0, 0, { mat = "Metal" })
+		-- saddle and handlebar with grips
+		b:box(0x2a2320, -0.44, 0.82, -0.09, -0.18, 0.89, 0.09, { mat = "Leather" })
+		b:box(0x3a3d42, 0.36, 0.95, -0.3, 0.42, 0.98, 0.3, { mat = "Metal" })
+		b:box(0x1b1b1b, 0.33, 0.94, -0.32, 0.43, 0.99, -0.22)
+		b:box(0x1b1b1b, 0.33, 0.94, 0.22, 0.43, 0.99, 0.32)
+		-- front basket (wire look) and a headlight that lights the road
+		b:box(0xd9d9d9, 0.55, 0.64, -0.17, 0.82, 0.76, 0.17, { mat = "DiamondPlate" })
+		local lamp = b:box(0xfff4d8, 0.82, 0.68, -0.05, 0.86, 0.74, 0.05, { glow = true })
+		local beam = Instance.new("SpotLight")
+		beam.Face = Enum.NormalId.Right -- the builder's +x is the bike's forward
+		beam.Angle = 55
+		beam.Range = 13 * M
+		beam.Brightness = 2.2
+		beam.Color = Color3.fromRGB(255, 240, 210)
+		beam.Parent = lamp
+		-- delivery box: brand orange, a white stripe, the app name on both sides, red tail lamp
+		b:box(0xe2452a, -0.98, 0.6, -0.23, -0.48, 1.06, 0.23)
+		b:box(0xfafafa, -0.985, 0.92, -0.235, -0.475, 0.96, 0.235)
+		b:box(0x2b2d31, -0.94, 0.56, -0.2, -0.52, 0.6, 0.2, { mat = "Metal" }) -- rack
+		b:box(0xff2a1a, -0.99, 0.66, -0.09, -0.975, 0.74, 0.09, { glow = true }) -- tail lamp
+		for _, zz in { -0.236, 0.236 } do
+			local plate = b:box(0xe2452a, -0.93, 0.66, zz - 0.002, -0.53, 0.9, zz + 0.002)
+			plate.Transparency = 1
+			local gui = Instance.new("SurfaceGui")
+			gui.Face = if zz > 0 then Enum.NormalId.Back else Enum.NormalId.Front
+			gui.SizingMode = Enum.SurfaceGuiSizingMode.PixelsPerStud
+			gui.PixelsPerStud = 40
+			gui.LightInfluence = 0.3
+			gui.MaxDistance = 120
+			local t = Instance.new("TextLabel")
+			t.BackgroundTransparency = 1
+			t.Size = UDim2.fromScale(1, 1)
+			t.Text = "飯到了"
+			t.TextScaled = true
+			t.Font = Enum.Font.GothamBlack
+			t.TextColor3 = Color3.new(1, 1, 1)
+			t.Parent = gui
+			gui.Parent = plate
+		end
 	else
 		local colors = { ["used-scooter"] = 0xc23b2a, ["e-scooter"] = 0x2aa8a0 }
 		Props.scooter(b, 0, 0, 0, colors[kind] or 0x2a2a2a)
@@ -136,7 +189,7 @@ local function build(player: Player, kind: string, at: CFrame): Model
 
 	-- controller constraints (driven by the rider's client)
 	local att = Instance.new("Attachment")
-	att.Name = "Drive"
+	att.Name = "DriveAttachment" -- not "Drive": the client finds the LinearVelocity by that name
 	att.Parent = rootPart
 	local lv = Instance.new("LinearVelocity")
 	lv.Name = "Drive"

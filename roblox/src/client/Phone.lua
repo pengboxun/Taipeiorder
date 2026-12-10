@@ -580,12 +580,12 @@ local function drawMap(body: Instance)
 		stepsBox.Visible = true
 		local steps = st.steps :: { any }
 		local cur = steps[st.stepIndex]
-		icon.Text = if st.indoors then "⌂" else (TURN_ICON[cur.turn] or "↑")
+		icon.Text = if st.indoors then "⌂" else (TURN_ICON[(steps[st.stepIndex + 1] or cur).turn] or "↑")
 		local dest = if st.targetKind == "restaurant" then "To the restaurant" else "To the customer"
 		if st.indoors then
 			Ui.text(right, "Go outside to start the route.", 12, Color3.fromHex("#dbe8ff"))
 		end
-		g(right, Navigation.stepSegs(cur, if cur.turn == "arrive" then nil else NavClient.shownDistance()), { hanSize = 21, color = WHITE })
+		g(right, if cur.turn == "arrive" then Navigation.stepSegs(cur) else Navigation.bannerSegs(steps, st.stepIndex, NavClient.shownDistance()), { hanSize = 21, color = WHITE })
 		Ui.text(right, ("%s · %d m left"):format(dest, math.floor(st.left + 0.5)), 12, Color3.fromHex("#dbe8ff"))
 		for i, s in steps do
 			if i >= st.stepIndex then

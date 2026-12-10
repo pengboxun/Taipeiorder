@@ -66,7 +66,7 @@ function NavBar.mount(parent: ScreenGui, onWord: (any) -> (), hidden: () -> bool
 		Ui.sheen(tile, 0.15)
 		local tl = Ui.list(tile, 0, false, Enum.HorizontalAlignment.Center)
 		tl.VerticalAlignment = Enum.VerticalAlignment.Center
-		local icon = Ui.text(tile, if st.indoors then "⌂" else (ICON[cur.turn] or "↑"), 36, Color3.new(1, 1, 1), true, false)
+		local icon = Ui.text(tile, if st.indoors then "⌂" else (ICON[(steps[st.stepIndex + 1] or cur).turn] or "↑"), 36, Color3.new(1, 1, 1), true, false)
 		icon.TextXAlignment = Enum.TextXAlignment.Center
 		local dist = Ui.text(tile, if st.indoors or arrive then "" else (NavClient.shownDistance() .. " m"), 14, Color3.fromHex("#dbe8ff"), true, false)
 		dist.TextXAlignment = Enum.TextXAlignment.Center
@@ -87,7 +87,7 @@ function NavBar.mount(parent: ScreenGui, onWord: (any) -> (), hidden: () -> bool
 			end
 		end
 		shownOnce = true
-		local segs = if st.indoors then { Seg.S("出門") } else Navigation.stepSegs(cur, if arrive then nil else NavClient.shownDistance())
+		local segs = if st.indoors then { Seg.S("出門") } else (if arrive then Navigation.stepSegs(cur) else Navigation.bannerSegs(steps, st.stepIndex, NavClient.shownDistance()))
 		local f = GlossText.render(right, segs, { hanSize = 21, ctx = ctx, color = Color3.new(1, 1, 1), onWord = onWord })
 		f.LayoutOrder = 1
 		local subRow = Ui.row(right, 6)

@@ -259,6 +259,28 @@ function Navigation.stepSegs(s: Step, dist: number?): { any }
 	return out
 end
 
+-- Live banner text, the way a phone reads it while you ride: how far to go on this street, then the
+-- next manoeuvre. "直走190公尺，然後右轉進入泰順街" / "直走40公尺，然後抵達目的地".
+-- `dist` is the live distance left on the current step. Falls back to stepSegs at the destination.
+function Navigation.bannerSegs(steps: { Step }, i: number, dist: number): { any }
+	local cur, nxt = steps[i], steps[i + 1]
+	if not cur or cur.turn == "arrive" or not nxt then
+		return Navigation.stepSegs(cur or steps[#steps], dist)
+	end
+	local out = { W("直走"), Seg.P(dist), W("公尺"), Seg.P("，"), W("然後") }
+	if nxt.turn == "arrive" then
+		table.insert(out, W("抵達"))
+		table.insert(out, W("目的地"))
+		return out
+	end
+	table.insert(out, W(VERB[nxt.turn]))
+	table.insert(out, W("進入"))
+	for _, x in CityMap.entSegs(nxt.ent :: string, false) do
+		table.insert(out, x)
+	end
+	return out
+end
+
 -- ---------- positions ----------
 -- Nearest point on any street to (x, y), city metres. Returns a Place plus the distance to it.
 function Navigation.snap(x: number, y: number): (Place, number)
