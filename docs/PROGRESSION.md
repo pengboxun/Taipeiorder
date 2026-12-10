@@ -55,6 +55,9 @@ Rules: first payout within 90 seconds; orders 1-3 are scripted single-item jobs;
 Order 1: one item, one known word, ~6 characters, no timer, no distractors. Order 10: 2-3 items, quantities, one new word, ~20 characters, a short direction. Order 50: add-ons, sugar/ice, a note, pinyin hidden on mastered words, alley directions, real pay risk from mistakes.
 **The city grows with the stages:** Stage 0-2 jobs run between 龍泉街 shops and nearby street-level addresses (≤300 m, no alleys); lanes in Stage 4; alleys and long routes only from Stage 5.
 
+## Already in the repo
+`data/stages.json` (tools/gen_stages.py), `data/wordflags.json` incl. sandhi readings (tools/tone_rules.py), and `tools/mastery_ref.py` (the model, with passing tests). Handoff for Claude Code: `roblox/docs/HANDOFF-PROGRESSION.md`.
+
 ## Engineering changes this implies
 - `Config`/state: replace tier locks with a per-word strength table (counts + distinct days), stage unlocks, layer toggles, placement result.
 - `data/chars.json`: re-tier by function (stages above); add per-word flags `transparent` (breakdown allowed), `name` (whole-word only), `recognitionOnly`, `spoken` tone for sandhi words (一杯 yì bēi, 不要 búyào, 你好 ní hǎo) via a small rule engine, not a per-character table.

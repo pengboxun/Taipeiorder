@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[2]
 SRC = ROOT / "data"
 OUT = ROOT / "roblox" / "src" / "shared" / "Data"
 MAX_BYTES = 90_000          # target ceiling per generated file
-DATASETS = ["chars", "menu", "restaurants", "addresses", "orders", "notes", "shop", "city"]
+DATASETS = ["chars", "menu", "restaurants", "addresses", "orders", "notes", "shop", "city", "stages", "wordflags"]
 
 def dump(p, v):
     p.parent.mkdir(parents=True, exist_ok=True)
